@@ -26,7 +26,7 @@ export function isolatePen(){
 
 export const colors=['#fa414f','#ffac18','#20b580','#3983fa','#ab50ed']
 export function useInk(deck){
- const key='young:ink:'+deck.id
+ const key='young:ink:'+deck.id+(deck.edition?':'+deck.edition:'')
  const palette=ref(false),armed=ref(false),erase=ref(false)
  const color=ref(colors[0]),width=ref(5),message=ref('')
  const strokes=shallowRef({}),dirty=ref(false)

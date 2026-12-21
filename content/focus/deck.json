@@ -1,44 +1,59 @@
 {
-  "title": "专注力训练",
-  "category": "时间管理",
+  "title": "计算机网络物理层",
+  "category": "示例文稿",
   "tags": [
-    "专注",
-    "时间",
-    "干扰"
+    "计算机网络",
+    "物理层",
+    "信号",
+    "传输介质",
+    "时延"
   ],
-  "date": "2026-12-16",
-  "description": "为一段学习时间设定一个清晰的结束条件。",
+  "date": "2026-12-21",
+  "description": "从网线和光纤出发，分清比特、信号与链路时延。",
   "accent": "#416c5c",
   "pages": [
     {
       "file": "cover.html",
-      "title": "封面",
+      "title": "物理层传递什么",
       "type": "cover"
     },
     {
       "file": "look.html",
-      "title": "先定义什么叫完成",
+      "title": "比特与信号",
       "type": "concept"
     },
     {
       "file": "map.html",
-      "title": "专注环境",
+      "title": "信号与介质",
       "type": "map"
     },
     {
       "file": "flow.html",
-      "title": "保护一个学习时段",
+      "title": "收发流程",
       "type": "flow"
     },
     {
+      "type": "table",
+      "file": "delay.html",
+      "title": "发送与传播"
+    },
+    {
+      "type": "example",
+      "file": "worked.html",
+      "title": "发送时延例题"
+    },
+    {
       "file": "chart.html",
-      "title": "找出自己的专注时段",
+      "title": "速率与发送时间",
       "type": "chart"
     },
     {
       "file": "end.html",
-      "title": "试一轮二十分钟的练习",
+      "title": "计算到达时间",
       "type": "end"
     }
-  ]
+  ],
+  "image": "art/hills.webp",
+  "featured": 4,
+  "edition": "network"
 }

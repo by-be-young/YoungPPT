@@ -8,6 +8,7 @@ import {validate} from '../scripts/template.js'
 test('拦截结构漂移、漏填、独立配色和不一致的数据',()=>{
  for(const [type,a,b] of [
    ['example','推导','结论'],['table','scope="col"',''],['map',' · ',' / '],
+   ['example','data-step="4"','data-step="2"'],['concept','system.jpg','system.svg'],
    ['concept','data-step','style="color:red"'],['end','设计','{{未完成}}'],['chart','max="10"','max="7"']
  ]){
    const path='content/system/'+(type==='concept'?'look':type)+'.html'

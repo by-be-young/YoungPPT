@@ -10,7 +10,7 @@ test('演示、目录、连续阅读和进度',async({page})=>{
  await page.getByTitle('固定目录').click()
  await page.locator('.toc nav button').nth(5).click()
  await expect(num).toHaveValue('6')
- await page.getByTitle('关闭动画').click()
+ await page.getByLabel('动画模式').selectOption('off')
  await expect(page.locator('.stage .animated')).toHaveCount(0)
  await page.screenshot({path:'.local/example.png'})
  await page.getByTitle('切换连续阅读').click()
@@ -65,4 +65,3 @@ test('手机横竖屏',async({page})=>{
   await page.screenshot({path:'.local/screen'+width+'.png'})
  }
 })
-

@@ -1,0 +1,62 @@
+import {test,expect} from '@playwright/test'
+
+test('按母版分组推进，完成后翻页，完整展示与自动播放可切换',async({page})=>{
+ await page.goto('/#/focus/1')
+ const slide=page.locator('.stage .slide')
+ const step=page.locator('.progress')
+ const num=page.getByLabel('页码')
+ await expect(page.locator('.reader h2')).toHaveText('计算机网络物理层')
+ for(const [i,n] of [1,2,4,5,5,5,4,2].entries()){
+   await expect(num).toHaveValue(String(i+1))
+   for(let s=1;s<=n;s++){
+     if(n>1)await expect(step).toContainText(s+' / '+n+' 步')
+     await expect(slide.locator('[data-step="'+s+'"]').first()).toBeVisible()
+     if(s<n)await expect(slide.locator('[data-step="'+(s+1)+'"]').first()).toBeHidden()
+     await slide.click()
+   }
+ }
+ await expect(num).toHaveValue('8')
+ await expect(step).toBeDisabled()
+ await page.keyboard.press('Home')
+ await page.getByLabel('动画模式').selectOption('off')
+ await slide.click()
+ await expect(num).toHaveValue('2')
+ await expect(slide.locator('p')).toBeVisible()
+ await page.getByLabel('动画模式').selectOption('auto')
+ await expect(slide.locator('p')).toBeHidden()
+ await expect(slide.locator('p')).toBeVisible()
+ await page.getByLabel('动画模式').selectOption('click')
+ await page.keyboard.press('Space')
+ await expect(slide.locator('p')).toBeVisible()
+ await page.keyboard.press('Space')
+ await expect(num).toHaveValue('3')
+ await page.getByTitle('切换连续阅读').click()
+ await expect(page.locator('.stage .pending')).toHaveCount(0)
+ await page.locator('.stage .slide').nth(2).click()
+ await expect(num).toHaveValue('3')
+})
+test('鼠标书写与擦除不触发演示',async({page})=>{
+ await page.goto('/#/focus/6')
+ await page.getByTitle('批注工具').click()
+ await page.getByTitle('蓝色').click()
+ const ink=page.locator('.stage .ink')
+ await ink.click()
+ await expect(ink.locator('g')).toHaveCount(1)
+ await page.getByTitle('橡皮擦').click()
+ await ink.click()
+ await expect(ink.locator('g')).toHaveCount(0)
+ await expect(page.locator('.progress')).toContainText('1 / 5')
+})
+test('触屏轻点推进，滑动跳页',async({browser})=>{
+ const page=await browser.newPage({hasTouch:true,viewport:{width:844,height:390}})
+ await page.goto('/#/focus/3')
+ await page.locator('.stage .slide').tap()
+ await expect(page.locator('.progress')).toContainText('2 / 4')
+ const session=await page.context().newCDPSession(page)
+ for(const [type,x] of [['touchStart',500],['touchMove',350],['touchEnd',0]]){
+  await session.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x,y:190}]:[]})
+ }
+ await expect(page.getByLabel('页码')).toHaveValue('4')
+ await expect(page.locator('.progress')).toContainText('1 / 5')
+ await page.close()
+})

@@ -7,8 +7,8 @@ test('文稿库与组合筛选', async({page})=>{
  await expect(cards).toHaveCount(decks.length)
  await page.waitForLoadState('networkidle')
  await page.screenshot({path:'.local/home.png'})
- await page.locator('nav button').filter({hasText:'学习方法'}).click()
- await expect(cards).toHaveCount(decks.filter(d=>d.category==='学习方法').length)
+ await page.locator('nav button').filter({hasText:'示例文稿'}).click()
+ await expect(cards).toHaveCount(decks.filter(d=>d.category==='示例文稿').length)
  await page.getByRole('searchbox').fill('手电筒')
  await expect(page.getByLabel('打开费曼学习法',{exact:true}).first()).toBeVisible()
  await page.getByTitle('筛选').click()
@@ -22,5 +22,3 @@ test('文稿库与组合筛选', async({page})=>{
  await page.getByText('我的收藏',{exact:true}).first().click()
  await expect(page.locator('.list article')).toHaveCount(1)
 })
-
-

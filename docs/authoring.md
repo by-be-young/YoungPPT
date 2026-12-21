@@ -28,14 +28,15 @@ npm run page -- study-time table compare "对照分配方案"
 
 | 字段 | 规则 |
 | --- | --- |
-| title、category | 与封面完全一致。优先复用现有分类 |
+| title、category | 与封面完全一致。示例统一归为“示例文稿”，主题保留为标签。正式课程按学科分类 |
 | tags、description | 非空关键词数组和一句学习收益。用于搜索 |
 | date | 最近一次实际更新日，YYYY-MM-DD |
 | accent | 固定 #416c5c，禁止 dark 主题 |
+| edition | 可选。只有整份换题时才指定新的英文短名，以隔离旧阅读进度与笔迹。日常修订保持原值 |
 | pages | 数组。每项有 type、file、title。首尾固定 cover、end，至少一页正文 |
 | featured、image | 可选。精选顺序为正整数，图片固定 art/hills.webp |
 
-模板中的 {{字段}} 整体替换为纯文本。特殊字符按 HTML 实体转义。如需更新标题，同步清单和封面。插图填写相对 public 的路径，如 art/notes.svg。建议方形、透明底、深绿描线和低饱和纸色填充。alt 简述图示传达的信息。文件名只用小写字母、数字、连字符。不得在内容目录放草稿或未登记文件。来源简注写在图表页，长链接、许可与核验记录写入 docs/sources/ 下同名 Markdown。
+模板中的 {{字段}} 整体替换为纯文本。特殊字符按 HTML 实体转义。如需更新标题，同步清单和封面。封面和概念页填写本地实拍照片路径，如 art/notes.jpg。选取主体居中的照片并在 docs/sources/photos.md 登记路径、作者、来源与许可。alt 简述图示传达的信息。文件名只用小写字母、数字、连字符。不得在内容目录放草稿或未登记文件。来源简注写在图表页，长链接、许可与核验记录写入 docs/sources/ 下同名 Markdown。
 
 ## 4. 验收
 

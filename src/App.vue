@@ -1,7 +1,7 @@
 <script setup>
 import {ref,computed,onMounted,onUnmounted,watch} from 'vue'
 import {Clock3,Star,Search,Settings,BookOpen,PanelLeft,ChevronLeft,ChevronRight,ChevronDown,Play,Layers,LayoutGrid,List,X,Sparkles,ArrowUpRight,SlidersHorizontal,SearchX,LibraryBig} from '@lucide/vue'
-import {decks,favorites,recent,animate,layout,mode,pinned,saved} from './data'
+import {decks,favorites,recent,animationMode,layout,mode,pinned,saved} from './data'
 import Slide from './Slide.vue'
 import Reader from './Reader.vue'
 const url=ref(location.hash)
@@ -145,7 +145,7 @@ onUnmounted(()=>window.removeEventListener('keydown',keys))
     <div class="sheet"><header><h2>{{modal}}</h2><button class="icon" title="关闭" @click="dialog.close()"><X/></button></header>
     <template v-if="modal==='偏好设置'">
       <label>打开文稿时<select v-model="mode"><option value="single">单页演示</option><option value="scroll">连续阅读</option></select></label>
-      <label>自动播放入场动画<input type="checkbox" v-model="animate"></label>
+      <label>单页演示动画<select v-model="animationMode"><option value="click">点击分步</option><option value="auto">自动播放</option><option value="off">关闭动画</option></select></label>
       <label>固定页面目录<input type="checkbox" v-model="pinned"></label>
       <p>偏好、阅读进度和收藏保存在当前浏览器。</p>
     </template>
@@ -163,6 +163,3 @@ onUnmounted(()=>window.removeEventListener('keydown',keys))
   </dialog>
 </div>
 </template>
-
-
-

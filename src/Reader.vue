@@ -2,7 +2,7 @@
 import {ref,computed,onMounted,onUnmounted,nextTick,watch} from 'vue'
 import {ChevronLeft,ChevronRight,ArrowLeft,PanelLeft,Pin,PinOff,Maximize,Minimize,Presentation,Rows2,WandSparkles,X} from '@lucide/vue'
 import Slide from './Slide.vue'
-import {recent,pinned,mode,animate} from './data'
+import {recent,pinned,mode,animate,animationMode} from './data'
 import './reader.css'
 import Ink from './Ink.vue'
 import {colors,useInk} from './ink'
@@ -22,11 +22,23 @@ function selectPen(c){
 }
 const stage=ref(),reader=ref(),toc=ref()
 const scrolling=computed(()=>mode.value==='scroll')
+const step=ref(1)
+const steps=computed(()=>scrolling.value||!animate.value?1:deck.pages[page.value-1].steps)
+watch([page,mode,animationMode],()=>{step.value=1},{flush:'sync'})
+watch([page,step,animationMode,mode,armed],(_,__,cleanup)=>{
+ if(animationMode.value!=='auto'||step.value>=steps.value||armed.value)return
+ const timer=setTimeout(()=>step.value++,1250)
+ cleanup(()=>clearTimeout(timer))
+},{immediate:true})
+function advance(){
+ if(step.value<steps.value)step.value++
+ else go(page.value+1)
+}
 const open=ref(pinned.value)
 const full=ref(false)
 const visible=computed(()=>deck.pages.map((p,i)=>({...p,n:i+1})).filter(p=>scrolling.value||p.n===page.value))
 function remember(){
- recent.value[deck.id]={page:page.value,time:Date.now()}
+ recent.value[deck.id]={page:page.value,time:Date.now(),edition:deck.edition}
  history.replaceState(null,'','#/'+deck.id+'/'+page.value)
  toc.value?.querySelector('.current')?.scrollIntoView({block:'nearest'})
 }
@@ -84,20 +96,23 @@ function keys(e){
    else exit()
    return
  }
- if(e.key===' '&&e.target.closest('button'))return
- const targets={ArrowLeft:page.value-1,ArrowUp:page.value-1,PageUp:page.value-1,ArrowRight:page.value+1,ArrowDown:page.value+1,PageDown:page.value+1,' ':page.value+1,Home:1,End:total}
+ if(e.key===' '&&!e.target.closest('button')){e.preventDefault();advance();return}
+ const targets={ArrowLeft:page.value-1,ArrowUp:page.value-1,PageUp:page.value-1,ArrowRight:page.value+1,ArrowDown:page.value+1,PageDown:page.value+1,Home:1,End:total}
  if(Object.hasOwn(targets,e.key)){e.preventDefault();go(targets[e.key])}
  if(e.key.toLowerCase()==='f')fullscreen()
 }
 let swipe
 function start(e){
- if(!scrolling.value&&e.pointerType==='touch')swipe=[e.clientX,e.clientY]
+ swipe=null
+ if(scrolling.value||armed.value||!e.isPrimary||e.button!==0||e.pointerType==='pen'||!e.target.closest('.slide'))return
+ swipe={id:e.pointerId,x:e.clientX,y:e.clientY}
 }
 function end(e){
- if(!swipe||e.pointerType!=='touch')return
- const dx=e.clientX-swipe[0],dy=e.clientY-swipe[1]
- if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(page.value+(dx<0?1:-1))
+ if(!swipe||swipe.id!==e.pointerId||armed.value)return
+ const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y
  swipe=null
+ if(Math.hypot(dx,dy)<10)advance()
+ else if(e.pointerType==='touch'&&Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy))go(page.value+(dx<0?1:-1))
 }
 const observer=new ResizeObserver(align)
 watch(page,remember,{flush:'post'})
@@ -128,7 +143,11 @@ onUnmounted(()=>{
   <button class="tool" :title="scrolling?'切换单页演示':'切换连续阅读'" @click="mode=scrolling?'single':'scroll'">
    <Presentation v-if="scrolling"/><Rows2 v-else/><span>{{scrolling?'单页演示':'连续阅读'}}</span>
   </button>
-  <button class="tool" :class="{active:animate}" :title="animate?'关闭动画':'开启动画'" @click="animate=!animate"><WandSparkles/><span>动画{{animate?'开':'关'}}</span></button>
+  <label v-if="!scrolling" class="animation-mode"><WandSparkles/>
+    <select aria-label="动画模式" v-model="animationMode" @change="$event.target.blur()">
+     <option value="click">点击分步</option><option value="auto">自动播放</option><option value="off">关闭动画</option>
+    </select>
+  </label>
   <button class="icon" :title="full?'退出全屏':'全屏演示'" @click="fullscreen"><Minimize v-if="full"/><Maximize v-else/></button>
  </header>
  <div class="reader-body">
@@ -141,13 +160,17 @@ onUnmounted(()=>{
     </button>
    </nav>
   </aside>
-  <div class="stage" ref="stage" :class="{continuous:scrolling}" @scroll.passive="track" @pointerdown="start" @pointerup="end">
-    <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="animate&&page===p.n" :data-page="p.n">
+  <div class="stage" ref="stage" :class="{continuous:scrolling}" @scroll.passive="track" @pointerdown="start" @pointerup="end" @pointercancel="swipe=null">
+    <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="animate&&!scrolling" :step="step" :data-page="p.n">
       <Ink :strokes="strokes[p.file]||[]" :armed="armed" :erase="erase" :width="width" :color="color" :scrolling="scrolling" @change="update(p.file,$event)" @activate="swipe=null;page=p.n"/>
     </Slide>
   </div>
  </div>
  <footer class="controls">
+  <button v-if="!scrolling" class="progress" :disabled="page===total&&step===steps" @click="advance" aria-live="polite">
+    <span v-if="steps>1">{{step}} / {{steps}} 步</span>
+    {{step<steps?'下一步':page===total?'已结束':'翻页'}}<ChevronRight v-if="page<total||step<steps"/>
+  </button>
   <button class="icon" title="上一页" :disabled="page===1" @click="go(page-1)"><ChevronLeft/></button>
   <label><input aria-label="页码" type="number" min="1" :max="total" :value="page" @change="go($event.target.value);$event.target.value=page" @keydown.enter="$event.target.blur()"> / {{total}}</label>
   <button class="icon" title="下一页" :disabled="page===total" @click="go(page+1)"><ChevronRight/></button>

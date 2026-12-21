@@ -3,6 +3,7 @@ import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
 const templates=new Map(readdirSync('templates').map(file=>[file.slice(0,-5),parseFragment(readFileSync('templates/'+file,'utf8'))]))
+const photos=readFileSync('docs/sources/photos.md','utf8')
 const children=n=>n.childNodes.filter(c=>c.nodeName!=='#text'||c.value.trim())
 const attributes=n=>Object.fromEntries(n.attrs.map(a=>[a.name,a.value]))
 const escape=s=>s.replace(/[.*+?^$\x7b\x7d()|[\]\\]/g,'\\$&')
@@ -38,7 +39,11 @@ export function validate(path,type,deck,source=readFileSync(path,'utf8')){
  }
  compare(expected,parseFragment(source,{onParseError:e=>assert.fail(path+' '+e.code)}))
  if(type==='cover')ok(fields.文稿标题===deck.title&&fields.分类===deck.category,'封面信息须与清单一致')
- if(fields.插图路径)ok(/^art\/[a-z0-9-]+\.(svg|webp|png|jpg)$/.test(fields.插图路径)&&existsSync('public/'+fields.插图路径),'插图路径无效')
+ if(fields.插图路径){
+   const path=fields.插图路径
+   ok(/^art\/[a-z0-9-]+\.(webp|png|jpg)$/.test(path)&&existsSync('public/'+path),'需使用本地照片')
+   ok(photos.includes('| '+path+' |'),'请在 docs/sources/photos.md 登记照片来源')
+ }
  if(type==='chart'){
    const nums=['上限','值一','值二','值三'].map(k=>fields[k])
    ok(nums.every(n=>/^\d+(\.\d+)?$/.test(n)&&Number.isFinite(+n)&&+n<=+nums[0])&&+nums[0]>0,'数值应在 0 与上限之间')

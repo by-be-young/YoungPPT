@@ -53,3 +53,18 @@
 .palette input{width:74px;accent-color:var(--green)}
 .message{top:10px;bottom:auto;position:fixed;z-index:4;background:#254b40;color:white;font-size:14px}
 .pen button,.pen a,.pen input{cursor:default;touch-action:none}
+.animation-mode,.progress{display:inline-flex;align-items:center;gap:6px;border-radius:8px;background:var(--pale);color:var(--green);font-size:14px;padding:8px 10px;white-space:nowrap}
+.animation-mode select{background:transparent;border:0;color:inherit;cursor:pointer}
+.progress{position:absolute;left:18px}
+.progress span{font-variant-numeric:tabular-nums;margin-right:6px}
+.progress svg{width:15px}
+.stage:not(.continuous) .ink:not(.armed){cursor:pointer}
+.pen .stage .ink{cursor:crosshair}
+@media(max-width:680px),(max-height:540px){
+ .animation-mode,.progress{font-size:12px;padding:7px 5px}
+ .animation-mode svg,.progress svg{display:none}
+ .progress{position:static}
+ .progress span{margin-right:0}
+ .brush{margin-left:0}
+}
+@media(max-width:365px){.progress span{display:none}}
