@@ -1,8 +1,14 @@
 <script setup>
 import {ref,computed,onMounted,onUnmounted,watch} from 'vue'
-import {PanelsTopLeft,Clock3,Star,Search,Settings2,Settings,BookOpen,PanelLeft,ChevronLeft,ChevronRight,ChevronDown,Play,Layers,LayoutGrid,List,X,Sparkles,ArrowUpRight,SlidersHorizontal,SearchX,LibraryBig,FolderOpen} from '@lucide/vue'
+import {Clock3,Star,Search,Settings,BookOpen,PanelLeft,ChevronLeft,ChevronRight,ChevronDown,Play,Layers,LayoutGrid,List,X,Sparkles,ArrowUpRight,SlidersHorizontal,SearchX,LibraryBig} from '@lucide/vue'
 import {decks,favorites,recent,animate,layout,mode,pinned,saved} from './data'
 import Slide from './Slide.vue'
+import Reader from './Reader.vue'
+const url=ref(location.hash)
+const activeDeck=computed(()=>decks.find(d=>d.id===url.value.split('/')[1]))
+const update=()=>url.value=location.hash
+window.addEventListener('hashchange',update)
+watch(activeDeck,d=>document.title=(d?.title||'文稿库')+' · YoungPPT',{immediate:true})
 
 const nav=[['文稿库',LibraryBig],['最近浏览',Clock3],['我的收藏',Star]]
 const palette=['#477564','#86a798','#a6b698','#6d958e','#8f9f83','#598379']
@@ -44,7 +50,7 @@ function toggleMenu(){
   else collapsed.value=!collapsed.value
 }
 function keys(e){
-  if(dialog.value?.open)return
+  if(activeDeck.value||dialog.value?.open)return
   if(e.key==='Escape'){popup.value='';drawer.value=false;search.value?.blur()}
   if(e.key==='/'&&document.activeElement!==search.value&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search.value?.focus()}
 }
@@ -55,7 +61,8 @@ onMounted(()=>window.addEventListener('keydown',keys))
 onUnmounted(()=>window.removeEventListener('keydown',keys))
 </script>
 <template>
-<div class="library" :class="{collapsed,drawer}" @click="popup=''">
+<Reader v-if="activeDeck" :key="activeDeck.id" :deck="activeDeck" :url="url"/>
+<div v-show="!activeDeck" class="library" :class="{collapsed,drawer}" @click="popup=''">
   <div class="veil" v-if="drawer" @click="drawer=false"></div>
   <aside class="sidebar">
     <button class="logo" @click="choose('文稿库')"><img src="/brand.svg" width="37" alt="">YoungPPT</button>
@@ -150,4 +157,5 @@ onUnmounted(()=>window.removeEventListener('keydown',keys))
   </dialog>
 </div>
 </template>
+
 

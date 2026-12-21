@@ -1,0 +1,68 @@
+import {test,expect} from '@playwright/test'
+import {readdirSync,readFileSync} from 'node:fs'
+test('演示、目录、连续阅读和进度',async({page})=>{
+ await page.goto('/#/system/3')
+ const num=page.getByLabel('页码')
+ await expect(num).toHaveValue('3')
+ await page.keyboard.press('ArrowRight')
+ await expect(num).toHaveValue('4')
+ await page.getByTitle('页面目录').click()
+ await page.getByTitle('固定目录').click()
+ await page.locator('.toc nav button').nth(5).click()
+ await expect(num).toHaveValue('6')
+ await page.getByTitle('关闭动画').click()
+ await expect(page.locator('.stage .animated')).toHaveCount(0)
+ await page.screenshot({path:'.local/example.png'})
+ await page.getByTitle('切换连续阅读').click()
+ await expect(page.locator('.stage .slide')).toHaveCount(8)
+ await page.locator('.stage').evaluate(el=>el.scrollTop=el.scrollHeight)
+ await expect(num).toHaveValue('8')
+ await page.getByTitle('切换单页演示').click()
+ await page.getByTitle('返回文稿库').click()
+ await page.getByText('最近浏览',{exact:true}).first().click()
+ await page.locator('.card .open').first().click()
+ await expect(num).toHaveValue('8')
+})
+test('逐页验证画布、文字边界和图片',async({page})=>{
+ await page.goto('/')
+ await page.evaluate(()=>{
+  localStorage.setItem('young:mode','"scroll"')
+  localStorage.setItem('young:animate','false')
+ })
+ await page.reload()
+ for(const id of readdirSync('content')){
+  const d=JSON.parse(readFileSync('content/'+id+'/deck.json'))
+  await page.goto('/#/'+id+'/1')
+  await expect(page.locator('.reader h2')).toHaveText(d.title)
+  await expect(page.locator('.stage .slide')).toHaveCount(d.pages.length)
+  const errors=await page.locator('.stage .canvas').evaluateAll(async els=>{
+   await document.fonts.ready
+   await Promise.all([...document.querySelectorAll('.stage img')].map(i=>i.decode()))
+   return els.flatMap((el,i)=>{
+    const r=el.getBoundingClientRect()
+    const out=[]
+    if(Math.abs(r.width/r.height-16/9)>.002)out.push('ratio')
+    for(const n of el.querySelectorAll('section,h1,p,b,li,th,td,footer,small,strong,span')){
+     const range=document.createRange(); range.selectNodeContents(n)
+     const b=range.getBoundingClientRect()
+     if(b.bottom>r.bottom+1||b.right>r.right+1||b.top<r.top-1||b.left<r.left-1)out.push([i+1,n.tagName,n.textContent.slice(0,20)])
+    }
+    return out
+   })
+  })
+  expect.soft(errors,id).toEqual([])
+ }
+})
+test('手机横竖屏',async({page})=>{
+ for(const [width,height] of [[390,844],[844,390]]){
+  await page.setViewportSize({width,height})
+  await page.goto('/#/system/7')
+  await expect(page.locator('.stage .canvas')).toBeVisible()
+  await page.waitForTimeout(300)
+  const box=await page.locator('.stage .slide').boundingBox()
+  expect(Math.abs(box.width/box.height-16/9)).toBeLessThan(.002)
+  expect(box.x+box.width).toBeLessThanOrEqual(width+1)
+  await page.screenshot({path:'.local/screen'+width+'.png'})
+ }
+})
+
