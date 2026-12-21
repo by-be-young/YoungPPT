@@ -1,0 +1,12 @@
+<section class="figure four">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">四次挥手</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/teardown.svg" alt="TCP 四次挥手消息与状态示意图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>第一次：主动方发 FIN=1，进入 FIN-WAIT-1</span></li>
+    <li data-step="4" data-anim="right"><span>第二次：被动方回 ACK=1，进入 CLOSE-WAIT，主动方进入 FIN-WAIT-2</span></li>
+    <li data-step="5" data-anim="right"><span>第三次：被动方发完剩余数据后发 FIN=1，进入 LAST-ACK</span></li>
+    <li data-step="6" data-anim="right"><span>第四次：主动方回 ACK=1，进入 TIME-WAIT，等待 2MSL 后才关闭</span></li>
+  </ul>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗批注</b>TCP 是全双工的，两个方向各自关闭：对方说“我不发了”后可能还有数据要传，所以 ACK 与 FIN 通常分两次发。</aside>
+</section>

@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">子网规划的扩容与调整</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>承上题：单位地址块为 192.77.32.0/23，三个部门原为 90、60、50 台主机。(1) 若每个部门都新增 4 台主机，重新规划三个子网；(2) 若某部门主机数增至 500 台，原地址块还能满足吗？该怎么办？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>新增 4 台后为 94、64、54 台，每块可用地址数要 ≥ 主机数 + 2。500 台需要 2⁹ − 2 = 510 个可用地址，即主机位 9 位、前缀 /23（块大小 512）。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>94 台仍需 /25 → 192.77.32.0/25；64 台超过 /26 的 62 个，必须升为 /25 → 192.77.32.128/25；54 台用 /26 → 192.77.33.0/26。若一个部门独占 /23，整块 192.77.32.0/23 被占满，另外两个部门没有地址。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>(1) 192.77.32.0/25（255.255.255.128）、192.77.32.128/25（255.255.255.128）、192.77.33.0/26（255.255.255.192）。(2) 原 /23 不够：需申请新的公网地址块，或分配私有地址并用 NAT 出网，同时升级局域网的交换设备。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>先算“主机数 + 2”再选前缀：64 > 62 是关键拐点，必须从 /26 升到 /25。500 台只多了 46 台，主机位却从 7 跳到 9，地址块直接翻 4 倍——这就是扩容要提前留余量的原因。</span></footer>
+</section>

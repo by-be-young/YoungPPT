@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">封装成帧与零比特填充</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/framing.svg" alt="原始比特流插入 0 并加上 01111110 帧定界标志示意图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>帧定界：用 01111110 标出帧的开头与结尾</span></li>
+    <li data-step="4" data-anim="right"><span>数据里若恰好出现 01111110，接收方会提前“断句”</span></li>
+    <li data-step="5" data-anim="right"><span>零比特填充：每见 5 个连续 1 就插一个 0，接收方再删掉</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像发短信时正文里要引用“结束”两个字，就先加个转义标记，对方才知道这不是真正的结尾。</aside>
+</section>

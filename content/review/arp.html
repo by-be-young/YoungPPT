@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">ARP 的广播与单播</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/arp.svg" alt="主机 A 广播 ARP 请求、主机 B 单播应答、主机 C 丢弃示意图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>先查 ARP 缓存，有记录就直接封装成帧</span></li>
+    <li data-step="4" data-anim="right"><span>没有记录就广播请求，目的 MAC 填 FF:FF:FF:FF:FF:FF</span></li>
+    <li data-step="5" data-anim="right"><span>只有目标 IP 匹配的主机单播应答，A 把结果写入缓存</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像在小区里拿喇叭喊“谁是 302 的王老师？”全楼都听见，但只有王老师回应，其他人继续干自己的事。</aside>
+</section>

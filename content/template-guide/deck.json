@@ -8,8 +8,8 @@
     "点数差分",
     "占位文本"
   ],
-  "date": "2026-12-21",
-  "description": "逐页展示 16 类母版的 33 种结构：封面、导图、流程、公式、对比表、例题、图解与图表，并说明点数差分的处理方式。",
+  "date": "2026-12-22",
+  "description": "逐页展示 16 类母版的 35 种结构：封面、导图、流程、公式、对比表、例题、图解与图表，并说明点数差分的处理方式。",
   "accent": "#416c5c",
   "pages": [
     {
@@ -53,6 +53,12 @@
       "title": "概念卡片 · 四卡",
       "type": "terms",
       "tone": "sage"
+    },
+    {
+      "file": "terms5.html",
+      "title": "概念卡片 · 五卡",
+      "type": "terms5",
+      "tone": "rose"
     },
     {
       "file": "terms6.html",
@@ -101,6 +107,12 @@
       "title": "行动步骤 · 五步",
       "type": "steps5",
       "tone": "mauve"
+    },
+    {
+      "file": "steps6.html",
+      "title": "行动步骤 · 六步",
+      "type": "steps6",
+      "tone": "blue"
     },
     {
       "file": "formula3.html",

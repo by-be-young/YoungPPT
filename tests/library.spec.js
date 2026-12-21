@@ -18,7 +18,7 @@ test('文稿库与组合筛选', async({page})=>{
  await page.locator('nav button').filter({hasText:'计网'}).click()
  await expect(cards).toHaveCount(decks.filter(d=>d.category==='计网').length)
  await page.locator('nav button').filter({hasText:'文稿库'}).first().click()
- await page.getByRole('searchbox').fill('香农')
+ await page.getByRole('searchbox').fill('曼彻斯特')
  await expect(cards).toHaveCount(1)
  await page.getByRole('searchbox').fill('手电筒')
  await expect(cards).toHaveCount(0)

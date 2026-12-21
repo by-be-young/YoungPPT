@@ -6,3 +6,5 @@
 | --- | --- | --- |
 | art/focus.jpg | [Vladimir Srajber](https://www.pexels.com/photo/close-up-of-a-bunch-of-cables-plugged-into-a-device-13963756/) | 网线连接交换机端口，链路指示灯亮起 |
 | art/fiber.jpg | [Brett Sayles](https://www.pexels.com/photo/cables-connected-to-fiber-optic-switch-in-building-4497197/) | 接在光纤设备端口上的光纤跳线 |
+| art/rack.jpg | [Brett Sayles](https://www.pexels.com/photo/2881233/) | 机柜里插满跳线的交换机端口，链路指示灯亮起 |
+| art/smartphone.jpg | [RDNE Stock project](https://www.pexels.com/photo/close-up-shot-of-a-person-sending-text-message-4921398/) | 双手拿着手机在聊天界面输入消息 |

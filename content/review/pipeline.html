@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">分组交换的流水线</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/pipeline.svg" alt="4 个分组经 3 段链路的流水线时序图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>每个分组在每段链路上都要完整发一遍，T 是一个分组的发送时延</span></li>
+    <li data-step="4" data-anim="right"><span>第 1 个分组走完 3 段要 3T，之后每隔 T 就有一组到达</span></li>
+    <li data-step="5" data-anim="right"><span>n 个分组、k 段链路，总时延 =（n + k − 1）T</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像流水线包饺子：擀皮、放馅、捏花各管一站，第一个饺子走完 3 站，之后每隔一站的时间就出一个。</aside>
+</section>

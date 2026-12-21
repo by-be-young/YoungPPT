@@ -1,0 +1,12 @@
+<section class="figure four">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">IP 数据报首部</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/ipv4-header.svg" alt="IPv4 首部 5 行 × 32 位字段布局示意图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>版本 4 位、首部长度 4 位、区分服务 8 位、总长度 16 位</span></li>
+    <li data-step="4" data-anim="right"><span>标识 16 位、标志 3 位、片偏移 13 位，分片与重组靠它们</span></li>
+    <li data-step="5" data-anim="right"><span>生存时间 TTL、协议、首部检验和：TTL 每跳减 1，为 0 丢弃</span></li>
+    <li data-step="6" data-anim="right"><span>源 IP 地址与目的 IP 地址各占 32 位</span></li>
+  </ul>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗批注</b>IP 首部像快递面单：单号（标识）、收件地址（目的 IP）、寄件地址（源 IP）、保鲜期（TTL）和“能拆几包”（标志与片偏移）。首部长度以 4 B 为单位，值为 5 就是 20 B；片偏移以 8 B 为单位，路由器只分片、目的主机才重组；IPv6 首部固定 40 B，地址 128 位用冒号十六进制。</aside>
+</section>

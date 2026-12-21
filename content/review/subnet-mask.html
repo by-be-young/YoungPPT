@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">子网掩码与按位与</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/subnet-mask.svg" alt="202.168.12.72/26 的掩码与末字节按位与示意图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>/26 表示前 26 位是网络前缀，掩码为 255.255.255.192</span></li>
+    <li data-step="4" data-anim="right"><span>网络地址 = IP 地址与掩码逐位按位与</span></li>
+    <li data-step="5" data-anim="right"><span>末字节 72 与 192 按位与得 64，网络地址为 202.168.12.64</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>掩码像一张筛网：为 1 的地方留下（网络号），为 0 的地方漏掉（主机号）。按位与就是两位都为 1 才得 1。</aside>
+</section>

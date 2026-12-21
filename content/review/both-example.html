@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">奈氏与香农的双重约束</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>某信道带宽 50 kHz，采用 8 种状态的码元传输，信噪比 20 dB。求奈氏准则与香农定理分别给出的极限数据率，并确定实际最大数据率。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>W = 50 kHz，V = 8；20 dB 换算 S/N = 10² = 100。分别代入 C = 2W log₂V 与 C = W log₂(1 + S/N)，再取小。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>奈氏：2 × 50000 × log₂8 = 100000 × 3 = 300000 bit/s。香农：50000 × log₂(1 + 100) ≈ 50000 × 6.658 ≈ 332916 bit/s。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>奈氏 300 kbit/s，香农约 332.9 kbit/s；两者取较小值，实际最大数据率为 300 kbit/s。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>log₂8 = 3 是整数，先算奈氏；香农 332.9 大于 300，由奈氏“卡脖子”。若 V 改成 4，奈氏只有 200 kbit/s，上限随之降低。</span></footer>
+</section>

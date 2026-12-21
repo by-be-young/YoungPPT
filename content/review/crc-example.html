@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">CRC 码字的计算</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>待发送信息位为 10010111001，生成多项式 G(x) = x⁴ + x³ + 1。求发送端发送的码字，并说明接收端怎样判断传输是否出错。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>G(x) 最高次为 4，除数 G = 11001（5 位），余数 r = 4 位；先补 4 个 0，再模 2 除法。目标：4 位余数 → 13 位码字。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>信息位后补 0000 得 100101110010000；用 11001 做模 2 除法（逐位异或、不借位），7 步后余数为 0100；用 0100 替换末尾补的 4 个 0。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>发送码字为 100101110010100（信息位 10010111001 + 余数 0100）。接收端用同一个 11001 去除收到的码字，余数为 0 判为无错。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>余数不足 4 位要在前面（高位）补 0；反算 100101110010100 ÷ 11001 余数为 0000。若接收端余数非 0，说明传输中出了错，以太网直接丢弃该帧。</span></footer>
+</section>

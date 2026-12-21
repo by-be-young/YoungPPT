@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">零比特填充的位串</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>待发送的比特串为 01111100111111010。请写出按零比特填充法处理后的比特串。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>从左向右扫描，每出现 5 个连续的 1，就在其后立即插入一个 0；原串 17 位，填充后应为 19 位。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>原串切成 0 | 11111 | 00 | 11111 | 1 | 010；两处 5 连 1 后各插一个 0：0 11111 0 00 11111 0 1 010。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>填充后为 0111110001111101010；发送时再在首尾各加 01111110 作帧定界标志。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>反向核对：接收方每见 5 个连续 1 就删掉紧跟的 0，还原后正好 17 位；别把“11111 1”里的 6 个 1 少算一处。</span></footer>
+</section>

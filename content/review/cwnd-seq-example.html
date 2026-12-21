@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">拥塞窗口与发送序号</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>承上题：ssthresh 初值 8（报文段），cwnd 升到 10 时超时，之后启用慢开始与拥塞避免。第 1 个报文段序号 seq = 0，每段 1000 B。经过 15 轮次后，再次发送时报文段的 seq 最大可能是多少？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>前 12 轮 cwnd 为 1、2、4、8、9、10、1、2、4、5、6、7（段）；第 13～15 轮继续慢开始与拥塞避免。先求 15 轮共发了多少段，再换算成字节序号。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>前 12 轮发送 1+2+4+8+9+10+1+2+4+5+6+7 = 59 段；超时后 ssthresh = 5，第 13～15 轮 cwnd = 8、9、10，再发 8+9+10 = 27 段；15 轮累计 59+27 = 86 段，共 86000 B。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>第 15 轮发出的最后一个报文段 seq = (86 − 1) × 1000 = 85000；若指第 16 轮第一个报文段，则 seq = 86000。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>序号从 0 开始，第 k 段 seq = (k − 1) × 1000，别直接用 86 × 1000。核对 cwnd：15 轮累计发送量等于各轮 cwnd 之和，与序号计算互为验算。</span></footer>
+</section>

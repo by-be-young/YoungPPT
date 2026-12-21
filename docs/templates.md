@@ -1,6 +1,6 @@
 # 学习文稿母版契约 v4
 
-模板是可直接复制的静态 HTML 片段。共 **16 类母版、33 种结构**：16 个基础母版覆盖固定结构，17 个点数变体覆盖卡片、导图、流程、公式、图解、图表与对比表的常见点数差分。示例文稿《文稿模板》（`content/template-guide/`，35 页）逐页演示全部结构，正文均为占位文本。括号内字数是排版建议，最终以浏览器无溢出为准；所有标题必须是 20 字以内的名词性短语。
+模板是可直接复制的静态 HTML 片段。共 **16 类母版、35 种结构**：16 个基础母版覆盖固定结构，19 个点数变体覆盖卡片、导图、流程、公式、图解、图表与对比表的常见点数差分。示例文稿《文稿模板》（`content/template-guide/`，37 页）逐页演示全部结构，正文均为占位文本。括号内字数是排版建议，最终以浏览器无溢出为准；所有标题必须是 20 字以内的名词性短语；编号分点必须同级并列，不得用定义、总述或例外凑数。
 
 ## 基础母版
 
@@ -23,6 +23,8 @@
 | [chart](../templates/chart.html) | `标题`、`标签一`、`上限`、`值一`、`单位`、`标签二`、`值二`、`标签三`、`值三`、`数据口径及来源` | 4 | [图表页 · 三条](../content/template-guide/chart.html) |
 | [end](../templates/end.html) | `任务`（名词性短语）、`交付物与验收标准` | 2 | [结束页](../content/template-guide/end.html) |
 
+> 字段名 `结论与来源`、`数据口径及来源` 是模板占位名：填写时只写结论、口诀或数据口径（统计对象、时间与算法），不写“来源：……”等出处；出处、许可与核验记录写入 `docs/sources/`（见 [内容规范](content-spec.md) 第 8 节）。
+
 ## 点数变体
 
 同一母版只改变点数与对应栅格，不改变视觉语言；字段按 `一、二、三、四、五、六` 连续编号，`data-step` 随点数顺延。
@@ -32,10 +34,12 @@
 | [terms2](../templates/terms2.html) | 2 张卡片，2 列 | `术语一`–`二`、`解释一`–`二` | 4 | [概念卡片 · 双卡](../content/template-guide/terms2.html) |
 | [terms3](../templates/terms3.html) | 3 张卡片，3 列 | `术语一`–`三`、`解释一`–`三` | 5 | [概念卡片 · 三卡](../content/template-guide/terms3.html) |
 | [terms6](../templates/terms6.html) | 6 张卡片，3 × 2 | `术语一`–`六`、`解释一`–`六` | 8 | [概念卡片 · 六卡](../content/template-guide/terms6.html) |
+| [terms5](../templates/terms5.html) | 5 张卡片，上 3 下 2 居中 | `术语一`–`五`、`解释一`–`五` | 7 | [概念卡片 · 五卡](../content/template-guide/terms5.html) |
 | [map2](../templates/map2.html) | 2 条分支 | `分支一`–`二`、`解释一`–`二` | 3 | [思维导图 · 双分支](../content/template-guide/map2.html) |
 | [map4](../templates/map4.html) | 4 条分支 | `分支一`–`四`、`解释一`–`四` | 5 | [思维导图 · 四分支](../content/template-guide/map4.html) |
 | [steps2](../templates/steps2.html) | 2 步流程 | `动作一`–`二`、`检查标准` | 3 | [行动步骤 · 两步](../content/template-guide/steps2.html) |
 | [steps5](../templates/steps5.html) | 5 步流程 | `动作一`–`五`、`检查标准` | 6 | [行动步骤 · 五步](../content/template-guide/steps5.html) |
+| [steps6](../templates/steps6.html) | 6 步流程 | `动作一`–`六`、`检查标准` | 7 | [行动步骤 · 六步](../content/template-guide/steps6.html) |
 | [formula3](../templates/formula3.html) | 3 个符号 | `公式`、`符号一`–`三`、`含义一`–`三`、`通俗解释`、`记忆口诀` | 7 | [核心公式 · 三符号](../content/template-guide/formula3.html) |
 | [formula5](../templates/formula5.html) | 5 个符号 | `公式`、`符号一`–`五`、`含义一`–`五`、`通俗解释`、`记忆口诀` | 9 | [核心公式 · 五符号](../content/template-guide/formula5.html) |
 | [table-4r](../templates/table-4r.html) | 2 对象 × 4 行，3 列 | `维度一`–`四`、`甲一`–`四`、`乙一`–`四` | 6 | [对比表 · 两对象四行](../content/template-guide/table-4r.html) |
@@ -50,6 +54,8 @@
 ### 超出上表的差分
 
 - 表格超过 4 列或 4 行：先压缩每格到 14 字内；仍放不下就按主题拆成两张表，或改用 `terms` / `flow`。不要私加行、列或缩字。
+- 若内容含多种分类依据或观察角度，不要借表格的列或结论行混排；按分类依据或角度拆页，每页选最贴合的单一点数结构（如 2 对象用 `table`、4 对象用 `table4`、5 类用 `terms5`）。页数服从内容关系，不要求各章页数对称，也不要求每页凑满某个点数变体。
+- 编号分点必须同级并列：5 个并列概念用 `terms5`，6 个并列步骤用 `steps6`；不能用“定义 + 若干类型”硬凑 6 卡。若自然点数是尚未覆盖的数量（如 7 个并列项），不得用无关内容凑数，应先判断能否按逻辑拆页；确需同页呈现时，按「维护模板体系」新增同风格点数变体并补示例与测试，而不是手改单页行列数。
 - 卡片超过 6 张、导图超过 4 分支、流程超过 5 步、公式超过 5 个符号、图解或图表超过 4 条：拆成两页；同级要点保持相同句式。
 - 确需新增固定点数时，按「维护模板体系」同步新增模板文件、样式、`scripts/check.js` 的标题映射与测试，并在《文稿模板》补一页占位示例。
 

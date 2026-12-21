@@ -1,0 +1,557 @@
+{
+  "title": "计网理论总复习",
+  "category": "计网",
+  "tags": [
+    "计算机网络",
+    "总复习",
+    "子网划分",
+    "路由",
+    "TCP",
+    "期末复习"
+  ],
+  "date": "2026-12-22",
+  "description": "把六章内容串成一条线：用快递、打电话、寄信等生活例子讲清五层协议，配 18 张手绘图解和 17 道代表性例题，考前快速过一遍。",
+  "accent": "#416c5c",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "计网理论总复习",
+      "type": "cover",
+      "tone": "teal"
+    },
+    {
+      "file": "journey.html",
+      "title": "一条消息的旅程",
+      "type": "concept",
+      "tone": "blue"
+    },
+    {
+      "file": "map.html",
+      "title": "计网复习全景图",
+      "type": "map",
+      "tone": "sage"
+    },
+    {
+      "file": "divider-01.html",
+      "title": "概述与体系结构",
+      "type": "divider",
+      "tone": "blue"
+    },
+    {
+      "file": "network-parts.html",
+      "title": "网络的组成：硬件、软件与协议",
+      "type": "terms3",
+      "tone": "clay"
+    },
+    {
+      "file": "network-edge-core.html",
+      "title": "网络的组成：边缘部分与核心部分",
+      "type": "table",
+      "tone": "blue"
+    },
+    {
+      "file": "network-subnets.html",
+      "title": "网络的组成：资源子网与通信子网",
+      "type": "table",
+      "tone": "sage"
+    },
+    {
+      "file": "network-coverage.html",
+      "title": "网络的分类：按覆盖范围",
+      "type": "table4",
+      "tone": "ochre"
+    },
+    {
+      "file": "network-transmission.html",
+      "title": "网络的分类：按传输技术",
+      "type": "table",
+      "tone": "teal"
+    },
+    {
+      "file": "network-usage.html",
+      "title": "网络的分类：按使用者",
+      "type": "table",
+      "tone": "mauve"
+    },
+    {
+      "file": "network-topology.html",
+      "title": "网络的分类：按拓扑结构",
+      "type": "terms5",
+      "tone": "rose"
+    },
+    {
+      "file": "switching.html",
+      "title": "电路、报文与分组交换",
+      "type": "table3",
+      "tone": "blue"
+    },
+    {
+      "file": "pipeline.html",
+      "title": "分组交换的流水线",
+      "type": "figure",
+      "tone": "sage"
+    },
+    {
+      "file": "pipeline-example.html",
+      "title": "分组交换的流水线时延",
+      "type": "example",
+      "tone": "clay"
+    },
+    {
+      "file": "delay.html",
+      "title": "发送时延与传播时延",
+      "type": "formula",
+      "tone": "mauve"
+    },
+    {
+      "file": "metrics.html",
+      "title": "网络性能的六项指标",
+      "type": "terms6",
+      "tone": "teal"
+    },
+    {
+      "file": "osi.html",
+      "title": "OSI 七层与 TCP/IP 四层",
+      "type": "figure",
+      "tone": "ochre"
+    },
+    {
+      "file": "protocol-three.html",
+      "title": "协议的三要素",
+      "type": "terms3",
+      "tone": "rose"
+    },
+    {
+      "file": "pdu.html",
+      "title": "协议数据单元",
+      "type": "terms",
+      "tone": "olive"
+    },
+    {
+      "file": "divider-02.html",
+      "title": "物理层",
+      "type": "divider",
+      "tone": "teal"
+    },
+    {
+      "file": "datacom-basics.html",
+      "title": "数据通信的六个基础词",
+      "type": "terms6",
+      "tone": "sage"
+    },
+    {
+      "file": "multiplex.html",
+      "title": "四种信道复用技术",
+      "type": "figure4",
+      "tone": "blue"
+    },
+    {
+      "file": "media.html",
+      "title": "双绞线、同轴电缆、光纤与无线",
+      "type": "table4-4r",
+      "tone": "clay"
+    },
+    {
+      "file": "broadband.html",
+      "title": "四种宽带接入方式",
+      "type": "table4-4r",
+      "tone": "ochre"
+    },
+    {
+      "file": "nyquist.html",
+      "title": "奈氏准则",
+      "type": "formula",
+      "tone": "sage"
+    },
+    {
+      "file": "shannon.html",
+      "title": "香农定理",
+      "type": "formula",
+      "tone": "rose"
+    },
+    {
+      "file": "theorem-table.html",
+      "title": "奈氏准则与香农定理",
+      "type": "table",
+      "tone": "teal"
+    },
+    {
+      "file": "both-example.html",
+      "title": "奈氏与香农的双重约束",
+      "type": "example",
+      "tone": "blue"
+    },
+    {
+      "file": "duplex.html",
+      "title": "通信方式的三种方向",
+      "type": "figure",
+      "tone": "clay"
+    },
+    {
+      "file": "divider-03.html",
+      "title": "数据链路层",
+      "type": "divider",
+      "tone": "olive"
+    },
+    {
+      "file": "framing.html",
+      "title": "封装成帧与零比特填充",
+      "type": "figure",
+      "tone": "blue"
+    },
+    {
+      "file": "bit-stuffing-example.html",
+      "title": "零比特填充的位串",
+      "type": "example",
+      "tone": "teal"
+    },
+    {
+      "file": "error-detect.html",
+      "title": "三种检错方法",
+      "type": "terms3",
+      "tone": "mauve"
+    },
+    {
+      "file": "crc.html",
+      "title": "CRC 的模 2 除法",
+      "type": "figure",
+      "tone": "sage"
+    },
+    {
+      "file": "crc-example.html",
+      "title": "CRC 码字的计算",
+      "type": "example",
+      "tone": "clay"
+    },
+    {
+      "file": "csmacd.html",
+      "title": "CSMA/CD 的四个动作",
+      "type": "figure4",
+      "tone": "rose"
+    },
+    {
+      "file": "min-frame.html",
+      "title": "最小帧长",
+      "type": "formula",
+      "tone": "ochre"
+    },
+    {
+      "file": "min-frame-example.html",
+      "title": "1 km 总线的最小帧长",
+      "type": "example",
+      "tone": "clay"
+    },
+    {
+      "file": "switch.html",
+      "title": "交换机自学习与转发",
+      "type": "figure",
+      "tone": "sage"
+    },
+    {
+      "file": "lan-devices.html",
+      "title": "集线器、交换机与路由器",
+      "type": "table3-4r",
+      "tone": "blue"
+    },
+    {
+      "file": "ethernet-frame.html",
+      "title": "以太网帧的结构",
+      "type": "figure",
+      "tone": "teal"
+    },
+    {
+      "file": "frame-parse-example.html",
+      "title": "以太网帧与 IP 首部的逐层解析",
+      "type": "example",
+      "tone": "blue"
+    },
+    {
+      "file": "ppp.html",
+      "title": "PPP 协议的五个特点",
+      "type": "terms5",
+      "tone": "teal"
+    },
+    {
+      "file": "ppp-states.html",
+      "title": "PPP 的六个工作阶段",
+      "type": "steps6",
+      "tone": "blue"
+    },
+    {
+      "file": "divider-04.html",
+      "title": "网络层",
+      "type": "divider",
+      "tone": "blue"
+    },
+    {
+      "file": "datagram-vc.html",
+      "title": "数据报服务与虚电路服务",
+      "type": "table",
+      "tone": "sage"
+    },
+    {
+      "file": "ipv4-header.html",
+      "title": "IP 数据报首部",
+      "type": "figure4",
+      "tone": "ochre"
+    },
+    {
+      "file": "ipv4-class.html",
+      "title": "IPv4 地址分类",
+      "type": "table4",
+      "tone": "blue"
+    },
+    {
+      "file": "special-ip.html",
+      "title": "五种特殊 IP 地址",
+      "type": "terms5",
+      "tone": "mauve"
+    },
+    {
+      "file": "network-broadcast.html",
+      "title": "网络地址与直接广播地址",
+      "type": "terms2",
+      "tone": "rose"
+    },
+    {
+      "file": "subnet-mask.html",
+      "title": "子网掩码与按位与",
+      "type": "figure",
+      "tone": "teal"
+    },
+    {
+      "file": "subnet-example.html",
+      "title": "子网地址与广播地址",
+      "type": "example",
+      "tone": "clay"
+    },
+    {
+      "file": "subnet-formula.html",
+      "title": "子网数与可用主机数",
+      "type": "formula",
+      "tone": "sage"
+    },
+    {
+      "file": "vlsm-example.html",
+      "title": "按主机数规划子网",
+      "type": "example",
+      "tone": "ochre"
+    },
+    {
+      "file": "vlsm-expand-example.html",
+      "title": "子网规划的扩容与调整",
+      "type": "example",
+      "tone": "teal"
+    },
+    {
+      "file": "aggregation.html",
+      "title": "路由聚合",
+      "type": "figure",
+      "tone": "mauve"
+    },
+    {
+      "file": "aggregation-example.html",
+      "title": "八个 C 类的最大聚合",
+      "type": "example",
+      "tone": "sage"
+    },
+    {
+      "file": "forward-steps.html",
+      "title": "路由器转发分组的四步",
+      "type": "flow",
+      "tone": "blue"
+    },
+    {
+      "file": "lpm-example.html",
+      "title": "最长前缀匹配的下一跳",
+      "type": "example",
+      "tone": "mauve"
+    },
+    {
+      "file": "helpers.html",
+      "title": "网络层的四个帮手",
+      "type": "terms",
+      "tone": "teal"
+    },
+    {
+      "file": "arp.html",
+      "title": "ARP 的广播与单播",
+      "type": "figure",
+      "tone": "rose"
+    },
+    {
+      "file": "routing-compare.html",
+      "title": "距离向量与链路状态",
+      "type": "table-4r",
+      "tone": "clay"
+    },
+    {
+      "file": "rip-example.html",
+      "title": "RIP 路由表的更新",
+      "type": "example",
+      "tone": "olive"
+    },
+    {
+      "file": "ip-vs-mac.html",
+      "title": "IP 地址与 MAC 地址",
+      "type": "table",
+      "tone": "blue"
+    },
+    {
+      "file": "divider-05.html",
+      "title": "传输层",
+      "type": "divider",
+      "tone": "clay"
+    },
+    {
+      "file": "udp-tcp.html",
+      "title": "UDP 与 TCP",
+      "type": "table",
+      "tone": "teal"
+    },
+    {
+      "file": "handshake.html",
+      "title": "三次握手",
+      "type": "figure",
+      "tone": "blue"
+    },
+    {
+      "file": "teardown.html",
+      "title": "四次挥手",
+      "type": "figure4",
+      "tone": "rose"
+    },
+    {
+      "file": "ports.html",
+      "title": "端口号的三档",
+      "type": "terms3",
+      "tone": "mauve"
+    },
+    {
+      "file": "seq-example.html",
+      "title": "TCP 序号与确认号",
+      "type": "example",
+      "tone": "blue"
+    },
+    {
+      "file": "window.html",
+      "title": "发送窗口",
+      "type": "formula3",
+      "tone": "teal"
+    },
+    {
+      "file": "window-example.html",
+      "title": "发送窗口还能发多少",
+      "type": "example",
+      "tone": "clay"
+    },
+    {
+      "file": "cwnd-curve.html",
+      "title": "慢开始与拥塞避免曲线",
+      "type": "figure",
+      "tone": "ochre"
+    },
+    {
+      "file": "cwnd-example.html",
+      "title": "超时后的拥塞窗口轮次",
+      "type": "example",
+      "tone": "teal"
+    },
+    {
+      "file": "cwnd-seq-example.html",
+      "title": "拥塞窗口与发送序号",
+      "type": "example",
+      "tone": "blue"
+    },
+    {
+      "file": "retransmit.html",
+      "title": "可靠传输的五个机制",
+      "type": "terms5",
+      "tone": "rose"
+    },
+    {
+      "file": "fast-recovery.html",
+      "title": "快重传与快恢复",
+      "type": "terms2",
+      "tone": "teal"
+    },
+    {
+      "file": "divider-06.html",
+      "title": "应用层",
+      "type": "divider",
+      "tone": "sage"
+    },
+    {
+      "file": "app-models.html",
+      "title": "C/S、B/S 与 P2P 三种模型",
+      "type": "table3",
+      "tone": "clay"
+    },
+    {
+      "file": "dns.html",
+      "title": "DNS 递归与迭代查询",
+      "type": "figure",
+      "tone": "blue"
+    },
+    {
+      "file": "mail-protocols.html",
+      "title": "SMTP、POP3 与 IMAP",
+      "type": "table3",
+      "tone": "mauve"
+    },
+    {
+      "file": "email.html",
+      "title": "电子邮件的三段旅程",
+      "type": "figure",
+      "tone": "sage"
+    },
+    {
+      "file": "www.html",
+      "title": "WWW 的五个核心术语",
+      "type": "terms5",
+      "tone": "teal"
+    },
+    {
+      "file": "ports-card.html",
+      "title": "常用端口速记卡",
+      "type": "terms6",
+      "tone": "clay"
+    },
+    {
+      "file": "browser-example.html",
+      "title": "浏览器访问校园网主页的协议链",
+      "type": "example",
+      "tone": "olive"
+    },
+    {
+      "file": "divider-07.html",
+      "title": "解题方法与易错点",
+      "type": "divider",
+      "tone": "rose"
+    },
+    {
+      "file": "calc-map.html",
+      "title": "四类计算题的主线",
+      "type": "map4",
+      "tone": "olive"
+    },
+    {
+      "file": "pitfalls-1.html",
+      "title": "易错点清单（一）时延·定理·链路",
+      "type": "terms6",
+      "tone": "ochre"
+    },
+    {
+      "file": "pitfalls-2.html",
+      "title": "易错点清单（二）路由·TCP·应用",
+      "type": "terms6",
+      "tone": "ochre"
+    },
+    {
+      "file": "end.html",
+      "title": "考前自测三题",
+      "type": "end",
+      "tone": "teal"
+    }
+  ]
+}

@@ -6,3 +6,8 @@ import './slides.css'
 import {isolatePen} from './ink'
 isolatePen()
 createApp(App).mount('#app')
+if(import.meta.env.PROD&&'serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register(new URL('./sw.js',document.baseURI)).catch(()=>{})
+  })
+}

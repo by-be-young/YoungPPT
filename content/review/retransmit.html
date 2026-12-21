@@ -1,0 +1,12 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">可靠传输的五个机制</h1>
+  <div class="cards five">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>累计确认</h2><p>确认号之前的所有字节都已收到，即使后续报文先到也不越过缺口</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>失序处理</h2><p>收到失序报文先缓存，仍回重复确认；缺口补齐后确认号再前移</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>超时重传</h2><p>每段设一个计时器，超时未确认就重传丢失的报文段</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>快重传</h2><p>收到 3 个重复确认就立即重传丢失的报文段，不等计时器超时</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>选择确认 SACK</h2><p>首部选项报告收到的非连续字节块，发送方只重传真正缺失的部分</p></article>
+  </div>
+  <p class="foot" data-step="7" data-anim="spotlight">一句话：累计确认只认连续部分，失序先缓存但回重复确认；超时重传慢、快重传快，SACK 只补真正缺口。</p>
+</section>

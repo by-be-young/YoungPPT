@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">分组交换的流水线时延</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>主机 H1 向 H2 发送 980000 B 的文件，经 3 段 100 Mbit/s 的链路、2 个路由器存储转发。分组长 1000 B，其中首部 20 B，不计拆装与传播时延，H2 收完文件至少需要多久？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>每包净荷 1000 − 20 = 980 B，分组数 980000 ÷ 980 = 1000；每包 8000 bit，单段发送时延 T = 8000 ÷ 10⁸ = 80 μs；3 段链路，求总时延。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>最短路径经 3 段链路；第 1 组用 3T 到达，其余 999 组每隔 T 进入一段：总时延 =（1000 + 3 − 1）× 80 μs。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>1002 × 80 μs = 80.16 ms。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>反算：1000 个分组共 1000 × 1000 B = 8×10⁶ bit，纯发送 80 ms；流水线首尾多出 2T = 0.16 ms，合计 80.16 ms，与公式一致。</span></footer>
+</section>

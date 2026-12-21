@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">TCP 序号与确认号</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>甲向乙发送三个 TCP 段，有效载荷分别为 400、500、300 字节，第三个段的序号为 1500。第二段在传输中丢失，乙收到第一段与第三段后各返回一个确认，两个确认号分别是多少？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>TCP 按字节编号：序号是本段第一个字节的编号，确认号是期望收到的下一个字节编号。由第三段序号倒推前两段。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>第三段序号 1500，第二段长 500，故第二段序号 1000；第一段长 400，故第一段序号 600。第一段到达：连续收到 600～999，确认号 1000。第三段到达：缺 1000～1499，按累计确认仍回 1000。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>两个确认号都是 1000，第二个是重复确认。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>验算：600 + 400 = 1000，1000 + 500 = 1500，正好接上第三段。若第二段补到，确认号才会跳到 1800。</span></footer>
+</section>

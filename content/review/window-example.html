@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">发送窗口还能发多少</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>TCP 最大段长 MSS = 1000 B，当前拥塞窗口 cwnd = 4000 B。甲已向乙连续发送 2 个最大段，随后收到第一段的确认，确认段通告接收窗口 rwnd = 2000 B。此时甲还能发送多少字节？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>新发送窗口 = min(cwnd, rwnd) = min(4000, 2000) = 2000 B；已发 2 段共 2000 B，第一段 1000 B 已确认，第二段 1000 B 仍未确认。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>已占用窗口 = 已发未确认 = 1000 B（只剩第二段）；剩余可发 = 发送窗口 − 已占用 = 2000 − 1000 = 1000 B。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>还能发送 1000 B，即 1 个最大段。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>别漏掉在途的第二段：直接答 2000 B 就错了。核对：在途 1000 + 待发 1000 = 发送窗口 2000，刚好用完，且不超过 rwnd 与 cwnd。</span></footer>
+</section>

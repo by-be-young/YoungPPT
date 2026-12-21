@@ -28,11 +28,11 @@ test('拦截结构漂移、漏填、非法公式、独立配色和不一致的�
    expect(()=>validate(path,type,{},html.replace(a,b))).toThrow()
  }
 })
-test('文稿模板覆盖全部 33 种母版结构与点数变体',()=>{
+test('文稿模板覆盖全部 35 种母版结构与点数变体',()=>{
  const templates=readdirSync('templates').filter(f=>f.endsWith('.html')).map(f=>f.slice(0,-5)).sort()
  const deck=JSON.parse(readFileSync('content/template-guide/deck.json','utf8'))
  const used=[...new Set(deck.pages.map(p=>p.type))].sort()
- expect(templates.length).toBe(33)
+ expect(templates.length).toBe(35)
  expect(used).toEqual(templates)
  expect(deck.category).toBe('示例文稿')
  for(const p of deck.pages){

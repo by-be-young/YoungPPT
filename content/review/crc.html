@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">CRC 的模 2 除法</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/crc.svg" alt="信息位 10010111001 除以 11001 求 4 位余数的模 2 除法示意图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>生成多项式写成二进制得除数：x⁴ + x³ + 1 → 11001，最高次 r = 4 决定余数取 4 位</span></li>
+    <li data-step="4" data-anim="right"><span>信息位后补 4 个 0，用模 2 除法除以 11001：逐位异或，不借位也不进位</span></li>
+    <li data-step="5" data-anim="right"><span>得余数 0100，替换补的 4 个 0：码字 = 10010111001 0100</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>模 2 除法和小学除法最大的不同是“不借位”：同一位上相同得 0、不同得 1。余数不够 4 位时要在前面补 0，0100 不能写成 100。</aside>
+</section>

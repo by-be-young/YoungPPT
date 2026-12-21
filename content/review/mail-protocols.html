@@ -1,0 +1,13 @@
+<section class="comparison wide">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">SMTP、POP3 与 IMAP</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">SMTP</th><th scope="col">POP3</th><th scope="col">IMAP</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">方向</th><td>推：把邮件推给服务器</td><td>拉：从服务器下载邮件</td><td>拉：从服务器读取并管理邮件</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">使用环节</th><td>用户代理→发送方服务器；两服务器之间</td><td>收件人用户代理 ← 接收方服务器</td><td>收件人用户代理 ← 接收方服务器</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">端口与特点</th><td>TCP 25，只能发不能收</td><td>TCP 110，读后默认下载到本地</td><td>TCP 143，邮件可留在服务器上</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">口诀：发信用 SMTP（推），收信用 POP3 / IMAP（拉）；SMTP 只能发送，不能用来收邮件。</p>
+</section>

@@ -1,0 +1,148 @@
+# 计网理论总复习（review，90 页）
+
+正式文稿，分类 `计网`，目录 `content/review`。内容依据附件《计网理论总复习》（约 3920 行，覆盖概述与体系结构、物理层、数据链路层、网络层、传输层、应用层与解题速查）重新编排：每章先给生活类比与图解，再精选代表性例题，覆盖速查表的 12 类计算（时延与分组交换、奈氏与香农、CRC、CSMA/CD、子网与广播地址、路由聚合、最长前缀匹配、帧解析、TCP 序号与确认、TCP 窗口、RIP、DNS）。面向已学完一轮、准备期末的初学者，建议按 01～07 顺序通读；首尾两页可单独当自测。学完应能：口述五层各自解决的问题；独立完成上述 12 类计算；说出常用协议与端口。
+
+## 页表
+
+| # | 文件 | 母版 | 标题（名词性短语） | 证据与学习动作 |
+| --- | --- | --- | --- | --- |
+| 1 | cover.html | cover | 计网理论总复习 | 观察机柜跳线实拍，说出这一路数据要经过哪些设备 |
+| 2 | journey.html | concept | 一条消息的旅程 | 据手机聊天照片口述一条消息下行的五层接力 |
+| 3 | map.html | map | 计网复习全景图 | 沿三分支定位六章内容与四类计算题 |
+| 4 | divider-01.html | divider | 概述与体系结构 | 回答章节引导问题：数据要过哪几道“关” |
+| 5 | network-parts.html | terms3 | 网络的组成：硬件、软件与协议 | 从硬件、软件与协议三要素说出网络的组成部分 |
+| 6 | network-edge-core.html | table | 网络的组成：边缘部分与核心部分 | 区分边缘部分与核心部分的分工，并各配一个生活实例 |
+| 7 | network-subnets.html | table | 网络的组成：资源子网与通信子网 | 区分资源子网与通信子网，说明“货”与“路”的分工 |
+| 8 | network-coverage.html | table4 | 网络的分类：按覆盖范围 | 按覆盖范围比较 PAN、LAN、MAN、WAN，记住最基本的两种 |
+| 9 | network-transmission.html | table | 网络的分类：按传输技术 | 按传输技术区分广播式网络与点对点网络，各举一例 |
+| 10 | network-usage.html | table | 网络的分类：按使用者 | 按使用者区分公用网与专用网，判断校园网属于哪类 |
+| 11 | network-topology.html | terms5 | 网络的分类：按拓扑结构 | 按拓扑结构辨认总线型、星型、环型、树型与网状网络 |
+| 12 | switching.html | table3 | 电路、报文与分组交换 | 用包车、整车、快递小包类比三种交换，记住虚电路例外 |
+| 13 | pipeline.html | figure | 分组交换的流水线 | 在流水线时序图上数 4 组 3 段的总时延（n + k − 1）T |
+| 14 | pipeline-example.html | example | 分组交换的流水线时延 | 先独立算 980000 B 文件的时延，再核对 80.16 ms |
+| 15 | delay.html | formula | 发送时延与传播时延 | 说出发送时延与传播时延各自受什么影响 |
+| 16 | metrics.html | terms6 | 网络性能的六项指标 | 用六项指标区分“能力、实际、一个来回、管中比特” |
+| 17 | osi.html | figure | OSI 七层与 TCP/IP 四层 | 把 OSI 七层折叠到 TCP/IP 四层 |
+| 18 | protocol-three.html | terms3 | 协议的三要素 | 为语法、语义、时序各举一个协议例子 |
+| 19 | pdu.html | terms | 协议数据单元 | 按“报文段/用户数据报→分组→帧→比特”复述封装顺序 |
+| 20 | divider-02.html | divider | 物理层 | 回答章节引导问题：0 和 1 靠什么在介质中传输 |
+| 21 | datacom-basics.html | terms6 | 数据通信的六个基础词 | 沿“源点→发送器→信道→接收器→终点”说出码元与比特率的关系 |
+| 22 | multiplex.html | figure4 | 四种信道复用技术 | 在四联图中说出 FDM、TDM、WDM、CDMA 的区别 |
+| 23 | media.html | table4-4r | 双绞线、同轴电缆、光纤与无线 | 从介质、速率、抗干扰与场景比较四种传输介质 |
+| 24 | broadband.html | table4-4r | 四种宽带接入方式 | 比较 xDSL、HFC、FTTH 与无线接入的介质与局限 |
+| 25 | nyquist.html | formula | 奈氏准则 | 说出奈氏准则中 2W 与 log₂V 各管什么 |
+| 26 | shannon.html | formula | 香农定理 | 用 10^(dB/10) 做 dB 与 S/N 的换算 |
+| 27 | theorem-table.html | table | 奈氏准则与香农定理 | 判断何时取奈氏、何时取香农、为何取小 |
+| 28 | both-example.html | example | 奈氏与香农的双重约束 | 独立完成 50 kHz、8 状态、20 dB 的双重约束题 |
+| 29 | duplex.html | figure | 通信方式的三种方向 | 用广播、对讲机、共享以太网、电话区分三种通信方向 |
+| 30 | divider-03.html | divider | 数据链路层 | 回答章节引导问题：怎样把 0/1 变成可检验的帧 |
+| 31 | framing.html | figure | 封装成帧与零比特填充 | 在图上指出帧定界标志与插入的 0 |
+| 32 | bit-stuffing-example.html | example | 零比特填充的位串 | 独立写出 01111100111111010 的填充结果 |
+| 33 | error-detect.html | terms3 | 三种检错方法 | 比较奇偶校验、CRC 与校验和的检错能力 |
+| 34 | crc.html | figure | CRC 的模 2 除法 | 在图上跟一遍 7 步模 2 除法，指出余数 0100 |
+| 35 | crc-example.html | example | CRC 码字的计算 | 独立完成 CRC 码字计算并说明接收端如何判错 |
+| 36 | csmacd.html | figure4 | CSMA/CD 的四个动作 | 复述 CSMA/CD 先听、边发边听、冲突停发、随机重发 |
+| 37 | min-frame.html | formula | 最小帧长 | 解释最短帧长为何等于 R × 2τ |
+| 38 | min-frame-example.html | example | 1 km 总线的最小帧长 | 先算 τ = 5 μs 与 2τ，再核对 1250 B |
+| 39 | switch.html | figure | 交换机自学习与转发 | 沿图说出交换机学习源 MAC、查表、泛洪的流程 |
+| 40 | lan-devices.html | table3-4r | 集线器、交换机与路由器 | 按“看电、看 MAC、看 IP”记住三台设备，补充 VLAN 与 LLC/MAC |
+| 41 | ethernet-frame.html | figure | 以太网帧的结构 | 在帧结构图上指认 14 B 首部、46～1500 B 数据与 FCS |
+| 42 | frame-parse-example.html | example | 以太网帧与 IP 首部的逐层解析 | 用帧解析图定位 N 与 T 偏移，读出目的 MAC、目的 IP 与 UDP |
+| 43 | ppp.html | terms5 | PPP 协议的五个特点 | 说出 PPP 的五项特点：点对点、面向字节、多协议、同步异步、不可靠 |
+| 44 | ppp-states.html | steps6 | PPP 的六个工作阶段 | 按六阶段复述 PPP 建链、鉴别、配网络层与释放链路 |
+| 45 | divider-04.html | divider | 网络层 | 回答章节引导问题：IP 与路由器如何跨网送达 |
+| 46 | datagram-vc.html | table | 数据报服务与虚电路服务 | 用寄平信与约专线类比数据报与虚电路服务 |
+| 47 | ipv4-header.html | figure4 | IP 数据报首部 | 在首部图上指认 TTL、协议、总长度、片偏移 |
+| 48 | ipv4-class.html | table4 | IPv4 地址分类 | 看第一个字节判断 A/B/C/D/E 类与默认掩码 |
+| 49 | special-ip.html | terms5 | 五种特殊 IP 地址 | 给五种特殊 IP 地址各配一个使用场景 |
+| 50 | network-broadcast.html | terms2 | 网络地址与直接广播地址 | 区分网络地址与直接广播地址，理解可用主机数为何减 2 |
+| 51 | subnet-mask.html | figure | 子网掩码与按位与 | 在图上跟着 72 AND 192 = 64 算一遍 |
+| 52 | subnet-example.html | example | 子网地址与广播地址 | 独立算出 202.168.12.72/26 的网段与主机数 |
+| 53 | subnet-formula.html | formula | 子网数与可用主机数 | 分清借位 n、剩余主机位 h 与减 2 的来历 |
+| 54 | vlsm-example.html | example | 按主机数规划子网 | 按 90、60、50 台从大到小分配 /25 与 /26 |
+| 55 | vlsm-expand-example.html | example | 子网规划的扩容与调整 | 处理新增 4 台与增至 500 台的扩容，说明 NAT 方案 |
+| 56 | aggregation.html | figure | 路由聚合 | 把四个 /21 写成二进制找公共前缀 |
+| 57 | aggregation-example.html | example | 八个 C 类的最大聚合 | 注意 130 不能对齐 8，必须拆成 /23、/22、/23 |
+| 58 | forward-steps.html | flow | 路由器转发分组的四步 | 复述最长前缀匹配的四步，说出默认路由的兜底 |
+| 59 | lpm-example.html | example | 最长前缀匹配的下一跳 | 按块大小 64 划范围，识别 40.66 的陷阱 |
+| 60 | helpers.html | terms | 网络层的四个帮手 | 说出 ICMP、ARP、NAT、DHCP 各自解决的问题 |
+| 61 | arp.html | figure | ARP 的广播与单播 | 描述 ARP 广播请求、单播应答、写入缓存的过程 |
+| 62 | routing-compare.html | table-4r | 距离向量与链路状态 | 比较距离向量“告诉邻居”与链路状态“告诉全网” |
+| 63 | rip-example.html | example | RIP 路由表的更新 | 独立完成 A 表经 C 的更新，解释 F 为何不变 |
+| 64 | ip-vs-mac.html | table | IP 地址与 MAC 地址 | 说明跨网段时目的 IP 不变、目的 MAC 逐跳更换 |
+| 65 | divider-05.html | divider | 传输层 | 回答章节引导问题：两个进程怎样“好好说话” |
+| 66 | udp-tcp.html | table | UDP 与 TCP | 用明信片与挂号信类比 UDP 与 TCP |
+| 67 | handshake.html | figure | 三次握手 | 在时序图上说出三次握手的标志位与状态 |
+| 68 | teardown.html | figure4 | 四次挥手 | 在时序图上说出四次挥手的四次消息与 TIME-WAIT |
+| 69 | ports.html | terms3 | 端口号的三档 | 记住三档端口范围并各举一例 |
+| 70 | seq-example.html | example | TCP 序号与确认号 | 倒推三段序号，解释两个确认号都是 1000 |
+| 71 | window.html | formula3 | 发送窗口 | 说出 cwnd 与 rwnd 分别管什么、为何取小 |
+| 72 | window-example.html | example | 发送窗口还能发多少 | 计算新窗口 2000 B 后扣掉在途的 1000 B |
+| 73 | cwnd-curve.html | figure | 慢开始与拥塞避免曲线 | 沿曲线复述慢开始、拥塞避免与超时重置 |
+| 74 | cwnd-example.html | example | 超时后的拥塞窗口轮次 | 独立写出 12 轮 cwnd 并核对 ssthresh = 5 |
+| 75 | cwnd-seq-example.html | example | 拥塞窗口与发送序号 | 由 86 段算出 seq = 85000，区分 86000 |
+| 76 | retransmit.html | terms5 | 可靠传输的五个机制 | 对比累计确认、失序处理、超时重传、快重传与 SACK |
+| 77 | fast-recovery.html | terms2 | 快重传与快恢复 | 区分快重传与快恢复，说明为何不必退回慢开始 |
+| 78 | divider-06.html | divider | 应用层 | 回答章节引导问题：打开网页、发邮件靠哪些协议 |
+| 79 | app-models.html | table3 | C/S、B/S 与 P2P 三种模型 | 比较 C/S、B/S 与 P2P 的特点与适用场景 |
+| 80 | dns.html | figure | DNS 递归与迭代查询 | 在图上区分递归查询与迭代查询的发起方 |
+| 81 | mail-protocols.html | table3 | SMTP、POP3 与 IMAP | 按“推、拉”分清 SMTP、POP3、IMAP |
+| 82 | email.html | figure | 电子邮件的三段旅程 | 沿三段旅程说出每段用的协议 |
+| 83 | www.html | terms5 | WWW 的五个核心术语 | 用 HTTP、HTML、超文本、超链接与 URL 各造一句解释 |
+| 84 | ports-card.html | terms6 | 常用端口速记卡 | 遮住解释，看端口说协议 |
+| 85 | browser-example.html | example | 浏览器访问校园网主页的协议链 | 说出 HTTP 80 到 HTTPS 443 的跳转与背后的 DNS、ARP、TCP |
+| 86 | divider-07.html | divider | 解题方法与易错点 | 回答章节引导问题：如何避免会做却丢分 |
+| 87 | calc-map.html | map4 | 四类计算题的主线 | 把四类计算题各配一条主线公式 |
+| 88 | pitfalls-1.html | terms6 | 易错点清单（一）时延·定理·链路 | 逐条自查时延、定理、CRC、CSMA/CD、子网、聚合易错点 |
+| 89 | pitfalls-2.html | terms6 | 易错点清单（二）路由·TCP·应用 | 逐条自查最长前缀、帧解析、确认号、窗口、RIP、DNS 易错点 |
+| 90 | end.html | end | 考前自测三题 | 独立完成三题并对照答案与单位说明 |
+
+## 材料来源
+
+- 内容蓝本：附件《计网理论总复习》（`D:\01-项目\YoungBlog\youngblog\blogs\三上\计网\总复习\计网理论总复习.md`），六章标题与速查表一一对应本稿 01～07 章。
+- 知识口径：按附件逐节对照复算；公式、例题数值均用另一种方法核对，页内不写出处标注。
+- 图示：18 张本地 SVG，由 `.local/make-review-diagrams.mjs` 生成，清单与绘制依据见 `docs/sources/diagrams.md`。
+- 实拍照片：2 张 Pexels 图 `art/rack.jpg`、`art/smartphone.jpg`，摄影者与原图链接见 `docs/sources/photos.md`。
+- 生活例子（快递、包车、对讲机、教室发言、宿舍楼管、单车道桥、旧水管等）为帮助理解自行编写，不来自原笔记。
+
+## 假设与口径
+
+- 速率单位按数据通信惯例用十进制：1 kbit/s = 10³ bit/s、1 Mbit/s = 10⁶ bit/s、1 Gbit/s = 10⁹ bit/s；存储容量 1 B = 8 bit。
+- 子网划分按 CIDR 现代规则：子网号可全 0 全 1，只有主机号全 0（网络地址）与全 1（广播地址）不可用，可用主机数 2ʰ − 2；题目另有约定时按题设。
+- IPv4 分类中 A 类按可分配范围写 1.0.0.0～126.255.255.255（127/8 留作环回），E 类（1111 开头，240 起）保留未用，补在结论行。
+- CRC 采用模 2 除法（逐位异或、不借位）口径，余数固定 r 位、不足时前面（高位）补 0；以太网检出错误只丢帧不重传。
+- TCP 拥塞控制按教材常用口径讲慢开始、拥塞避免、超时重传、快重传与快恢复；重传页补充累计确认、失序处理与 SACK，窗口上限 2ⁿ⁻¹ 指无序接收时。
+- 为控制篇幅，速查表 12 类题型各配 1 道例题或图解，附件中同题型的重复年份题不再逐一展开。
+
+## 例题与练习答案
+
+| 页 | 例题 | 答案与核对 |
+| --- | --- | --- |
+| 14 | 分组交换的流水线时延 | 净荷 980 B、1000 组、T = 80 μs，1002 × 80 μs = 80.16 ms |
+| 28 | 奈氏与香农的双重约束 | 奈氏 300 kbit/s，香农约 332.9 kbit/s，取较小值 300 kbit/s |
+| 32 | 零比特填充的位串 | 0111110001111101010（两处 5 连 1 后各插一个 0） |
+| 35 | CRC 码字的计算 | 除数 11001、余数 0100，码字 100101110010100；接收端余数 0 判无错 |
+| 38 | 1 km 总线的最小帧长 | τ = 5 μs，2τ = 10 μs，Lmin = 10000 bit = 1250 B |
+| 42 | 以太网帧与 IP 首部的逐层解析 | N 在偏移 14，T 在偏移 34；目的 MAC 00 D0 D0 72 A4 B4（ARP 得到）；目的 IP 219.141.136.10，协议 0x11 → UDP（目的端口 53 DNS） |
+| 52 | 子网地址与广播地址 | 网络 202.168.12.64，广播 202.168.12.127，可用 .65～.126 共 62 台 |
+| 54 | 按主机数规划子网 | 192.77.32.0/25、192.77.32.128/26、192.77.32.192/26 |
+| 55 | 子网规划的扩容与调整 | (1) 192.77.32.0/25、192.77.32.128/25、192.77.33.0/26；(2) 申请新公网地址块，或私有地址 + NAT，并升级局域网交换设备 |
+| 57 | 八个 C 类的最大聚合 | 211.98.130.0/23、211.98.132.0/22、211.98.136.0/23 |
+| 59 | 最长前缀匹配的下一跳 | 接口 1、接口 2、R2、R4、R3 |
+| 63 | RIP 路由表的更新 | 仅 B 改为 2 经 C、E 改为 4 经 C；A、C、D、F 不变；去 B 交 C，去 F 仍交 D |
+| 70 | TCP 序号与确认号 | 第一段 seq 600、第二段 1000；两个确认号均为 1000 |
+| 72 | 发送窗口还能发多少 | 窗口 2000 B，在途 1000 B，还可发 1000 B |
+| 74 | 超时后的拥塞窗口轮次 | 1、2、4、8、9、10、1、2、4、5、6、7（超时后 ssthresh = 5） |
+| 75 | 拥塞窗口与发送序号 | 15 轮共发 86 段；第 15 轮最后一段 seq = 85000，第 16 轮第一段 seq = 86000 |
+| 85 | 浏览器访问校园网主页的协议链 | 先 HTTP 80，后 HTTPS 443；另用 DNS（UDP 53）、ARP、IP、TCP，可能还有 ICMP 与 DHCP |
+| 90 | 考前自测三题 | 0.8 ms；202.168.12.128 与 202.168.12.191；1000 B |
+
+## 待核实与维护注意
+
+- 原笔记（21-2014）第 (2) 问给出的接收串 110110101001101 除以 10110 余数按模 2 除法复算为 1011 而非 0000，疑似原笔记笔误；本稿 CRC 页只采用经复算无误的 21-2013 例题，不引用该小问。
+- 文稿正文含“香农”，与 focus 文稿同时命中搜索词，`tests/library.spec.js` 的搜索用例已改用 focus 独有关键词“曼彻斯特”。
+- 修改本稿页面请改 `.local/gen-review.mjs` 后重新生成，不要直接手改 `content/review/*.html`；插图片或图示变动时同步 `docs/sources/photos.md`、`docs/sources/diagrams.md`。
+- 图示中的事件标注（CSMA/CD 的 2τ、拥塞曲线的 12 轮数值、子网掩码逐位与结果、CRC 的 7 步异或、帧解析偏移）与正文例题一一对应，改例题数值时须同步改 `.local/make-review-diagrams.mjs` 并重新生成 SVG。
+- 公式页 53 的“子网数与可用主机数”用 `aligned` 排两行，若改公式注意公式框宽度，别写成一行。
+- 易错点按速查表 12 行拆成 88、89 两页各 6 张卡，避免把 RIP、默认路由、端口等无关条目硬挤在一张卡里。
+- 尚未发布：仓库规范要求授权后才提交推送，本稿目前只在工作区。

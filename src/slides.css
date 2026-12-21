@@ -140,6 +140,12 @@
 .canvas .cards.six{gap:12px 16px}
 .canvas .cards.six article{padding:13px 17px}
 .canvas .cards.six article p{font-size:18px;line-height:1.44}
+.canvas .cards.five{grid-template-columns:repeat(6,1fr);gap:14px 16px}
+.canvas .cards.five article{grid-column:span 2;padding:15px 19px}
+.canvas .cards.five article:nth-child(4){grid-column:2 / span 2}
+.canvas .cards.five article:nth-child(5){grid-column:4 / span 2}
+.canvas .cards.five article h2{font-size:22px;margin:6px 0 4px}
+.canvas .cards.five article p{font-size:18.5px;line-height:1.46}
 .canvas .cards article span{
   display:inline-block;font:800 14px/1 Arial,sans-serif;letter-spacing:1px;color:var(--cd);
   background:var(--cs);padding:5px 9px;border-radius:8px;
@@ -203,10 +209,15 @@
 .canvas .process .flow b:nth-child(4){background:linear-gradient(155deg,#b4965b,#94783f)}
 .canvas .process.three .flow b:nth-child(3){background:linear-gradient(155deg,#5d868a,#40686c)}
 .canvas .process.five .flow b:nth-child(5){background:linear-gradient(155deg,#5d868a,#40686c)}
+.canvas .process.six .flow b:nth-child(5){background:linear-gradient(155deg,#5d868a,#40686c)}
+.canvas .process.six .flow b:nth-child(6){background:linear-gradient(155deg,#a8616b,#77414a)}
 .canvas .process.two .flow{margin:88px 0 56px;gap:56px}
 .canvas .process.five .flow{gap:30px;margin:54px 0 38px}
 .canvas .process.five .flow b{font-size:23px;padding:44px 6px}
 .canvas .process.five .flow b+b:after{width:30px;font-size:24px;right:100%;left:auto}
+.canvas .process.six .flow{gap:22px;margin:64px 0 44px}
+.canvas .process.six .flow b{font-size:21px;padding:42px 4px;border-radius:20px}
+.canvas .process.six .flow b+b:after{width:22px;font-size:22px}
 .canvas .process .flow b:before{
   content:"0" counter(flowstep);position:absolute;top:15px;left:19px;font:800 14px/1 Arial,sans-serif;
   letter-spacing:1px;opacity:.78;

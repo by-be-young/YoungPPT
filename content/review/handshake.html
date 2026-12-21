@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">三次握手</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/handshake.svg" alt="TCP 三次握手消息与状态示意图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>第一次：客户端发 SYN=1，seq=x，进入 SYN-SENT</span></li>
+    <li data-step="4" data-anim="right"><span>第二次：服务器回 SYN=1，ACK=1，seq=y，ack=x+1，进入 SYN-RCVD</span></li>
+    <li data-step="5" data-anim="right"><span>第三次：客户端回 ACK=1，seq=x+1，ack=y+1，双方进入 ESTABLISHED</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>两次不够：网络中滞留的旧连接请求可能突然到达，服务器会白白建立连接、空等资源。三次才能确认双方的收发都正常，并同步各自的初始序号。</aside>
+</section>

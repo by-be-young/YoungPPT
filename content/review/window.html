@@ -1,0 +1,12 @@
+<section class="formula">
+  <small data-step="1" data-anim="fade">核心公式 / FORMULA</small>
+  <h1 data-step="1" data-anim="title">发送窗口</h1>
+  <div class="eq" data-step="2" data-anim="zoom">\[W_{\text{发}}=\min(cwnd,\ rwnd)\]</div>
+  <ul class="vars">
+    <li data-step="3" data-anim="pop"><b>\(cwnd\)</b><span>拥塞窗口，发送方按网络拥塞情况维护</span></li>
+    <li data-step="4" data-anim="pop"><b>\(rwnd\)</b><span>接收窗口，接收方在 TCP 首部窗口字段通告</span></li>
+    <li data-step="5" data-anim="pop"><b>\(W_{\text{发}}\)</b><span>发送窗口：最多可发送但尚未确认的字节数</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗解释</b>rwnd 是“接收方吃不吃得下”，管流量控制；cwnd 是“网络堵不堵”，管拥塞控制。发送方两边都要听，所以取较小值；当前还能发多少 = 发送窗口 − 已发送未确认的字节数。</aside>
+  <footer data-step="7" data-anim="spotlight"><b>口诀</b><span>发送窗口取小值：cwnd 管网、rwnd 管对方；已经发出去还没被确认的，要先从窗口里扣掉。</span></footer>
+</section>

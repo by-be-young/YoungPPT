@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="YoungPPT">
+  <rect width="512" height="512" fill="#e7efea"/>
+  <rect x="132" y="176" width="228" height="228" rx="54" fill="#a3bdb0"/>
+  <rect x="158" y="108" width="228" height="228" rx="54" fill="#457467" stroke="#e7efea" stroke-width="10" paint-order="stroke"/>
+  <path d="M248 170 Q232 161 232 182 V258 Q232 279 248 270 L320 231 Q338 220 320 209 Z" fill="#fff"/>
+</svg>

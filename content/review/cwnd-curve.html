@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">慢开始与拥塞避免曲线</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/cwnd-curve.svg" alt="拥塞窗口随传输轮次变化、超时后重置的曲线示意图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>慢开始：cwnd 从 1 个 MSS 起步，每轮翻倍：1、2、4、8</span></li>
+    <li data-step="4" data-anim="right"><span>达到 ssthresh = 8 后进入拥塞避免，每轮只加 1：9、10</span></li>
+    <li data-step="5" data-anim="right"><span>超时后 ssthresh 减半为 5，cwnd 重置为 1，再慢开始：1、2、4、5、6、7</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像踩油门起步：先猛踩（指数探路），快到限速点（ssthresh）就轻踩匀速（线性增长），一撞车（超时）就退回去慢慢重来。</aside>
+</section>
