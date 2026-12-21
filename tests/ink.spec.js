@@ -40,3 +40,37 @@ test('模拟手写笔不触发翻页，支持缩放、擦除、保存与导出',
  await page.reload()
  await expect(ink.locator('g')).toHaveCount(0)
 })
+
+test('短横下一笔可写，丢失 pointerup 后能恢复',async({page})=>{
+ await page.goto('/#/focus/44')
+ await page.evaluate(()=>localStorage.clear())
+ await page.reload()
+ const pen=await page.context().newCDPSession(page)
+ const send=(type,x,y,pressed)=>pen.send('Input.dispatchMouseEvent',{type,pointerType:'pen',x,y,button:type==='mouseMoved'?'none':'left',buttons:pressed?1:0,clickCount:type==='mouseMoved'?0:1,force:pressed?.5:0})
+ const ink=page.locator('.stage .ink')
+ const r=await ink.boundingBox(),x=r.x+r.width/2,y=r.y+r.height/2
+ async function drawShortHorizontal(oy){
+   await send('mouseMoved',x,y+oy,false)
+   await send('mousePressed',x,y+oy,true)
+   await send('mouseMoved',x+14,y+oy,true)
+   await send('mouseMoved',x+28,y+oy,true)
+   await send('mouseReleased',x+28,y+oy,false)
+ }
+ await drawShortHorizontal(0)
+ await expect(ink.locator('g')).toHaveCount(1)
+ await send('mouseMoved',x+90,y+40,false)
+ await send('mousePressed',x+90,y+40,true)
+ await send('mouseMoved',x+130,y+65,true)
+ await send('mouseReleased',x+130,y+65,false)
+ await expect(ink.locator('g')).toHaveCount(2)
+ await page.evaluate(({x,y})=>{
+   const svg=document.querySelector('.stage .ink')
+   const fire=(type,dx,dy,buttons)=>svg.dispatchEvent(new PointerEvent(type,{bubbles:true,cancelable:true,isPrimary:true,pointerId:91,pointerType:'pen',button:type==='pointermove'?0:0,buttons,clientX:x+dx,clientY:y+dy}))
+   fire('pointerdown',0,0,1)
+   fire('pointermove',12,0,1)
+   fire('pointerdown',100,20,1)
+   fire('pointermove',140,40,1)
+   fire('pointerup',160,50,0)
+ },{x,y})
+ await expect(ink.locator('g')).toHaveCount(4)
+})
