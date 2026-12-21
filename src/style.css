@@ -118,3 +118,4 @@ dialog::backdrop,.veil{background:#13251e5c}
  .toolbar{gap:6px;margin:22px auto 15px}.toolbar h2{font-size:17px}.count{font-size:11px;padding:3px 6px}.sort{font-size:12px;gap:1px;padding:0 2px}.filter{padding:0 8px}.views .icon{width:28px}.tags{right:-70px;width:min(300px,90vw)}
  .grid{grid-template-columns:1fr}.list .thumb{width:105px}.list .open{gap:0;padding:8px}.list .meta{padding:4px 8px}.list .star{right:5px}.list .meta h3{font-size:14px;margin-bottom:4px}.list .sub{font-size:10px}
 }
+.examples{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin:12px 0 22px}.examples button{background:var(--pale);color:var(--green);border-radius:7px;padding:10px 0;font-size:13px}

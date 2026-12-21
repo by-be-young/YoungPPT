@@ -54,6 +54,7 @@ function keys(e){
   if(e.key==='Escape'){popup.value='';drawer.value=false;search.value?.blur()}
   if(e.key==='/'&&document.activeElement!==search.value&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search.value?.focus()}
 }
+function locationHash(i){location.hash='/system/'+(i+1)}
 function openDeck(d,first=false){
   location.hash='/'+d.id+'/'+(first?1:recent.value[d.id]?.page||1)
 }
@@ -152,10 +153,16 @@ onUnmounted(()=>window.removeEventListener('keydown',keys))
       <h3>添加 HTML 文稿</h3><p>运行 npm run new -- study 学习计划 时间管理 创建目录。在 deck.json 中填写标题、分类与标签，按演示顺序列出页面。</p>
       <h3>一页一个 HTML 文件</h3><p>画布为 1280 × 720。运行 npm run page -- study example demo 时间分配 新增例题。只替换模板字段，保留统一排版。运行 npm run check 后预览。</p>
       <h3>交给 AI Agent</h3><p>请 Agent 先阅读 AGENTS.md 和创作规范，再提供主题、受众、时长与素材。推送至 main 会公开发布。</p>
+      <h3>八种统一母版</h3>
+      <div class="examples">
+        <button v-for="(label,i) in ['封面','概念','思维导图','流程','图表','例题','对比表','课后练习']" @click="dialog.close();locationHash(i)">{{label}}</button>
+      </div>
+      <a href="https://github.com/by-be-young/YoungPPT/blob/main/AGENTS.md" target="_blank" rel="noopener">Agent 指南 ↗</a>　
       <a href="https://github.com/by-be-young/YoungPPT/blob/main/docs/authoring.md" target="_blank" rel="noopener">查看完整规范 ↗</a>
     </template></div>
   </dialog>
 </div>
 </template>
+
 
 
