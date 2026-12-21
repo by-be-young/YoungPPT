@@ -1,0 +1,34 @@
+{
+  "title": "咖啡时光",
+  "category": "生活方式",
+  "tags": [
+    "咖啡",
+    "手冲",
+    "日常"
+  ],
+  "date": "2026-12-12",
+  "description": "为一杯手冲咖啡建立风味笔记。",
+  "accent": "#845944",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面"
+    },
+    {
+      "file": "look.html",
+      "title": "用自己的语言形容风味"
+    },
+    {
+      "file": "map.html",
+      "title": "风味笔记"
+    },
+    {
+      "file": "flow.html",
+      "title": "设计一次对照品尝"
+    },
+    {
+      "file": "end.html",
+      "title": "留下今天的味道"
+    }
+  ]
+}

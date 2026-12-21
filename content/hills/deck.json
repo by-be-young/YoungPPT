@@ -1,0 +1,41 @@
+{
+  "title": "自然的设计语言",
+  "category": "自然生态",
+  "tags": [
+    "山水",
+    "色彩",
+    "构图"
+  ],
+  "date": "2026-12-13",
+  "description": "从山川、湖泊与森林中，探索色彩、层次与留白。",
+  "accent": "#416c5c",
+  "image": "art/hills.webp",
+  "featured": 1,
+  "dark": false,
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面"
+    },
+    {
+      "file": "look.html",
+      "title": "远山浅，近林深"
+    },
+    {
+      "file": "map.html",
+      "title": "山水构图"
+    },
+    {
+      "file": "flow.html",
+      "title": "从风景提取一套配色"
+    },
+    {
+      "file": "chart.html",
+      "title": "大面积浅色衬托一抹暖色"
+    },
+    {
+      "file": "end.html",
+      "title": "把风景带回画布"
+    }
+  ]
+}

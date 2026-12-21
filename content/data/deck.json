@@ -1,0 +1,38 @@
+{
+  "title": "数据可视化",
+  "category": "商业分析",
+  "tags": [
+    "图表",
+    "数据",
+    "分析"
+  ],
+  "date": "2026-12-16",
+  "description": "让一组数字说清一个问题。",
+  "accent": "#48677d",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面"
+    },
+    {
+      "file": "look.html",
+      "title": "先找到读者的问题"
+    },
+    {
+      "file": "map.html",
+      "title": "选择图表"
+    },
+    {
+      "file": "flow.html",
+      "title": "从表格到结论"
+    },
+    {
+      "file": "chart.html",
+      "title": "周日试饮人数最多"
+    },
+    {
+      "file": "end.html",
+      "title": "让标题直接回答问题"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "title": "现代主义设计",
+  "category": "艺术设计",
+  "tags": [
+    "几何",
+    "包豪斯",
+    "视觉"
+  ],
+  "date": "2026-12-19",
+  "description": "用圆、方和三原色练习视觉秩序。",
+  "accent": "#a95539",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面"
+    },
+    {
+      "file": "look.html",
+      "title": "把图形限制在三种"
+    },
+    {
+      "file": "map.html",
+      "title": "视觉秩序"
+    },
+    {
+      "file": "flow.html",
+      "title": "建立一套海报网格"
+    },
+    {
+      "file": "end.html",
+      "title": "只改一个变量"
+    }
+  ]
+}
