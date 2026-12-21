@@ -1,49 +1,91 @@
-# 学习文稿母版契约 v2
+# 学习文稿母版契约 v4
 
-模板是可直接复制的静态 HTML 片段。点母版名查看原始结构，点实页核对填法。括号内字数是中文排版建议，最终以浏览器无溢出为准。
+模板是可直接复制的静态 HTML 片段。共 **16 类母版、33 种结构**：16 个基础母版覆盖固定结构，17 个点数变体覆盖卡片、导图、流程、公式、图解、图表与对比表的常见点数差分。示例文稿《文稿模板》（`content/template-guide/`，35 页）逐页演示全部结构，正文均为占位文本。括号内字数是排版建议，最终以浏览器无溢出为准；所有标题必须是 20 字以内的名词性短语。
 
-| 类型 | 必填内容与顺序 | 实页 |
-| --- | --- | --- |
-| [cover](../templates/cover.html) | 固定山水底图，右侧实拍照片及说明，分类，中文标题（10 字内），英文副标题（28 字符内） | [封面](../content/system/cover.html) |
-| [concept](../templates/concept.html) | 实拍照片及说明，核心问题（最多两行），一个生活情境与解释（145 字内） | [导入](../content/system/look.html) |
-| [map](../templates/map.html) | 标题、一个中心词（6 字内）、三条平级分支，各为关键词、间隔点和解释（合计 24 字内） | [导图](../content/system/map.html) |
-| [flow](../templates/flow.html) | 标题、四个动宾短语（各 4–5 字）、一句检查标准 | [步骤](../content/system/flow.html) |
-| [chart](../templates/chart.html) | 标题、三个标签（各 5 字内）、数值、统一上限、统一单位、口径与来源 | [图表](../content/system/chart.html) |
-| [example](../templates/example.html) | 考点、题干、分析、推导、答案、易错点，顺序固定 | [例题](../content/system/example.html) |
-| [table](../templates/table.html) | 标题、三列表头、三行比较、结论与来源 | [对比表](../content/system/table.html) |
-| [end](../templates/end.html) | 一个能独立完成的课后任务、交付物与验收标准 | [练习](../content/system/end.html) |
+## 基础母版
 
-## 共享样式
+| 类型 | 字段（按出现顺序） | 步数 | 实页示例 |
+| --- | --- | --- | --- |
+| [cover](../templates/cover.html) | `插图路径`、`插图说明`、`分类`（须等于 deck.category）、`文稿标题`（须等于 deck.title，10 字内）、`英文副标题`（28 字符内） | 1 | [封面](../content/template-guide/cover.html) |
+| [concept](../templates/concept.html) | `插图路径`、`插图说明`、`标题`、`场景与解释`（约 100–150 字）、`通俗批注`（必填） | 3 | [情境导入页](../content/template-guide/concept.html) |
+| [divider](../templates/divider.html) | `章节序号`（两位数字）、`章节标题`、`引导问题`（一句问句） | 3 | [章节页](../content/template-guide/divider.html) |
+| [term](../templates/term.html) | `术语`、`规范定义`、`通俗解释`、`例子与要点` | 4 | [术语注解页](../content/template-guide/term.html) |
+| [terms](../templates/terms.html) | `标题`、`术语一`、`解释一`、`术语二`、`解释二`、`术语三`、`解释三`、`术语四`、`解释四`、`一句话总结` | 6 | [概念卡片 · 四卡](../content/template-guide/terms-4.html) |
+| [map](../templates/map.html) | `标题`、`中心主题`（≤ 6 字）、`分支一`、`解释一`、`分支二`、`解释二`、`分支三`、`解释三` | 4 | [思维导图 · 三分支](../content/template-guide/map-3.html) |
+| [flow](../templates/flow.html) | `标题`、`动作一`–`动作四`（各 4–6 字）、`检查标准` | 5 | [行动步骤 · 四步](../content/template-guide/flow.html) |
+| [steps3](../templates/steps3.html) | `标题`、`动作一`–`动作三`（各 ≤ 6 字）、`检查标准` | 4 | [行动步骤 · 三步](../content/template-guide/steps3.html) |
+| [formula](../templates/formula.html) | `标题`、`公式`（LaTeX，不含定界符）、`符号一`、`含义一`、`符号二`、`含义二`、`符号三`、`含义三`、`符号四`、`含义四`、`通俗解释`、`记忆口诀` | 8 | [核心公式 · 四符号](../content/template-guide/formula.html) |
+| [table](../templates/table.html) | `标题`、`维度`、`对象甲`、`对象乙`、`维度一`/`甲一`/`乙一`、`维度二`/`甲二`/`乙二`、`维度三`/`甲三`/`乙三`、`结论与来源` | 5 | [对比表 · 两对象三行](../content/template-guide/table.html) |
+| [table3](../templates/table3.html) | `标题`、`维度`、`对象甲`/`乙`/`丙`、三行 `维度X`/`甲X`/`乙X`/`丙X`、`结论与来源` | 5 | [对比表 · 三对象三行](../content/template-guide/table3.html) |
+| [example](../templates/example.html) | `考点`、`题干`、`已知与目标`、`关键步骤`、`结论与单位`、`检查方法` | 5 | [例题精讲页](../content/template-guide/example.html) |
+| [practice](../templates/practice.html) | `考点`、`题干`、`思路提示`、`推导过程`、`答案与核对` | 4 | [随堂练习页](../content/template-guide/practice.html) |
+| [figure](../templates/figure.html) | `标题`、`图示路径`、`图示说明`、`要点一`、`要点二`、`要点三`、`通俗批注` | 6 | [图解页 · 三点](../content/template-guide/figure.html) |
+| [chart](../templates/chart.html) | `标题`、`标签一`、`上限`、`值一`、`单位`、`标签二`、`值二`、`标签三`、`值三`、`数据口径及来源` | 4 | [图表页 · 三条](../content/template-guide/chart.html) |
+| [end](../templates/end.html) | `任务`（名词性短语）、`交付物与验收标准` | 2 | [结束页](../content/template-guide/end.html) |
 
-- 1280 × 720，内容安全区横向 76、纵向 56 CSS 像素。内页标题 46、正文 25、表格 23、页眉 19。封面和练习页各用固定层级。正文使用系统中文字体。所有布局仅由 src/slides.css 定义。
-- 纸色 #f8f6f0、松绿 #416c5c、正文 #253737、浅绿 #e6eee7。赭色只点缀插图和易错提示。无跨色渐变。概念页照片区域 510 × 540，封面照片占右侧 46%，禁用局部字体、阴影和自定义背景。
-- 保留母版中连续编号的 data-step。同一编号一起出现，第一组进页即显示。单页演示默认点击推进，最后一步再点翻页。自动模式按顺序展示，关闭动画或连续阅读则完整显示。不可自行编写动画或点击事件。内容图与讲解文字分离，以便搜索、改题和批注。
+## 点数变体
 
-## 易混格式的硬性规则
+同一母版只改变点数与对应栅格，不改变视觉语言；字段按 `一、二、三、四、五、六` 连续编号，`data-step` 随点数顺延。
 
-### 例题
-一页一道。题干交代已知、限制和所求，控制在两行内。分析写解题依据，推导写关键等式或证据链，答案包含单位、适用条件和必要精度，易错点给一个可执行的检查动作。后三步各占一行。解题过长时先用 concept 或 flow 页铺垫。例题后安排变式练习，不得把答案藏在动画末帧。
+| 类型 | 结构 | 字段要点 | 步数 | 实页示例 |
+| --- | --- | --- | --- | --- |
+| [terms2](../templates/terms2.html) | 2 张卡片，2 列 | `术语一`–`二`、`解释一`–`二` | 4 | [概念卡片 · 双卡](../content/template-guide/terms2.html) |
+| [terms3](../templates/terms3.html) | 3 张卡片，3 列 | `术语一`–`三`、`解释一`–`三` | 5 | [概念卡片 · 三卡](../content/template-guide/terms3.html) |
+| [terms6](../templates/terms6.html) | 6 张卡片，3 × 2 | `术语一`–`六`、`解释一`–`六` | 8 | [概念卡片 · 六卡](../content/template-guide/terms6.html) |
+| [map2](../templates/map2.html) | 2 条分支 | `分支一`–`二`、`解释一`–`二` | 3 | [思维导图 · 双分支](../content/template-guide/map2.html) |
+| [map4](../templates/map4.html) | 4 条分支 | `分支一`–`四`、`解释一`–`四` | 5 | [思维导图 · 四分支](../content/template-guide/map4.html) |
+| [steps2](../templates/steps2.html) | 2 步流程 | `动作一`–`二`、`检查标准` | 3 | [行动步骤 · 两步](../content/template-guide/steps2.html) |
+| [steps5](../templates/steps5.html) | 5 步流程 | `动作一`–`五`、`检查标准` | 6 | [行动步骤 · 五步](../content/template-guide/steps5.html) |
+| [formula3](../templates/formula3.html) | 3 个符号 | `公式`、`符号一`–`三`、`含义一`–`三`、`通俗解释`、`记忆口诀` | 7 | [核心公式 · 三符号](../content/template-guide/formula3.html) |
+| [formula5](../templates/formula5.html) | 5 个符号 | `公式`、`符号一`–`五`、`含义一`–`五`、`通俗解释`、`记忆口诀` | 9 | [核心公式 · 五符号](../content/template-guide/formula5.html) |
+| [table-4r](../templates/table-4r.html) | 2 对象 × 4 行，3 列 | `维度一`–`四`、`甲一`–`四`、`乙一`–`四` | 6 | [对比表 · 两对象四行](../content/template-guide/table-4r.html) |
+| [table3-4r](../templates/table3-4r.html) | 3 对象 × 4 行，4 列 | `维度一`–`四`、`甲/乙/丙 一`–`四` | 6 | [对比表 · 三对象四行](../content/template-guide/table3-4r.html) |
+| [table4](../templates/table4.html) | 4 对象 × 3 行，5 列 | 对象 `甲`–`丁`；三行 `维度X`、`甲/乙/丙/丁 X` | 5 | [对比表 · 四对象三行](../content/template-guide/table4.html) |
+| [table4-4r](../templates/table4-4r.html) | 4 对象 × 4 行，5 列 | 对象 `甲`–`丁`；四行 `维度X`、`甲/乙/丙/丁 X` | 6 | [对比表 · 四对象四行](../content/template-guide/table4-4r.html) |
+| [figure2](../templates/figure2.html) | 2 条要点 | `要点一`–`二` | 5 | [图解页 · 两点](../content/template-guide/figure2.html) |
+| [figure4](../templates/figure4.html) | 4 条要点 | `要点一`–`四` | 7 | [图解页 · 四点](../content/template-guide/figure4.html) |
+| [chart2](../templates/chart2.html) | 2 条量表 | `标签一`–`二`、`值一`–`二`、`上限`、`单位` | 3 | [图表页 · 两条](../content/template-guide/chart2.html) |
+| [chart4](../templates/chart4.html) | 4 条量表 | `标签一`–`四`、`值一`–`四`、`上限`、`单位` | 5 | [图表页 · 四条](../content/template-guide/chart4.html) |
 
-### 表格
-必须使用原生 table、thead、tbody 和带 scope 的表头。首列宽 23%，表示同一比较维度，后两列等宽，代表两个对象。各格尽量不超过 16 个汉字，单位写入表头，空缺说明原因。禁止合并单元格、嵌表、彩虹底纹或只靠颜色表达差别。超出三行拆成续页，重复表头。维度不够时改用概念页，不凑空行。
+### 超出上表的差分
 
-### 思维导图与流程
-导图左侧为一个中心概念，右侧三条分支由样式自动连线。三者必须能回答同一问题，使用相同语法层级。分隔符固定为一个空格、·、一个空格。需要下一层时将分支名作为下一张图的中心词。按时间发生的动作用 flow，保持从左到右四步；多轮任务按阶段拆页。
+- 表格超过 4 列或 4 行：先压缩每格到 14 字内；仍放不下就按主题拆成两张表，或改用 `terms` / `flow`。不要私加行、列或缩字。
+- 卡片超过 6 张、导图超过 4 分支、流程超过 5 步、公式超过 5 个符号、图解或图表超过 4 条：拆成两页；同级要点保持相同句式。
+- 确需新增固定点数时，按「维护模板体系」同步新增模板文件、样式、`scripts/check.js` 的标题映射与测试，并在《文稿模板》补一页占位示例。
 
-### 图表
-三条水平量表以 0 为起点，重复的上限和单位必须相同，显示值与 meter 的 value 必须一致。数据为非负十进制数，不能超过上限。百分数上限用 100。标出样本、时期与来源，模拟数据明确写“模拟数据”。同页不可混合人数和比例。
+## 共享样式与字段
+
+- 页面只替换 `{{字段}}`，不得改标签、顺序、类名、属性、`data-step`、`data-anim`、固定文案或尺寸。字段值不得以空格开头或结尾；同一字段不能在别处出现不同值。
+- 每页在 `deck.json` 中用 `tone` 指定 `sage / blue / clay / mauve / ochre / rose / teal / olive` 之一；`deck.json` 的 `accent` 固定 `#416c5c`。页面内禁止 `style`、脚本、外链依赖和自定义颜色。
+- 页内标题字段必须与 `deck.json` 的 `title` 完全一致：`cover` 用 `文稿标题`，`concept / terms* / map* / flow / steps* / formula* / table* / figure* / chart*` 用 `标题`，`term` 用 `术语`，`divider` 用 `章节标题`，`example / practice` 用 `考点`，`end` 用 `任务`。
+- `插图路径` 只接受 `art/[a-z0-9-]+\.(webp|png|jpg)` 且必须登记在 [docs/sources/photos.md](sources/photos.md)；`图示路径` 只接受 `art/[a-z0-9-]+\.svg` 且必须登记在 [docs/sources/diagrams.md](sources/diagrams.md)。
+- `chart*` 的 `值*` 与 `上限` 必须是非负十进制数，且各值不大于上限。
+- 完整视觉、字体、色板与动效规则见 [视觉规范](visual-spec.md)；标题、批注、公式与内容密度规则见 [内容规范](content-spec.md)。
+
+## 公式书写
+
+- 行内公式写 `\( ... \)`，独立公式写 `\[ ... \]`，禁止 `$...$` 与 `$$...$$`。`formula*` 的 `公式` 字段只写 LaTeX 主体，模板会自动加 `\[ ... \]`。
+- 公式会被 KaTeX 解析校验；中文下标用 `d_{\text{发送}}`；单位与中文说明写在定界符外，公式与拉丁单位之间保留空格。
+- 每条公式都由 `scripts/template.js` 的 `assertMath` 校验，运行期由 `src/Slide.vue` 的 `renderMathInElement` 渲染。
 
 ## 分组与动效
 
-| 母版 | 首次显示 | 后续每次单击新增一组 |
+| 母版 | 首次显示（step 1） | 后续每组新增 |
 | --- | --- | --- |
-| cover | 标题、副标题、照片与装饰线 | 直接翻页 |
-| concept | 问题与照片 | 场景解释 |
-| map | 标题与中心主题 | 按阅读顺序展开三条分支 |
-| flow | 标题与首个动作 | 后三个动作及其箭头，最后是检查标准 |
-| chart | 标题与数据来源 | 逐条绘制量表及数值 |
-| example | 考点与题干 | 分析、推导、答案、易错点 |
-| table | 标题与表头 | 逐行显示三组比较，再给结论 |
-| end | 任务 | 交付标准 |
+| cover | 底图、页眉、标题、副标题、照片、装饰线 | 直接翻页 |
+| concept | 照片、页眉、标题 | 场景解释 → 通俗批注 |
+| divider | 背景装饰与巨型序号、页眉 | 大标题与横线 → 引导问题 |
+| term | 页眉、术语标题 | 规范定义与通俗解释 → 例子与要点 |
+| terms* | 页眉、标题 | 各张卡片逐张翻入 → 一句话总结（聚光） |
+| map* | 页眉、标题、中心主题 | 各条分支逐条滑入 |
+| flow / steps* | 页眉、标题、首个动作 | 后续动作逐个翻入 → 检查标准（聚光） |
+| formula* | 页眉、标题、公式卡 | 各符号释义逐条弹出 → 通俗解释 → 口诀（聚光） |
+| table* | 页眉、标题、表头 | 各行数据逐行擦出 → 结论与来源（聚光） |
+| example / practice | 页眉、考点、题干 | 分析 / 提示 → 推导 → 答案（聚光）→ 易错点 |
+| figure* | 页眉、标题、图示 | 各条要点逐条滑入 → 通俗批注 |
+| chart* | 页眉、标题 | 各条量表逐条展开（口径说明始终显示） |
+| end | 页眉、任务标题 | 交付物与验收标准 |
 
-所有步骤预留最终布局。新页采用母版的序号和元素顺序，不把标点、单位、图例和对应内容分成孤立的步骤。照片必须与知识点相关，授权可公开使用，存于 public/art 并登记在 docs/sources/photos.md。画布缩小时仍需复核可读性。
+- 所有步骤预留最终布局；同一 `data-step` 一起出现；最后一组推进后翻页。`data-anim` 取值见视觉规范第 5 节；重要总结、口诀、结论、答案与检查标准统一使用 `data-anim="spotlight"`（回弹放大 + 旋转 + 光晕呼吸），比普通入场更醒目。
+- 自动播放每 1.25 秒推进一组；关闭动画或切换连续阅读时直接显示全部元素。
+- 照片与知识点相关、可公开使用并存放在 `public/art/`；新增照片或图示必须在 `docs/sources/` 登记后再运行 `npm run check`。画布缩小时仍需复核可读性。

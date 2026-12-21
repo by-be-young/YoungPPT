@@ -1,7 +1,8 @@
 import {readFileSync,readdirSync,mkdirSync,writeFileSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
+import {TONES} from '../src/palette.js'
 
-const [action,id,arg,name,title]=process.argv.slice(2)
+const [action,id,arg,name,title,tone='sage']=process.argv.slice(2)
 assert.match(id||'',/^[a-z0-9][a-z0-9-]*$/,'需要英文目录名')
 const dir='content/'+id+'/'
 const path=dir+'deck.json'
@@ -20,15 +21,16 @@ if(action==='new'){
   for(const [type,label] of [['cover','封面'],['concept','情境导入'],['end','课后练习']]){
     const file=type+'.html'
     copy(type,file,{文稿标题:arg,分类:name})
-    deck.pages.push({type,file,title:label})
+    deck.pages.push({type,file,title:type==='cover'?arg:label,tone})
   }
 }else{
-  assert(action==='page'&&title&&/^[a-z0-9-]+$/.test(name||'')&&!['cover','end'].includes(arg),'需要模板、文件短名和目录标题')
+  assert(action==='page'&&title&&/^[a-z0-9-]+$/.test(name||'')&&!['cover','end'].includes(arg),'需要模板、文件短名、目录标题和可选色名')
+  assert(Object.hasOwn(TONES,tone),'未知配色 '+tone)
   deck=JSON.parse(readFileSync(path,'utf8'))
   const file=name+'.html'
   copy(arg,file)
-  deck.pages.splice(-1,0,{type:arg,file,title})
+  deck.pages.splice(-1,0,{type:arg,file,title,tone})
   deck.date=new Date().toLocaleDateString('sv-SE')
 }
 writeFileSync(path,JSON.stringify(deck,null,2)+'\n')
-console.log(dir+' 已创建内容。请填写所有 {{字段}}，补齐标签，运行 npm run check。')
+console.log(dir+' 已创建内容。请填写所有 {{字段}}，修改标题与配色，补齐标签，运行 npm run check。')

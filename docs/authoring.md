@@ -1,42 +1,62 @@
 # 从学习目标到可发布的 HTML 文稿
 
-开始前阅读 [Agent 规则](../AGENTS.md) 和 [母版契约](templates.md)。运行环境为 Node.js 22.12+。在项目根目录执行 npm ci，然后 npm run dev 启动预览。Windows 若 PowerShell 不允许 npm.ps1，使用 npm.cmd。
+开始前阅读 [Agent 规则](../AGENTS.md)、[视觉规范](visual-spec.md)、[内容规范](content-spec.md) 与 [母版契约](templates.md)。运行环境为 Node.js 22.12+。在项目根目录执行 `npm ci`，然后 `npm run dev` 启动预览。Windows 若 PowerShell 不允许 `npm.ps1`，使用 `npm.cmd`。
 
 ## 1. 先设计一条学习路径
 
-例如希望初学者在 8 分钟后能从总时长算出可用练习时间。页表可以是下面这样。
+先明确学习者、前置知识、可验证的学习目标、时长、引用来源与公开范围；缺少非关键参数时把假设写进页表。材料不足时不要杜撰研究结论、统计数字或引文。然后输出页表，至少包含：文件短名、母版、该页回答的问题（即标题）、图示或证据、学习者应做的动作。
 
-| 文件短名 | 母版 | 该页任务 |
-| --- | --- | --- |
-| cover | cover | 明确学习目标 |
-| concept | concept | 看一张时间安排图，找出已知量 |
-| allocation | example | 逐步算出剩余的分钟数并验算 |
-| compare | table | 对照两种分配方法的适用条件 |
-| end | end | 独立完成换数练习，核对各项之和 |
+例如：
+
+| 文件短名 | 母版 | 标题（名词性短语） | 该页任务 |
+| --- | --- | --- | --- |
+| cover | cover | 分配学习时间 | 明确学习目标 |
+| concept | concept | 总时长与可用时间 | 看一张时间安排图，找出已知量 |
+| divider-plan | divider | 时间分配方法 | 进入第一部分 |
+| compare | table | 两种分配方法 | 对照适用条件 |
+| allocation | example | 剩余可用分钟数 | 逐步算出剩余分钟数并验算 |
+| end | end | 一周时间表 | 独立完成换数练习，核对各项之和 |
+
+- 一次只讲一个知识点；先解释、再示范、再练习。有计算或解题用 `example`，有比较用 `table*`，有层级或分类用 `map*`，顺序动作用 `steps*` / `flow`，有图和证据用 `figure*`，有数据对比用 `chart*`，有难词用 `term`，多张并列概念用 `terms*`，长文稿用 `divider` 分章。
+- 点数差分按 [母版契约](templates.md) 选择：表格 2 / 3 / 4 个对象 × 3 / 4 行共六种结构；卡片 2 / 3 / 4 / 6 张、导图 2 / 3 / 4 分支、流程 2 / 3 / 4 / 5 步、公式 3 / 4 / 5 个符号、图解 2 / 3 / 4 条要点、图表 2 / 3 / 4 条。示例文稿《文稿模板》（`content/template-guide/`）逐页展示全部 33 种结构，不确定时直接对照。超出这些点数就拆页或换母版，不局部缩字。
+- 页数不设上限；内容多就拆页，不要为了凑页数插入无关图表。
 
 ## 2. 用命令生成页面
 
 ```sh
 npm run new -- study-time "分配学习时间" "时间管理"
-npm run page -- study-time example allocation "计算可用时间"
-npm run page -- study-time table compare "对照分配方案"
+npm run page -- study-time concept look "总时长与可用时间" blue
+npm run page -- study-time divider divider-plan "时间分配方法" sage
+npm run page -- study-time table compare "两种分配方法" ochre
+npm run page -- study-time example allocation "剩余可用分钟数" clay
+npm run page -- study-time table4-4r matrix "四对象四行对照" teal
 ```
 
-第一条创建 content/study-time/，包含封面、概念页、课后练习和 deck.json。第二、三条依次在末页前插入页面。参数依次为目录 ID、母版名、文件短名和目录标题。已存在的文件不会被覆盖。需要两道例题就分别生成两个文件。用 pages 数组重排，删页时同时移除条目和 HTML。占位符全部填完才允许发布。
+- `npm run new -- <目录ID> <标题> <分类>`：创建 `content/<目录ID>/`，包含 `cover.html`、`concept.html`、`end.html` 与 `deck.json`；默认 `tone = sage`。
+- `npm run page -- <目录ID> <母版> <文件短名> <目录标题> [tone]`：在末页前插入页面；`<母版>` 可填上文 33 种结构中的任一模板文件名（不含 `.html`）；第 6 个参数是可选莫兰迪色名（`sage / blue / clay / mauve / ochre / rose / teal / olive`），缺省 `sage`。
+- 已存在的文件不会被覆盖；同名或未知母版、未知配色会报错。两道例题就生成两个文件。用 `pages` 数组重排，删页时同时移除条目和 HTML。
+- 已有文稿改页时保留原文件名与目录 ID，避免笔迹错位；仅整份换题时更新 `edition`。
 
 ## 3. 填写清单与 HTML
 
 | 字段 | 规则 |
 | --- | --- |
-| title、category | 与封面完全一致。示例统一归为“示例文稿”，主题保留为标签。正式课程按学科分类 |
-| tags、description | 非空关键词数组和一句学习收益。用于搜索 |
-| date | 最近一次实际更新日，YYYY-MM-DD |
-| accent | 固定 #416c5c，禁止 dark 主题 |
-| edition | 可选。只有整份换题时才指定新的英文短名，以隔离旧阅读进度与笔迹。日常修订保持原值 |
-| pages | 数组。每项有 type、file、title。首尾固定 cover、end，至少一页正文 |
-| featured、image | 可选。精选顺序为正整数，图片固定 art/hills.webp |
+| title、category | 与封面完全一致。正式课程按学科分类，例如计算机网络物理层归入 `计网`；只有《文稿模板》等示范性文稿归入 `示例文稿`，正文全部使用占位文本 |
+| tags、description | 非空关键词数组与一句学习收益，用于搜索 |
+| date | 最近一次实际更新日，`YYYY-MM-DD` |
+| accent | 固定 `#416c5c`，禁止 `dark` 主题 |
+| pages | 数组，每项含 `type`、`file`、`title`、`tone`。首尾固定 `cover`、`end`，至少一页正文；`title` 是 20 字内名词性短语，且与页内标题字段一致 |
+| featured、image | 可选。精选顺序为正整数，`image` 固定 `art/hills.webp` |
+| edition | 可选。只有整份换题时才指定新的英文短名，以隔离旧阅读进度与笔迹 |
 
-模板中的 {{字段}} 整体替换为纯文本。特殊字符按 HTML 实体转义。如需更新标题，同步清单和封面。封面和概念页填写本地实拍照片路径，如 art/notes.jpg。选取主体居中的照片并在 docs/sources/photos.md 登记路径、作者、来源与许可。alt 简述图示传达的信息。文件名只用小写字母、数字、连字符。不得在内容目录放草稿或未登记文件。来源简注写在图表页，长链接、许可与核验记录写入 docs/sources/ 下同名 Markdown。
+模板中的 `{{字段}}` 按顺序整体替换，填写规则：
+
+- 只替换字段值，不改标签、顺序、类名、属性、`data-step`、`data-anim` 与固定文案。禁止内联 `style`、脚本、外链依赖、自定义转场与整页截图。
+- 文字尽量精简，只保留重点、名词短语与结论；难懂术语必须写通俗批注（见 [内容规范](content-spec.md) 第 4 节）。统一写“通俗批注”或“通俗解释”。超长内容拆页，不局部缩字。
+- 一句话总结、口诀、表格结论、例题 / 练习答案、流程检查标准保持模板自带的 `data-anim="spotlight"`，让重点结论以回弹放大、旋转与光晕呼吸醒目出现。
+- 公式按 KaTeX 规范书写：行内 `\( ... \)`，独立 `\[ ... \]`；`formula` 模板的 `公式` 字段只写 LaTeX 主体。禁止 `$...$`。单位与中文放在公式外。
+- 照片填 `art/xxx.jpg` 或 `art/xxx.webp`，并在 [docs/sources/photos.md](sources/photos.md) 登记作者、来源与许可；SVG 图示填 `art/xxx.svg`，并在 [docs/sources/diagrams.md](sources/diagrams.md) 登记内容与绘制依据。文件名只用小写字母、数字、连字符，alt 简述图示传达的信息。
+- 不得在内容目录放草稿或未登记文件。引用教材或网页时在页内写一句简短来源，长链接与核验记录写入 `docs/sources/`。
 
 ## 4. 验收
 
@@ -46,8 +66,13 @@ npm test
 npm run build
 ```
 
-校验会直接把 HTML 解析树与模板比对。报错含路径、母版名和不匹配项。返回原模板比对，禁止放宽校验。浏览器测试需有 Chrome，或按 README 使用 Playwright Chromium。检查 #/study-time/3 直达、翻页、触屏与侧栏。1280 × 720 等比显示，任何分辨率均不可裁字。校验只能检查结构和数值一致性，不能替代事实核验、教学审稿及视觉检查。
+- `npm run check`：把 HTML 解析树与模板比对，校验字段、标题一致性、`tone`、图表数值、照片 / 图示登记与 KaTeX 公式。
+- `npm test`：Playwright 浏览器回归——分步推进、自动播放 / 点击 / 关闭动画、连续阅读、目录、手写、移动端、全部 93 页文字边界与公式渲染、模板非法修改拦截。
+- `npm run build`：再次检查并产出 `dist/`。
+- 浏览器里需人工逐页查看最终态与动画：插图、换行、边缘、关闭动画后的完整性、连续模式与手机横屏，以及标题是否名词短语、术语是否有通俗批注。
+
+校验只能检查结构与数值一致性，不能替代事实核验、教学审稿与视觉检查。
 
 ## 可复制给 AI 的任务
 
-> 请先阅读 AGENTS.md 和 docs 下的制作流程与母版契约。面向【对象】，以【素材】制作【主题】学习文稿，时长【分钟】，目标是学习者能独立【动作】。先列出教学页表，再用项目命令生成页面，只填写模板字段。复核例题答案与来源，执行完整检查并报告预览路径。
+> 请先阅读 AGENTS.md、docs/visual-spec.md、docs/content-spec.md、docs/templates.md 与 docs/authoring.md。面向【对象】，以【素材】制作【主题】学习文稿，时长【分钟】，目标是学习者能独立【动作】。先给出名词性短语标题的页表，再用项目命令生成页面，只填写模板字段；内容详细但不堆文字，难懂术语配通俗批注，公式用 KaTeX，按页轮换莫兰迪 `tone`，最后执行完整检查并报告文稿 ID、页表、材料来源、假设与测试结果。

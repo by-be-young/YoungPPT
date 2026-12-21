@@ -4,6 +4,7 @@ import {Clock3,Star,Search,Settings,BookOpen,PanelLeft,ChevronLeft,ChevronRight,
 import {decks,favorites,recent,animationMode,layout,mode,pinned,saved} from './data'
 import Slide from './Slide.vue'
 import Reader from './Reader.vue'
+import {TONES} from './palette.js'
 const url=ref(location.hash)
 const activeDeck=computed(()=>decks.find(d=>d.id===url.value.split('/')[1]))
 const update=()=>url.value=location.hash
@@ -11,7 +12,7 @@ window.addEventListener('hashchange',update)
 watch(activeDeck,d=>document.title=(d?.title||'文稿库')+' · YoungPPT',{immediate:true})
 
 const nav=[['文稿库',LibraryBig],['最近浏览',Clock3],['我的收藏',Star]]
-const palette=['#477564','#86a798','#a6b698','#6d958e','#8f9f83','#598379']
+const palette=Object.values(TONES).map(t=>t.accent)
 const categories=[...new Set(decks.map(d=>d.category))]
 const featured=decks.filter(d=>d.featured).sort((a,b)=>a.featured-b.featured)
 const pick=ref(0)
@@ -54,7 +55,6 @@ function keys(e){
   if(e.key==='Escape'){popup.value='';drawer.value=false;search.value?.blur()}
   if(e.key==='/'&&document.activeElement!==search.value&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search.value?.focus()}
 }
-function locationHash(i){location.hash='/system/'+(i+1)}
 function openDeck(d,first=false){
   location.hash='/'+d.id+'/'+(first?1:recent.value[d.id]?.page||1)
 }
@@ -153,10 +153,11 @@ onUnmounted(()=>window.removeEventListener('keydown',keys))
       <h3>添加 HTML 文稿</h3><p>运行 npm run new -- study 学习计划 时间管理 创建目录。在 deck.json 中填写标题、分类与标签，按演示顺序列出页面。</p>
       <h3>一页一个 HTML 文件</h3><p>画布为 1280 × 720。运行 npm run page -- study example demo 时间分配 新增例题。只替换模板字段，保留统一排版。运行 npm run check 后预览。</p>
       <h3>交给 AI Agent</h3><p>请 Agent 先阅读 AGENTS.md 和创作规范，再提供主题、受众、时长与素材。推送至 main 会公开发布。</p>
-      <h3>八种统一母版</h3>
+      <h3>十六类母版 · 三十三种结构</h3>
       <div class="examples">
-        <button v-for="(label,i) in ['封面','概念','思维导图','流程','图表','例题','对比表','课后练习']" @click="dialog.close();locationHash(i)">{{label}}</button>
+        <span v-for="label in ['封面','情境导入','术语注解','概念卡片','章节导览','思维导图','行动步骤','三步流程','核心公式','对比表格','三列对比','例题精讲','随堂练习','图解','图表','课后练习']" :key="label">{{label}}</span>
       </div>
+      <p>卡片、导图、流程、公式、对比表、图解与图表均有点数变体，示例文稿《文稿模板》逐页演示全部结构及差分处理。每页用 deck.json 的 tone 选择莫兰迪主色，公式使用 KaTeX 的 \\(...\\) 与 \\[...\\] 书写。</p>
       <a href="https://github.com/by-be-young/YoungPPT/blob/main/AGENTS.md" target="_blank" rel="noopener">Agent 指南 ↗</a>　
       <a href="https://github.com/by-be-young/YoungPPT/blob/main/docs/authoring.md" target="_blank" rel="noopener">查看完整规范 ↗</a>
     </template></div>

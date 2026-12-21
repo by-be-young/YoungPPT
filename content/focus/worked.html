@@ -1,11 +1,11 @@
 <section class="example">
-  <small>例题精讲 / EXAMPLE</small>
-  <h1 data-step="1">把字节换成比特再计算</h1>
-  <p data-step="1"><strong>题目</strong>在 100 Mbit/s 的链路上发送 1 500 B，忽略额外开销。发送时延是多少？</p>
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">发送时延的字节换算</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>在 100 Mbit/s 的链路上发送 1500 B，忽略额外开销。发送时延是多少？</span></p>
   <ol>
-    <li data-step="2"><strong>分析</strong>已知数据量和发送速率，用 L/R。1 B = 8 bit，1 Mbit = 10⁶ bit。</li>
-    <li data-step="3"><strong>推导</strong>L = 1 500 × 8 = 12 000 bit，R = 100 × 10⁶ bit/s。</li>
-    <li data-step="4"><strong>答案</strong>12 000 ÷ 100 000 000 = 0.00012 s = 120 μs。</li>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>已知数据量 \(L\) 和速率 \(R\)，用 \(d=L/R\)；先把字节换成比特，1 B = 8 bit，1 Mbit/s = \(10^6\) bit/s。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>\(L=1500\times8=12000\) bit；\(d=12000/(100\times10^6)=1.2\times10^{-4}\) s。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>120 μs。</span></li>
   </ol>
-  <footer data-step="5"><strong>易错点</strong>字节数不能直接除以比特率。用速率乘时间，检查是否得到 12 000 bit。</footer>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>字节数不能直接除以比特率。验算：\(100\times10^6\times120\times10^{-6}=12000\) bit = 1500 B。</span></footer>
 </section>

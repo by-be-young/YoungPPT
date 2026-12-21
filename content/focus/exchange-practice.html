@@ -1,0 +1,10 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">分组交换的存储转发时延</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>报文长 4000 bit，拆成 4 个 1000 bit 的分组，经过 2 段链路、速率均为 1 Mbit/s 存储转发，忽略传播与处理时延。总时延是多少？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>每个分组每跳发送时延 \(T=1000/10^6=1\) ms；流水线公式 \((n+k-1)T\)，其中 \(n=4\)、\(k=2\)。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>同一时刻两段链路在传不同分组；最后一个分组在第 4 ms 开始第二跳，再过 1 ms 完成。代入得 5 ms。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>5 ms；不分组的报文交换需 \(2\times4000/10^6=8\) ms，分组流水线省了 3 ms。</span></li>
+  </ol>
+</section>

@@ -1,0 +1,229 @@
+{
+  "title": "文稿模板",
+  "category": "示例文稿",
+  "tags": [
+    "示例文稿",
+    "页面模板",
+    "母版",
+    "点数差分",
+    "占位文本"
+  ],
+  "date": "2026-12-21",
+  "description": "逐页展示 16 类母版的 33 种结构：封面、导图、流程、公式、对比表、例题、图解与图表，并说明点数差分的处理方式。",
+  "accent": "#416c5c",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "文稿模板",
+      "type": "cover",
+      "tone": "teal"
+    },
+    {
+      "file": "concept.html",
+      "title": "情境导入页",
+      "type": "concept",
+      "tone": "blue"
+    },
+    {
+      "file": "divider.html",
+      "title": "章节页",
+      "type": "divider",
+      "tone": "sage"
+    },
+    {
+      "file": "term.html",
+      "title": "术语注解页",
+      "type": "term",
+      "tone": "mauve"
+    },
+    {
+      "file": "terms2.html",
+      "title": "概念卡片 · 双卡",
+      "type": "terms2",
+      "tone": "blue"
+    },
+    {
+      "file": "terms3.html",
+      "title": "概念卡片 · 三卡",
+      "type": "terms3",
+      "tone": "clay"
+    },
+    {
+      "file": "terms-4.html",
+      "title": "概念卡片 · 四卡",
+      "type": "terms",
+      "tone": "sage"
+    },
+    {
+      "file": "terms6.html",
+      "title": "概念卡片 · 六卡",
+      "type": "terms6",
+      "tone": "olive"
+    },
+    {
+      "file": "map2.html",
+      "title": "思维导图 · 双分支",
+      "type": "map2",
+      "tone": "clay"
+    },
+    {
+      "file": "map-3.html",
+      "title": "思维导图 · 三分支",
+      "type": "map",
+      "tone": "sage"
+    },
+    {
+      "file": "map4.html",
+      "title": "思维导图 · 四分支",
+      "type": "map4",
+      "tone": "blue"
+    },
+    {
+      "file": "steps2.html",
+      "title": "行动步骤 · 两步",
+      "type": "steps2",
+      "tone": "ochre"
+    },
+    {
+      "file": "steps3.html",
+      "title": "行动步骤 · 三步",
+      "type": "steps3",
+      "tone": "teal"
+    },
+    {
+      "file": "flow.html",
+      "title": "行动步骤 · 四步",
+      "type": "flow",
+      "tone": "rose"
+    },
+    {
+      "file": "steps5.html",
+      "title": "行动步骤 · 五步",
+      "type": "steps5",
+      "tone": "mauve"
+    },
+    {
+      "file": "formula3.html",
+      "title": "核心公式 · 三符号",
+      "type": "formula3",
+      "tone": "clay"
+    },
+    {
+      "file": "formula.html",
+      "title": "核心公式 · 四符号",
+      "type": "formula",
+      "tone": "mauve"
+    },
+    {
+      "file": "formula5.html",
+      "title": "核心公式 · 五符号",
+      "type": "formula5",
+      "tone": "teal"
+    },
+    {
+      "file": "table.html",
+      "title": "对比表 · 两对象三行",
+      "type": "table",
+      "tone": "sage"
+    },
+    {
+      "file": "table-4r.html",
+      "title": "对比表 · 两对象四行",
+      "type": "table-4r",
+      "tone": "blue"
+    },
+    {
+      "file": "table3.html",
+      "title": "对比表 · 三对象三行",
+      "type": "table3",
+      "tone": "ochre"
+    },
+    {
+      "file": "table3-4r.html",
+      "title": "对比表 · 三对象四行",
+      "type": "table3-4r",
+      "tone": "rose"
+    },
+    {
+      "file": "table4.html",
+      "title": "对比表 · 四对象三行",
+      "type": "table4",
+      "tone": "clay"
+    },
+    {
+      "file": "table4-4r.html",
+      "title": "对比表 · 四对象四行",
+      "type": "table4-4r",
+      "tone": "olive"
+    },
+    {
+      "file": "example.html",
+      "title": "例题精讲页",
+      "type": "example",
+      "tone": "teal"
+    },
+    {
+      "file": "practice.html",
+      "title": "随堂练习页",
+      "type": "practice",
+      "tone": "blue"
+    },
+    {
+      "file": "figure2.html",
+      "title": "图解页 · 两点",
+      "type": "figure2",
+      "tone": "sage"
+    },
+    {
+      "file": "figure.html",
+      "title": "图解页 · 三点",
+      "type": "figure",
+      "tone": "mauve"
+    },
+    {
+      "file": "figure4.html",
+      "title": "图解页 · 四点",
+      "type": "figure4",
+      "tone": "clay"
+    },
+    {
+      "file": "chart2.html",
+      "title": "图表页 · 两条",
+      "type": "chart2",
+      "tone": "ochre"
+    },
+    {
+      "file": "chart.html",
+      "title": "图表页 · 三条",
+      "type": "chart",
+      "tone": "olive"
+    },
+    {
+      "file": "chart4.html",
+      "title": "图表页 · 四条",
+      "type": "chart4",
+      "tone": "teal"
+    },
+    {
+      "file": "table-diff.html",
+      "title": "表格差分处理",
+      "type": "concept",
+      "tone": "rose"
+    },
+    {
+      "file": "list-diff.html",
+      "title": "列表差分处理",
+      "type": "concept",
+      "tone": "mauve"
+    },
+    {
+      "file": "end.html",
+      "title": "结束页",
+      "type": "end",
+      "tone": "olive"
+    }
+  ],
+  "image": "art/hills.webp",
+  "featured": 2,
+  "edition": "template-guide"
+}

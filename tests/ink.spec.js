@@ -1,6 +1,6 @@
 import {test,expect} from '@playwright/test'
 test('模拟手写笔不触发翻页，支持缩放、擦除、保存与导出',async({page})=>{
- await page.goto('/#/system/2')
+ await page.goto('/#/focus/2')
  const pen=await page.context().newCDPSession(page)
  const send=(type,x,y,pressed)=>pen.send('Input.dispatchMouseEvent',{type,pointerType:'pen',x,y,button:type==='mouseMoved'?'none':'left',buttons:pressed?1:0,clickCount:type==='mouseMoved'?0:1,force:pressed?.5:0})
  async function draw(locator,dx){
@@ -29,7 +29,7 @@ test('模拟手写笔不触发翻页，支持缩放、擦除、保存与导出',
  await page.getByTitle('批注工具').click()
  const download=page.waitForEvent('download')
  await page.getByTitle('导出本页笔迹 SVG').click()
- expect((await download).suggestedFilename()).toBe('system-look.svg')
+ expect((await download).suggestedFilename()).toBe('focus-look.svg')
  await page.getByTitle('橡皮擦').click()
  await draw(ink,10)
  await expect(ink.locator('g')).toHaveCount(0)

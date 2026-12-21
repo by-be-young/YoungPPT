@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">两个定理共同约束数据率</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>带宽 4 kHz、信噪比 127:1 的二进制信号信道（V=2），最大数据率可达到多少？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>二进制信号受奈氏准则限制，噪声信道受香农定理限制；能实现的最大速率取两者较小值。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>奈氏：\(2\times4000\times\log_2 2=8000\) bit/s；香农：\(4000\times\log_2(1+127)=4000\times7=28000\) bit/s。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>8000 bit/s，即 8 kbit/s；香农给出的 28 kbit/s 只是上限，二进制信号达不到。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>不能直接选较大的 28 kbit/s。奈氏约束来自码元电平数，\(V=2\) 时上限就是 8 kbit/s。</span></footer>
+</section>

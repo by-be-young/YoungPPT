@@ -1,32 +1,62 @@
 import {test,expect} from '@playwright/test'
-import {readFileSync,mkdtempSync,mkdirSync,symlinkSync,rmSync,existsSync} from 'node:fs'
+import {readFileSync,readdirSync,mkdtempSync,mkdirSync,symlinkSync,rmSync,existsSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {resolve,join} from 'node:path'
 import {execFileSync} from 'node:child_process'
 import {validate} from '../scripts/template.js'
 
-test('拦截结构漂移、漏填、独立配色和不一致的数据',()=>{
- for(const [type,a,b] of [
-   ['example','推导','结论'],['table','scope="col"',''],['map',' · ',' / '],
-   ['example','data-step="4"','data-step="2"'],['concept','system.jpg','system.svg'],
-   ['concept','data-step','style="color:red"'],['end','设计','{{未完成}}'],['chart','max="10"','max="7"']
+test('拦截结构漂移、漏填、非法公式、独立配色和不一致的数据',()=>{
+ for(const [type,file,a,b] of [
+   ['example','rate-example.html','推导','结论'],
+   ['example','rate-example.html','data-step="4"','data-step="2"'],
+   ['table','serial-parallel.html','scope="col"','scope=""'],
+   ['map','map.html',' · ',' / '],
+   ['formula','rate.html','口诀','备注'],
+   ['chart','rate-chart.html','max="5000"','max="3000"'],
+   ['concept','look.html','art/fiber.jpg','art/fiber.svg'],
+   ['figure','model.html','art/model.svg','art/nope.svg'],
+   ['formula','rate.html','\\(R_B\\)','$R_B$'],
+   ['formula','rate.html','\\(R_B\\)','\\(\\frac{1\\)'],
+   ['concept','look.html','data-anim="fade"','style="color:red"'],
+   ['end','end.html','最后一比特的到达时刻','{{未完成}}'],
+   ['terms','interfaces.html','data-anim="spotlight"','data-anim="up"'],
+   ['chart4','chart4.html','value="25"','value="125"'],
  ]){
-   const path='content/system/'+(type==='concept'?'look':type)+'.html'
+   const path=(type==='chart4'?'content/template-guide/':'content/focus/')+file
    const html=readFileSync(path,'utf8')
    expect(()=>validate(path,type,{},html)).not.toThrow()
    expect(()=>validate(path,type,{},html.replace(a,b))).toThrow()
  }
 })
-test('新建和插页命令不会覆盖同名文件',()=>{
+test('文稿模板覆盖全部 33 种母版结构与点数变体',()=>{
+ const templates=readdirSync('templates').filter(f=>f.endsWith('.html')).map(f=>f.slice(0,-5)).sort()
+ const deck=JSON.parse(readFileSync('content/template-guide/deck.json','utf8'))
+ const used=[...new Set(deck.pages.map(p=>p.type))].sort()
+ expect(templates.length).toBe(33)
+ expect(used).toEqual(templates)
+ expect(deck.category).toBe('示例文稿')
+ for(const p of deck.pages){
+  const path='content/template-guide/'+p.file
+  const fields=validate(path,p.type,deck)
+  expect(Object.values(fields).join('')).toMatch(/【|占位/)
+ }
+ const focus=JSON.parse(readFileSync('content/focus/deck.json','utf8'))
+ expect(focus.category).toBe('计网')
+})
+test('新建和插页命令不会覆盖同名文件，且可指定莫兰迪主色',()=>{
  const cwd=mkdtempSync(join(tmpdir(),'youngppt-'))
  try{
   mkdirSync(join(cwd,'content'))
   symlinkSync(resolve('templates'),join(cwd,'templates'),'junction')
   const cli=(...args)=>execFileSync(process.execPath,[resolve('scripts/content.js'),...args],{cwd,stdio:'pipe'})
   cli('new','unit','测试','学习方法')
-  cli('page','unit','example','one','练习一')
+  cli('page','unit','example','one','练习一','blue')
   expect(existsSync(join(cwd,'content/unit/one.html'))).toBeTruthy()
   expect(()=>cli('page','unit','table','one','练习二')).toThrow()
-  expect(JSON.parse(readFileSync(join(cwd,'content/unit/deck.json'))).pages.map(p=>p.type)).toEqual(['cover','concept','example','end'])
+  expect(()=>cli('page','unit','table','two','练习二','neon')).toThrow()
+  const deck=JSON.parse(readFileSync(join(cwd,'content/unit/deck.json')))
+  expect(deck.pages.map(p=>p.type)).toEqual(['cover','concept','example','end'])
+  expect(deck.pages.map(p=>p.tone)).toEqual(['sage','sage','blue','sage'])
+  expect(readFileSync(join(cwd,'content/unit/one.html'),'utf8')).toContain('data-step="4"')
  }finally{rmSync(cwd,{recursive:true,force:true})}
 })

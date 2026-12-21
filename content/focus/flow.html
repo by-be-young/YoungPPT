@@ -1,8 +1,8 @@
 <section class="process">
-  <small>行动步骤 / PROCESS</small>
-  <h1 data-step="1">从发送比特到恢复比特</h1>
+  <small data-step="1" data-anim="fade">行动步骤 / PROCESS</small>
+  <h1 data-step="1" data-anim="title">数据报方式的转发流程</h1>
   <div class="flow">
-    <b data-step="1">输入比特</b> <b data-step="2">生成信号</b> <b data-step="3">沿链路传输</b> <b data-step="4">恢复比特</b>
+    <b data-step="1" data-anim="flip">拆分分组</b> <b data-step="2" data-anim="flip">独立选路</b> <b data-step="3" data-anim="flip">逐跳存储转发</b> <b data-step="4" data-anim="flip">目的端重组</b>
   </div>
-  <p data-step="5">用 1010 做一次口头演示。哪两步分别发生在发送端和接收端？</p>
+  <p data-step="5" data-anim="spotlight">每个分组都携带源地址、目的地址和分组号；到达目的结点后按编号排序、去重，再重组为原报文。</p>
 </section>

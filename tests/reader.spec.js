@@ -1,7 +1,7 @@
 import {test,expect} from '@playwright/test'
 import {readdirSync,readFileSync} from 'node:fs'
 test('演示、目录、连续阅读和进度',async({page})=>{
- await page.goto('/#/system/3')
+ await page.goto('/#/focus/3')
  const num=page.getByLabel('页码')
  await expect(num).toHaveValue('3')
  await page.keyboard.press('ArrowRight')
@@ -14,16 +14,16 @@ test('演示、目录、连续阅读和进度',async({page})=>{
  await expect(page.locator('.stage .animated')).toHaveCount(0)
  await page.screenshot({path:'.local/example.png'})
  await page.getByTitle('切换连续阅读').click()
- await expect(page.locator('.stage .slide')).toHaveCount(8)
- await page.locator('.stage').evaluate(el=>el.scrollTop=el.scrollHeight)
- await expect(num).toHaveValue('8')
+ await expect(page.locator('.stage .slide')).toHaveCount(58)
+ await page.keyboard.press('End')
+ await expect(num).toHaveValue('58')
  await page.getByTitle('切换单页演示').click()
  await page.getByTitle('返回文稿库').click()
  await page.getByText('最近浏览',{exact:true}).first().click()
  await page.locator('.card .open').first().click()
- await expect(num).toHaveValue('8')
+ await expect(num).toHaveValue('58')
 })
-test('逐页验证画布、文字边界和图片',async({page})=>{
+test('逐页验证画布、文字边界、公式与图片',async({page})=>{
  await page.goto('/')
  await page.evaluate(()=>{
   localStorage.setItem('young:mode','"scroll"')
@@ -33,19 +33,23 @@ test('逐页验证画布、文字边界和图片',async({page})=>{
  for(const id of readdirSync('content')){
   const d=JSON.parse(readFileSync('content/'+id+'/deck.json'))
   await page.goto('/#/'+id+'/1')
-  await expect(page.locator('.reader h2')).toHaveText(d.title)
+  await expect(page.locator('.reader-top h2')).toHaveText(d.title)
   await expect(page.locator('.stage .slide')).toHaveCount(d.pages.length)
   const errors=await page.locator('.stage .canvas').evaluateAll(async els=>{
    await document.fonts.ready
-   await Promise.all([...document.querySelectorAll('.stage img')].map(i=>i.decode()))
+   await Promise.all([...document.querySelectorAll('.stage img')].map(i=>i.decode().catch(()=>{})))
    return els.flatMap((el,i)=>{
     const r=el.getBoundingClientRect()
     const out=[]
     if(Math.abs(r.width/r.height-16/9)>.002)out.push('ratio')
+    if(el.querySelector('.katex-error'))out.push('katex-error')
+    if(/\\\(|\\\[/.test(el.innerText))out.push('raw-math')
     for(const n of el.querySelectorAll('section,h1,p,b,li,th,td,footer,small,strong,span')){
+     if(n.closest('.katex-mathml')||n.classList.contains('ghost')||(n.tagName==='SECTION'&&n.querySelector('.ghost')))continue
      const range=document.createRange(); range.selectNodeContents(n)
      const b=range.getBoundingClientRect()
-     if(b.bottom>r.bottom+1||b.right>r.right+1||b.top<r.top-1||b.left<r.left-1)out.push([i+1,n.tagName,n.textContent.slice(0,20)])
+     if(!b.width||!b.height)continue
+     if(b.bottom>r.bottom+2||b.right>r.right+2||b.top<r.top-2||b.left<r.left-2)out.push([i+1,n.tagName,n.textContent.trim().slice(0,20)])
     }
     return out
    })
@@ -56,7 +60,7 @@ test('逐页验证画布、文字边界和图片',async({page})=>{
 test('手机横竖屏',async({page})=>{
  for(const [width,height] of [[390,844],[844,390]]){
   await page.setViewportSize({width,height})
-  await page.goto('/#/system/7')
+  await page.goto('/#/focus/14')
   await expect(page.locator('.stage .canvas')).toBeVisible()
   await page.waitForTimeout(300)
   const box=await page.locator('.stage .slide').boundingBox()

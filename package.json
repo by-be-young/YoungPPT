@@ -14,6 +14,7 @@
   },
   "dependencies": {
     "@lucide/vue": "^1.94.0",
+    "katex": "^0.16.47",
     "vue": "^3.5.0"
   },
   "devDependencies": {

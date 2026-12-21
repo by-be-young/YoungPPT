@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">奈氏准则下的最大数据率</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>无噪声信道带宽 3 kHz，采用 4 个相位、每个相位 4 种振幅的 QAM 调制。求该链路的最大数据传输率。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>无噪声用奈氏准则；QAM 状态数 \(V=4\times4=16\)，每个码元携带 \(\log_2 16=4\) bit。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>极限码元速率 \(2W=2\times3000=6000\) Baud；\(C=2\times3000\times\log_2 16=24000\) bit/s。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>24 kbit/s，即 24000 bit/s。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>别把 4 个相位直接当成 \(V=4\)。每个相位还有 4 种振幅，\(V=16\)；验算 \(6000\times4=24000\)。</span></footer>
+</section>

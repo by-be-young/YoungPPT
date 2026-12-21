@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family='"Noto Sans SC","Microsoft YaHei",sans-serif'><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a5745f"/></marker></defs><rect x="12" y="14" width="776" height="372" rx="16" fill="#fff"/>
+<text x="36" y="48" font-size="19" font-weight="800" fill="#335254">光在纤芯中不断全反射</text>
+<rect x="36" y="98" width="330" height="150" rx="16" fill="#deebec"/>
+<rect x="36" y="132" width="330" height="82" rx="0" fill="#f4f8f6" stroke="#4d7579" stroke-width="2.5"/>
+<text x="201" y="90" text-anchor="middle" font-size="15" fill="#4a6d70">包层 · 低折射率</text>
+<text x="201" y="184" text-anchor="middle" font-size="16" font-weight="700" fill="#335254">纤芯 · 高折射率</text>
+<path d="M44 134 L150 212 L256 134 L336 196" fill="none" stroke="#a5745f" stroke-width="3.5" stroke-linejoin="round" marker-end="url(#ar)"/>
+<circle cx="150" cy="212" r="5" fill="#a5745f"/><circle cx="256" cy="134" r="5" fill="#a5745f"/>
+<text x="201" y="282" text-anchor="middle" font-size="15" fill="#5d6a66">入射角足够大 → 光被“锁”在纤芯里</text>
+<line x1="402" y1="40" x2="402" y2="362" stroke="#e5e1d8" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="430" y="48" font-size="19" font-weight="800" fill="#574867">单模光纤</text>
+<rect x="430" y="78" width="310" height="36" rx="12" fill="#eae3f0"/>
+<path d="M430 96 H740" stroke="#7f6e91" stroke-width="3.5"/>
+<path d="M444 96 H740" stroke="#a5745f" stroke-width="2" stroke-dasharray="2 5"/>
+<text x="742" y="150" text-anchor="end" font-size="14.5" fill="#5d6a66">一条路径 · 衰减小 · 远距离</text>
+<text x="430" y="218" font-size="19" font-weight="800" fill="#40566b">多模光纤</text>
+<rect x="430" y="244" width="310" height="84" rx="16" fill="#e2e9f0"/>
+<path d="M438 286 L495 250 L552 322 L609 250 L666 322 L740 286" fill="none" stroke="#617b94" stroke-width="2.8" stroke-linejoin="round"/>
+<path d="M438 286 L510 322 L583 250 L656 322 L740 286" fill="none" stroke="#a5745f" stroke-width="2.4" stroke-linejoin="round" opacity=".8"/>
+<path d="M438 286 H740" stroke="#7f6e91" stroke-width="2.4"/>
+<text x="742" y="352" text-anchor="end" font-size="14.5" fill="#5d6a66">多种路径 · 易失真 · 近距离</text>
+</svg>

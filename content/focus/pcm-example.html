@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">PCM 语音速率计算</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>话音最高频率约 4 kHz，按采样定理取 8 kHz 采样，每个样本用 8 bit 编码。一路 PCM 语音的信息速率是多少？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>已知最高频率与每样本位数；先由 \(f_s\ge2f_{max}\) 得采样率，再乘每个样本的位数。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>\(f_s=2\times4=8\) kHz，每秒 8000 个样本；\(R_b=8000\times8=64000\) bit/s。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>64 kbit/s，即 64 kbps，每秒有 8000 个采样点。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>不要把 8 kHz 当成 8 kbit/s。验算：\(64000\div8=8000\) 样本/s。</span></footer>
+</section>

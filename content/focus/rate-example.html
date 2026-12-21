@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">码元速率与信息速率换算</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>某系统 4 s 传了 8000 个四进制码元；另一系统 6 s 传了 7200 个十六进制码元。分别求码元速率和信息速率，并比较哪个系统传输更快。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>已知码元个数、时间与进制数 \(M\)；先用“个数 ÷ 时间”算 \(R_B\)，再用 \(R_b=R_B\log_2 M\) 算信息速率。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>四进制：\(R_B=8000/4=2000\) Baud，\(R_b=2000\times\log_2 4=4000\) bit/s。十六进制：\(R_B=7200/6=1200\) Baud，\(R_b=1200\times\log_2 16=4800\) bit/s。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>十六进制系统信息速率 4800 bit/s，高于四进制的 4000 bit/s，所以传入十六进制码元的系统更快。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>比较“传输速率”通常比信息速率而不是波特率。验算：\(1200\times4=4800\)。</span></footer>
+</section>

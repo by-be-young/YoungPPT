@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family='"Noto Sans SC","Microsoft YaHei",sans-serif'>
+<rect width="800" height="400" rx="18" fill="#fbf9f4"/><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6c7873"/></marker></defs>
+<text x="400" y="40" text-anchor="middle" font-size="19" font-weight="700" fill="#6b5a45">噪声</text>
+<path d="M400 50 l8 6 -12 7 14 7 -10 8 6 8" fill="none" stroke="#a5745f" stroke-width="3.5" stroke-linecap="round"/>
+<path d="M400 86 V128" stroke="#a5745f" stroke-width="3.5" marker-end="url(#ar)"/><text x="150" y="112" text-anchor="middle" font-size="15" fill="#5d6a66" font-weight="600">输入数据</text>
+<path d="M135 200 H162" stroke="#6c7873" stroke-width="3.5" marker-end="url(#ar)"/><text x="284" y="96" text-anchor="middle" font-size="15" fill="#5d6a66" font-weight="600">发送的信号</text>
+<path d="M269 200 H296" stroke="#6c7873" stroke-width="3.5" marker-end="url(#ar)"/><text x="516" y="112" text-anchor="middle" font-size="15" fill="#5d6a66" font-weight="600">接收的信号</text>
+<path d="M501 200 H528" stroke="#6c7873" stroke-width="3.5" marker-end="url(#ar)"/><text x="650" y="96" text-anchor="middle" font-size="15" fill="#5d6a66" font-weight="600">输出数据</text>
+<path d="M635 200 H662" stroke="#6c7873" stroke-width="3.5" marker-end="url(#ar)"/><rect x="34" y="150" width="98" height="100" rx="22" fill="#617b94"/>
+<text x="83" y="211" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">信源</text><rect x="168" y="150" width="98" height="100" rx="22" fill="#a5745f"/>
+<text x="217" y="211" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">发送器</text><rect x="302" y="150" width="196" height="100" rx="22" fill="#7f6e91"/>
+<text x="400" y="211" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">传输系统</text><rect x="534" y="150" width="98" height="100" rx="22" fill="#4d7579"/>
+<text x="583" y="211" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">接收器</text><rect x="668" y="150" width="98" height="100" rx="22" fill="#6f7b4d"/>
+<text x="717" y="211" text-anchor="middle" font-size="26" font-weight="700" fill="#fff">信宿</text><rect x="310" y="158" width="180" height="84" rx="16" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2" stroke-dasharray="6 5"/>
+<path d="M34 294 V318 H266 V294" fill="none" stroke="#617b94" stroke-width="3"/>
+<text x="150" y="352" text-anchor="middle" font-size="22" font-weight="700" fill="#40566b">源系统</text>
+<path d="M302 294 V318 H498 V294" fill="none" stroke="#7f6e91" stroke-width="3"/>
+<text x="400" y="352" text-anchor="middle" font-size="22" font-weight="700" fill="#574867">传输系统</text>
+<path d="M534 294 V318 H766 V294" fill="none" stroke="#4d7579" stroke-width="3"/>
+<text x="650" y="352" text-anchor="middle" font-size="22" font-weight="700" fill="#335254">目的系统</text>
+<text x="400" y="384" text-anchor="middle" font-size="16" fill="#6d7874">数据 → 信号 → 信道传输 → 信号 → 数据</text>
+</svg>

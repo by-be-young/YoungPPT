@@ -1,0 +1,13 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">数据报与虚电路</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">数据报</th><th scope="col">虚电路</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">连接与寻址</th><td>无连接，每个分组带完整目的地址</td><td>先建立逻辑连接，之后只带虚电路号</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">路由与顺序</th><td>独立选路，可能乱序或重复</td><td>同一虚电路走同一路径，按序到达</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">可靠性与故障</th><td>由主机保证可靠；故障可改走其他路径</td><td>由网络保证可靠；故障结点使虚电路失效</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">数据报像寄信，各走各的；虚电路像打电话，先接通再沿同一条路走。</p>
+</section>
