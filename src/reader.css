@@ -40,3 +40,16 @@
  .toc nav{padding:0 4px}
  .toc nav button{font-size:11px}
 }
+.ink{position:absolute;inset:0;width:100%;height:100%;touch-action:none;fill:none;stroke-linecap:round;stroke-linejoin:round;-webkit-touch-callout:none}
+.ink.armed{cursor:crosshair}
+.ink g{filter:drop-shadow(0 0 4px currentColor);pointer-events:none}
+.controls{position:relative}
+.brush{margin-left:10px}
+.palette,.message{position:absolute;bottom:calc(100% + 10px);background:white;padding:10px;border-radius:12px;box-shadow:0 4px 30px #22392d2b;max-width:96vw}
+.palette>div{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap}
+.palette p{color:#697970;text-align:center;font-size:12px;margin-top:6px}
+.swatch{width:22px;height:22px;border-radius:50%;margin:0 2px}
+.picked{outline:2px solid #50695e;outline-offset:2px}
+.palette input{width:74px;accent-color:var(--green)}
+.message{top:10px;bottom:auto;position:fixed;z-index:4;background:#254b40;color:white;font-size:14px}
+.pen button,.pen a,.pen input{cursor:default;touch-action:none}

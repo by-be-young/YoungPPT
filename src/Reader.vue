@@ -4,12 +4,22 @@ import {ChevronLeft,ChevronRight,ArrowLeft,PanelLeft,Pin,PinOff,Maximize,Minimiz
 import Slide from './Slide.vue'
 import {recent,pinned,mode,animate} from './data'
 import './reader.css'
+import Ink from './Ink.vue'
+import {colors,useInk} from './ink'
+import {PenLine,Eraser,Undo2,Trash2,Save,Download} from '@lucide/vue'
 
 const props=defineProps(['deck','url'])
 const deck=props.deck
 const total=deck.pages.length
 const clamp=n=>Math.max(1,Math.min(total,Math.floor(Number(n))||1))
 const page=ref(clamp(props.url.split('/')[2]))
+const file=computed(()=>deck.pages[page.value-1].file)
+const {palette,armed,color,erase,width,message,strokes,dirty,update,undo,save,download}=useInk(deck)
+function selectPen(c){
+ color.value=c
+ erase.value=false
+ armed.value=true
+}
 const stage=ref(),reader=ref(),toc=ref()
 const scrolling=computed(()=>mode.value==='scroll')
 const open=ref(pinned.value)
@@ -51,6 +61,7 @@ function toggleMenu(){
  open.value=!open.value
 }
 function exit(){
+ if(dirty.value&&!confirm('还有未保存的笔迹。确定放弃改动并退出吗？'))return
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
  location.hash=''
 }
@@ -67,7 +78,8 @@ async function fullscreen(){
 function keys(e){
  if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select'))return
  if(e.key==='Escape'){
-   if(full.value)fullscreen()
+   if(palette.value)palette.value=false
+   else if(full.value)fullscreen()
    else if(open.value&&!pinned.value)open.value=false
    else exit()
    return
@@ -130,13 +142,31 @@ onUnmounted(()=>{
    </nav>
   </aside>
   <div class="stage" ref="stage" :class="{continuous:scrolling}" @scroll.passive="track" @pointerdown="start" @pointerup="end">
-    <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="animate&&page===p.n" :data-page="p.n"/>
+    <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="animate&&page===p.n" :data-page="p.n">
+      <Ink :strokes="strokes[p.file]||[]" :armed="armed" :erase="erase" :width="width" :color="color" :scrolling="scrolling" @change="update(p.file,$event)" @activate="swipe=null;page=p.n"/>
+    </Slide>
   </div>
  </div>
  <footer class="controls">
   <button class="icon" title="上一页" :disabled="page===1" @click="go(page-1)"><ChevronLeft/></button>
   <label><input aria-label="页码" type="number" min="1" :max="total" :value="page" @change="go($event.target.value);$event.target.value=page" @keydown.enter="$event.target.blur()"> / {{total}}</label>
   <button class="icon" title="下一页" :disabled="page===total" @click="go(page+1)"><ChevronRight/></button>
+  <button class="tool brush" :class="{active:palette||armed}" title="批注工具" @click="palette=!palette"><PenLine/><span>批注</span>{{dirty?'•':''}}</button>
+  <div v-if="palette" class="palette">
+    <div>
+     <button class="icon" :class="{active:armed&&!erase}" title="鼠标或手指书写" @click="armed=!armed||erase;erase=false"><PenLine/></button>
+     <button v-for="(c,i) in colors" :key="c" :title="['红色','黄色','绿色','蓝色','紫色'][i]" class="swatch" :class="{picked:c===color&&!erase}" :style="{background:c}" @click="selectPen(c)"></button>
+     <input v-model.number="width" aria-label="笔迹粗细" type="range" min="2" max="14">
+     <button class="icon" :class="{active:erase}" title="橡皮擦" @click="erase=!erase;armed=true"><Eraser/></button>
+     <button class="icon" title="撤销" @click="undo(file)"><Undo2/></button>
+     <button class="icon" title="清空本页" @click="update(file,[])"><Trash2/></button>
+     <button class="icon" title="保存全部笔迹到本地" @click="save"><Save/></button>
+     <button class="icon" title="导出本页笔迹 SVG" @click="download(file)"><Download/></button>
+     <button class="icon" title="收起并恢复手势" @click="palette=armed=erase=false"><X/></button>
+    </div>
+    <p>手写笔直接书写 · {{armed?(erase?'整笔擦除':'鼠标与手指可写'):'鼠标与手指浏览'}} · {{dirty?'改动未保存':'本机笔迹'}}</p>
+  </div>
+  <div class="message" v-if="message" role="status">{{message}}</div>
  </footer>
 </div>
 </template>
