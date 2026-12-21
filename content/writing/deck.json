@@ -1,0 +1,44 @@
+{
+  "title": "结构化写作",
+  "category": "阅读写作",
+  "tags": [
+    "表达",
+    "写作",
+    "论证"
+  ],
+  "date": "2026-12-11",
+  "description": "让每个段落都回答一个问题，并给出可检查的理由。",
+  "accent": "#416c5c",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面",
+      "type": "cover"
+    },
+    {
+      "file": "look.html",
+      "title": "先告诉读者你的建议",
+      "type": "concept"
+    },
+    {
+      "file": "map.html",
+      "title": "段落结构",
+      "type": "map"
+    },
+    {
+      "file": "flow.html",
+      "title": "先搭提纲，再扩展段落",
+      "type": "flow"
+    },
+    {
+      "file": "chart.html",
+      "title": "检查草稿中的论证结构",
+      "type": "chart"
+    },
+    {
+      "file": "end.html",
+      "title": "改写一段旧作",
+      "type": "end"
+    }
+  ]
+}

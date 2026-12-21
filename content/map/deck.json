@@ -1,0 +1,44 @@
+{
+  "title": "思维导图",
+  "category": "笔记整理",
+  "tags": [
+    "导图",
+    "结构",
+    "梳理"
+  ],
+  "date": "2026-12-17",
+  "description": "把零散的知识点连接起来，用一张图复述一个章节。",
+  "accent": "#416c5c",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面",
+      "type": "cover"
+    },
+    {
+      "file": "look.html",
+      "title": "中心只放一个问题",
+      "type": "concept"
+    },
+    {
+      "file": "map.html",
+      "title": "演讲准备",
+      "type": "map"
+    },
+    {
+      "file": "flow.html",
+      "title": "从关键词长出分支",
+      "type": "flow"
+    },
+    {
+      "file": "chart.html",
+      "title": "重画时漏掉了多少分支？",
+      "type": "chart"
+    },
+    {
+      "file": "end.html",
+      "title": "合上书，重画一次",
+      "type": "end"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "title": "间隔复习法",
+  "category": "记忆训练",
+  "tags": [
+    "复习",
+    "记忆",
+    "计划"
+  ],
+  "date": "2026-12-18",
+  "description": "把复习分散到不同日子，用回忆结果调整下一次练习。",
+  "accent": "#416c5c",
+  "image": "art/hills.webp",
+  "featured": 3,
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面",
+      "type": "cover"
+    },
+    {
+      "file": "look.html",
+      "title": "先试着想，再看答案",
+      "type": "concept"
+    },
+    {
+      "file": "map.html",
+      "title": "复习卡片",
+      "type": "map"
+    },
+    {
+      "file": "flow.html",
+      "title": "按回忆结果调整间隔",
+      "type": "flow"
+    },
+    {
+      "file": "chart.html",
+      "title": "记录每次独立答对的数量",
+      "type": "chart"
+    },
+    {
+      "file": "end.html",
+      "title": "安排三次短复习",
+      "type": "end"
+    }
+  ]
+}

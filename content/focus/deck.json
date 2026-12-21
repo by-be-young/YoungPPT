@@ -1,0 +1,44 @@
+{
+  "title": "专注力训练",
+  "category": "时间管理",
+  "tags": [
+    "专注",
+    "时间",
+    "干扰"
+  ],
+  "date": "2026-12-16",
+  "description": "为一段学习时间设定一个清晰的结束条件。",
+  "accent": "#416c5c",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面",
+      "type": "cover"
+    },
+    {
+      "file": "look.html",
+      "title": "先定义什么叫完成",
+      "type": "concept"
+    },
+    {
+      "file": "map.html",
+      "title": "专注环境",
+      "type": "map"
+    },
+    {
+      "file": "flow.html",
+      "title": "保护一个学习时段",
+      "type": "flow"
+    },
+    {
+      "file": "chart.html",
+      "title": "找出自己的专注时段",
+      "type": "chart"
+    },
+    {
+      "file": "end.html",
+      "title": "试一轮二十分钟的练习",
+      "type": "end"
+    }
+  ]
+}

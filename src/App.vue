@@ -5,7 +5,7 @@ import {decks,favorites,recent,animate,layout,mode,pinned,saved} from './data'
 import Slide from './Slide.vue'
 
 const nav=[['文稿库',LibraryBig],['最近浏览',Clock3],['我的收藏',Star]]
-const palette=['#c57f61','#8199b9','#7fa48c','#bc9c64','#a596bb','#cb9394']
+const palette=['#477564','#86a798','#a6b698','#6d958e','#8f9f83','#598379']
 const categories=[...new Set(decks.map(d=>d.category))]
 const featured=decks.filter(d=>d.featured).sort((a,b)=>a.featured-b.featured)
 const pick=ref(0)
@@ -142,11 +142,12 @@ onUnmounted(()=>window.removeEventListener('keydown',keys))
       <p>偏好、阅读进度和收藏保存在当前浏览器。</p>
     </template>
     <template v-else>
-      <h3>添加 HTML 文稿</h3><p>复制项目中的 content/hills 目录，换一个简短的英文目录名。在 deck.json 中填写标题、分类与标签，按演示顺序列出页面。</p>
-      <h3>一页一个 HTML 文件</h3><p>画布为 1280 × 720。使用图片、SVG 和图表表达重点，在需要依次出现的元素上添加 data-step。运行 npm run check 后预览。</p>
+      <h3>添加 HTML 文稿</h3><p>运行 npm run new -- study 学习计划 时间管理 创建目录。在 deck.json 中填写标题、分类与标签，按演示顺序列出页面。</p>
+      <h3>一页一个 HTML 文件</h3><p>画布为 1280 × 720。运行 npm run page -- study example demo 时间分配 新增例题。只替换模板字段，保留统一排版。运行 npm run check 后预览。</p>
       <h3>交给 AI Agent</h3><p>请 Agent 先阅读 AGENTS.md 和创作规范，再提供主题、受众、时长与素材。推送至 main 会公开发布。</p>
       <a href="https://github.com/by-be-young/YoungPPT/blob/main/docs/authoring.md" target="_blank" rel="noopener">查看完整规范 ↗</a>
     </template></div>
   </dialog>
 </div>
 </template>
+

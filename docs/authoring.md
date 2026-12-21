@@ -1,36 +1,52 @@
-# HTML 文稿规范
+# 从学习目标到可发布的 HTML 文稿
 
-每份演示置于 content/<id>/。id 用小写英文、数字、短横线。复制示例后修改 deck.json。无需维护第二份索引。
+开始前阅读 [Agent 规则](../AGENTS.md) 和 [母版契约](templates.md)。运行环境为 Node.js 22.12+。在项目根目录执行 npm ci，然后 npm run dev 启动预览。Windows 若 PowerShell 不允许 npm.ps1，使用 npm.cmd。
 
-```json
-{
-  "title": "自然的设计语言",
-  "category": "艺术设计",
-  "tags": ["自然", "构图"],
-  "date": "2026-01-01",
-  "description": "从山、水与留白理解构图。",
-  "accent": "#47766a",
-  "pages": [
-    { "file": "cover.html", "title": "封面" },
-    { "file": "space.html", "title": "留白" }
-  ]
-}
+## 1. 先设计一条学习路径
+
+例如希望初学者在 8 分钟后能从总时长算出可用练习时间。页表可以是下面这样。
+
+| 文件短名 | 母版 | 该页任务 |
+| --- | --- | --- |
+| cover | cover | 明确学习目标 |
+| concept | concept | 看一张时间安排图，找出已知量 |
+| allocation | example | 逐步算出剩余的分钟数并验算 |
+| compare | table | 对照两种分配方法的适用条件 |
+| end | end | 独立完成换数练习，核对各项之和 |
+
+## 2. 用命令生成页面
+
+```sh
+npm run new -- study-time "分配学习时间" "时间管理"
+npm run page -- study-time example allocation "计算可用时间"
+npm run page -- study-time table compare "对照分配方案"
 ```
 
-可选 featured 正整数控制精选顺序，精选背景用 image 字段指定 public 下的相对路径，如 art/hills.webp。dark 为 true 时精选横幅使用浅色字。日期为更新日期。第一页同时作为实时缩略图。保持文件名不变可保留对应页的本地笔迹。
+第一条创建 content/study-time/，包含封面、概念页、课后练习和 deck.json。第二、三条依次在末页前插入页面。参数依次为目录 ID、母版名、文件短名和目录标题。已存在的文件不会被覆盖。需要两道例题就分别生成两个文件。用 pages 数组重排，删页时同时移除条目和 HTML。占位符全部填完才允许发布。
 
-每个文件写一个静态 HTML 片段。使用可信仓库内容，不接收访客上传执行。禁用脚本、事件属性、外部嵌入、全局样式、可交互元素。图片放 public/art 下，写 src="art/xxx.webp" 并提供 alt。使用内联 SVG 画图。参考 src/slides.css 的共享样式和案例。
+## 3. 填写清单与 HTML
 
-```html
-<section class="paper">
-  <small>01 / COMPOSITION</small>
-  <h1 data-step>把视线留给主体</h1>
-  <p data-step>同一个形状放在不同的留白中，重心也会变化。</p>
-</section>
+| 字段 | 规则 |
+| --- | --- |
+| title、category | 与封面完全一致。优先复用现有分类 |
+| tags、description | 非空关键词数组和一句学习收益。用于搜索 |
+| date | 最近一次实际更新日，YYYY-MM-DD |
+| accent | 固定 #416c5c，禁止 dark 主题 |
+| pages | 数组。每项有 type、file、title。首尾固定 cover、end，至少一页正文 |
+| featured、image | 可选。精选顺序为正整数，图片固定 art/hills.webp |
+
+模板中的 {{字段}} 整体替换为纯文本。特殊字符按 HTML 实体转义。如需更新标题，同步清单和封面。插图填写相对 public 的路径，如 art/notes.svg。建议方形、透明底、深绿描线和低饱和纸色填充。alt 简述图示传达的信息。文件名只用小写字母、数字、连字符。不得在内容目录放草稿或未登记文件。来源简注写在图表页，长链接、许可与核验记录写入 docs/sources/ 下同名 Markdown。
+
+## 4. 验收
+
+```sh
+npm run check
+npm test
+npm run build
 ```
 
-## 排版与视觉
-- 标准宽屏 1280 × 720 CSS 像素，等比缩放，禁止视窗单位。建议安全区 72px，标题 54–86px，正文 28–36px，辅助信息 20px 起。使用可编辑文字，图形也提供文本含义。
-- 莫兰迪灰绿、雾蓝、陶土、米白为主。每页用一种强调色，渐变只做同色明暗过渡。标题与背景确保高对比，图表避免单靠颜色区分。
-- 用 data-step 标记自动入场组，关闭动画时内容完整可见。不要加入独立循环动画。讲流程用节点与箭头，讲结构用树图，讲变化用带标尺的图表。图片避免拉伸。
-- 保存后运行 npm run check。逐页检查字形、换行、图例、对齐和遮挡。翻页链接格式为 #/id/页码，页码从 1 开始。
+校验会直接把 HTML 解析树与模板比对。报错含路径、母版名和不匹配项。返回原模板比对，禁止放宽校验。浏览器测试需有 Chrome，或按 README 使用 Playwright Chromium。检查 #/study-time/3 直达、翻页、触屏与侧栏。1280 × 720 等比显示，任何分辨率均不可裁字。校验只能检查结构和数值一致性，不能替代事实核验、教学审稿及视觉检查。
+
+## 可复制给 AI 的任务
+
+> 请先阅读 AGENTS.md 和 docs 下的制作流程与母版契约。面向【对象】，以【素材】制作【主题】学习文稿，时长【分钟】，目标是学习者能独立【动作】。先列出教学页表，再用项目命令生成页面，只填写模板字段。复核例题答案与来源，执行完整检查并报告预览路径。

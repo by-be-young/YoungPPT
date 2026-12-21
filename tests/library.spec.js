@@ -5,12 +5,12 @@ test('文稿库与组合筛选', async({page})=>{
  await expect(cards).toHaveCount(9)
  await page.waitForLoadState('networkidle')
  await page.screenshot({path:'.local/home.png'})
- await page.locator('nav button').filter({hasText:'自然生态'}).click()
+ await page.locator('nav button').filter({hasText:'学习方法'}).click()
  await expect(cards).toHaveCount(2)
- await page.getByRole('searchbox').fill('扇形叶')
+ await page.getByRole('searchbox').fill('手电筒')
  await expect(cards).toHaveCount(1)
  await page.getByTitle('筛选').click()
- await page.getByText('山水',{exact:true}).click()
+ await page.getByText('课堂',{exact:true}).click()
  await expect(cards).toHaveCount(0)
  await page.getByText('查看全部文稿').click()
  await page.getByTitle('收藏',{exact:true}).first().click()
@@ -19,4 +19,5 @@ test('文稿库与组合筛选', async({page})=>{
  await page.getByText('我的收藏',{exact:true}).first().click()
  await expect(page.locator('.list article')).toHaveCount(1)
 })
+
 

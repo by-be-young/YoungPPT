@@ -1,0 +1,44 @@
+{
+  "title": "错题复盘",
+  "category": "复习备考",
+  "tags": [
+    "错题",
+    "自测",
+    "考试"
+  ],
+  "date": "2026-12-14",
+  "description": "定位推理中第一次出错的位置，再用新题验证。",
+  "accent": "#416c5c",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面",
+      "type": "cover"
+    },
+    {
+      "file": "look.html",
+      "title": "从第一处偏差开始",
+      "type": "concept"
+    },
+    {
+      "file": "map.html",
+      "title": "错题记录",
+      "type": "map"
+    },
+    {
+      "file": "flow.html",
+      "title": "把订正变成独立练习",
+      "type": "flow"
+    },
+    {
+      "file": "chart.html",
+      "title": "优先练习哪类错题？",
+      "type": "chart"
+    },
+    {
+      "file": "end.html",
+      "title": "给下一次练习留个提示",
+      "type": "end"
+    }
+  ]
+}

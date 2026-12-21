@@ -1,0 +1,46 @@
+{
+  "title": "费曼学习法",
+  "category": "学习方法",
+  "tags": [
+    "理解",
+    "讲解",
+    "自测"
+  ],
+  "date": "2026-12-19",
+  "description": "试着用自己的话，把一个复杂概念讲给初学者听。",
+  "accent": "#416c5c",
+  "image": "art/hills.webp",
+  "featured": 2,
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面",
+      "type": "cover"
+    },
+    {
+      "file": "look.html",
+      "title": "为什么会有影子？",
+      "type": "concept"
+    },
+    {
+      "file": "map.html",
+      "title": "讲解提纲",
+      "type": "map"
+    },
+    {
+      "file": "flow.html",
+      "title": "把讲不清的地方圈出来",
+      "type": "flow"
+    },
+    {
+      "file": "chart.html",
+      "title": "用复述检查理解程度",
+      "type": "chart"
+    },
+    {
+      "file": "end.html",
+      "title": "录一段一分钟的讲解",
+      "type": "end"
+    }
+  ]
+}

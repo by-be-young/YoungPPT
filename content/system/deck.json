@@ -1,0 +1,56 @@
+{
+  "title": "构建高效学习系统",
+  "category": "学习方法",
+  "tags": [
+    "学习",
+    "目标",
+    "复盘"
+  ],
+  "date": "2026-12-13",
+  "description": "从目标拆解到主动回忆，建立适合自己的学习节奏。",
+  "accent": "#416c5c",
+  "image": "art/hills.webp",
+  "featured": 1,
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面",
+      "type": "cover"
+    },
+    {
+      "file": "look.html",
+      "title": "先写出可检查的成果",
+      "type": "concept"
+    },
+    {
+      "file": "map.html",
+      "title": "学习系统",
+      "type": "map"
+    },
+    {
+      "file": "flow.html",
+      "title": "把每次学习连成循环",
+      "type": "flow"
+    },
+    {
+      "file": "chart.html",
+      "title": "这一周的十次学习活动",
+      "type": "chart"
+    },
+    {
+      "type": "example",
+      "title": "怎样分配练习时间",
+      "file": "example.html"
+    },
+    {
+      "type": "table",
+      "title": "学习目标对比",
+      "file": "table.html"
+    },
+    {
+      "file": "end.html",
+      "title": "设计你的下一次学习",
+      "type": "end"
+    }
+  ]
+}

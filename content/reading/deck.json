@@ -1,0 +1,44 @@
+{
+  "title": "主动阅读法",
+  "category": "阅读写作",
+  "tags": [
+    "阅读",
+    "提问",
+    "摘要"
+  ],
+  "date": "2026-12-15",
+  "description": "带着问题走进文本，用证据组织自己的回答。",
+  "accent": "#416c5c",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "封面",
+      "type": "cover"
+    },
+    {
+      "file": "look.html",
+      "title": "从标题提出一个问题",
+      "type": "concept"
+    },
+    {
+      "file": "map.html",
+      "title": "阅读记录",
+      "type": "map"
+    },
+    {
+      "file": "flow.html",
+      "title": "读完一段就停下来",
+      "type": "flow"
+    },
+    {
+      "file": "chart.html",
+      "title": "回答问题时找到了几处证据？",
+      "type": "chart"
+    },
+    {
+      "file": "end.html",
+      "title": "用三句话重建文章",
+      "type": "end"
+    }
+  ]
+}
