@@ -1,6 +1,6 @@
 <section class="example">
   <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
-  <h1 data-step="1" data-anim="title">CRC 码字的计算</h1>
+  <h1 data-step="1" data-anim="title">差错检测——CRC 码字计算</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>待发送信息位为 10010111001，生成多项式 G(x) = x⁴ + x³ + 1。求发送端发送的码字，并说明接收端怎样判断传输是否出错。</span></p>
   <ol>
     <li data-step="2" data-anim="left"><strong>分析</strong><span>G(x) 最高次为 4，除数 G = 11001（5 位），余数 r = 4 位；先补 4 个 0，再模 2 除法。目标：4 位余数 → 13 位码字。</span></li>

@@ -1,6 +1,6 @@
 <section class="example">
   <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
-  <h1 data-step="1" data-anim="title">TCP 序号与确认号</h1>
+  <h1 data-step="1" data-anim="title">序号与窗口——TCP 序号与确认号</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>甲向乙发送三个 TCP 段，有效载荷分别为 400、500、300 字节，第三个段的序号为 1500。第二段在传输中丢失，乙收到第一段与第三段后各返回一个确认，两个确认号分别是多少？</span></p>
   <ol>
     <li data-step="2" data-anim="left"><strong>分析</strong><span>__TCP 按字节编号__：序号是本段第一个字节的编号，确认号是期望收到的下一个字节编号。由第三段序号倒推前两段。</span></li>

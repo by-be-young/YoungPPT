@@ -1,6 +1,6 @@
 <section class="example">
   <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
-  <h1 data-step="1" data-anim="title">最长前缀匹配的下一跳</h1>
+  <h1 data-step="1" data-anim="title">最长前缀匹配——下一跳选择</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>路由表：128.96.39.0/26 → 接口 1；128.96.39.128/26 → 接口 2；[[128.96.40.0/26]] → R2；128.96.42.0/24 → R3；0.0.0.0/0 → R4。求 128.96.39.10、39.165、40.13、40.66、42.205 的下一跳。</span></p>
   <ol>
     <li data-step="2" data-anim="left"><strong>分析</strong><span>逐项把目的 IP 与掩码按位与，结果等于目的网络即匹配；多条匹配时取__前缀最长__者，都不匹配走默认路由。</span></li>

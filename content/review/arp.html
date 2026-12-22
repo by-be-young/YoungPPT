@@ -1,6 +1,6 @@
 <section class="figure">
   <small data-step="1" data-anim="fade">图解 / FIGURE</small>
-  <h1 data-step="1" data-anim="title">ARP 的广播与单播</h1>
+  <h1 data-step="1" data-anim="title">ARP——广播请求与单播应答</h1>
   <figure data-step="2" data-anim="zoom"><img src="art/arp.svg" alt="主机 A 广播 ARP 请求、主机 B 单播应答、主机 C 丢弃示意图"></figure>
   <ul class="points">
     <li data-step="3" data-anim="right"><span>先查 ARP 缓存，有记录就直接封装成帧；没有就广播请求（[[FF:FF:FF:FF:FF:FF]]），目标以单播应答并写入缓存</span></li>

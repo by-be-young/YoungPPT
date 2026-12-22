@@ -1,6 +1,6 @@
 <section class="example">
   <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
-  <h1 data-step="1" data-anim="title">RIP 路由表的更新</h1>
+  <h1 data-step="1" data-anim="title">路由协议——RIP 路由表更新</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>路由器 A 的路由表（目的网络：距离，下一跳）：A：0，—；B：7，D；C：1，C；D：5，D；E：6，D；F：5，D。现收到邻居 C 的距离向量：A 1、B 1、C 0、D 5、E 3、F 4。求 A 更新后的路由表。</span></p>
   <ol>
     <li data-step="2" data-anim="left"><strong>分析</strong><span>先把 C 的每个距离加 1，得到经 C 的距离：A 2、B 2、C 1、D 6、E 4、F 5。规则：[[下一跳相同无条件替换]]，((下一跳不同则仅更小才替换))。</span></li>

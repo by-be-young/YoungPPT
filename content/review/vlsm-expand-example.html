@@ -1,6 +1,6 @@
 <section class="example">
   <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
-  <h1 data-step="1" data-anim="title">子网规划的扩容与调整</h1>
+  <h1 data-step="1" data-anim="title">子网划分——扩容与调整</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>承上题：单位地址块为 192.77.32.0/23，三个部门原为 90、60、50 台主机。(1) 若每个部门都新增 4 台主机，重新规划三个子网；(2) 若某部门主机数增至 500 台，原地址块还能满足吗？该怎么办？</span></p>
   <ol>
     <li data-step="2" data-anim="left"><strong>分析</strong><span>新增 4 台后为 94、64、54 台，每块可用地址数要 ≥ 主机数 + 2。500 台需要 2⁹ − 2 = 510 个可用地址，即主机位 9 位、前缀 /23（块大小 512）。</span></li>

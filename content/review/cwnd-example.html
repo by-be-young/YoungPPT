@@ -1,6 +1,6 @@
 <section class="example">
   <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
-  <h1 data-step="1" data-anim="title">超时后的拥塞窗口轮次</h1>
+  <h1 data-step="1" data-anim="title">TCP 拥塞控制——超时后的拥塞窗口</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>设 TCP 的 ssthresh 初始值为 8（单位：报文段），当 cwnd 上升到 10 时网络超时，随后启用慢开始与拥塞避免。求第 1 至第 12 轮次的 cwnd。</span></p>
   <ol>
     <li data-step="2" data-anim="left"><strong>分析</strong><span>慢开始每轮翻倍直到 ssthresh，之后每轮加 1；超时后 ssthresh = 当前 cwnd ÷ 2 = 5，cwnd 重置为 1。</span></li>

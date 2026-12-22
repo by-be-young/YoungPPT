@@ -1,6 +1,6 @@
 <section class="example">
   <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
-  <h1 data-step="1" data-anim="title">发送窗口还能发多少</h1>
+  <h1 data-step="1" data-anim="title">序号与窗口——发送窗口剩余量计算</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>TCP 最大段长 MSS = 1000 B，当前拥塞窗口 cwnd = 4000 B。甲已向乙连续发送 2 个最大段，随后收到第一段的确认，确认段通告接收窗口 rwnd = 2000 B。此时甲还能发送多少字节？</span></p>
   <ol>
     <li data-step="2" data-anim="left"><strong>分析</strong><span>新发送窗口 = min(cwnd, rwnd) = min(4000, 2000) = 2000 B；已发 2 段共 2000 B，第一段 1000 B 已确认，第二段 1000 B 仍未确认。</span></li>
