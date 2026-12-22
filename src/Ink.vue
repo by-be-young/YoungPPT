@@ -1,9 +1,10 @@
 <script setup>
-import {shallowRef,ref,onMounted,onUnmounted} from 'vue'
+import {shallowRef,ref,onMounted,onUnmounted,watch} from 'vue'
 const props=defineProps(['strokes','armed','erase','width','color','scrolling'])
 const emit=defineEmits(['change','activate'])
-const active=shallowRef(),drawing=ref(false)
-let pointer,box,points,rubbing,touch,pan,frame,captureEl,base
+const active=shallowRef(),drawing=ref(false),surface=ref(null)
+let pointer,box,points,rubbing,touch,pan,frame,captureEl,base,latest,lastPointerType
+watch(()=>props.strokes,v=>{latest=v||[]},{immediate:true,flush:'sync'})
 const point=e=>[Math.round((e.clientX-box.left)*1280/box.width),Math.round((e.clientY-box.top)*720/box.height)]
 function distance([x,y],[ax,ay],[bx,by]){
  const dx=bx-ax,dy=by-ay
@@ -23,25 +24,23 @@ function sample(e){
 function render(){
  frame=0
  if(!drawing.value||rubbing)return
- active.value=[...(base||props.strokes),{points:points.length===1?[points[0],points[0]]:points.slice(),color:props.color,width:props.width}]
+ active.value=[...(base||latest||[]),{points:points.length===1?[points[0],points[0]]:points.slice(),color:props.color,width:props.width}]
 }
 function start(e){
- let recovered
- if(drawing.value){
-   // A missed pointerup (common after very short stylus strokes) must not swallow the next stroke.
-   if(e.pointerId!==pointer&&!e.isPrimary)return
-   recovered=finish(null)
- }
+ lastPointerType=e.pointerType
  if(e.pointerType!=='pen'&&!props.armed){
-   if(e.pointerType==='touch'&&props.scrolling){
+   if(e.pointerType==='touch'&&props.scrolling&&!drawing.value){
      touch=e.pointerId
      pan={el:e.currentTarget.closest('.stage'),y:e.clientY}
      try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}
    }
    return
  }
+ if(drawing.value&&e.pointerId!==pointer&&!e.isPrimary&&e.pointerType!=='pen')return
  e.preventDefault()
  e.stopPropagation()
+ // 短笔画可能丢失 pointerup：新一笔按下时先收尾上一笔，再无条件开始本笔。
+ const recovered=drawing.value?finish(null):undefined
  touch=null
  pointer=e.pointerId
  captureEl=e.currentTarget
@@ -49,7 +48,7 @@ function start(e){
  box=captureEl.getBoundingClientRect()
  rubbing=props.erase||e.button===5
  points=[]
- base=recovered||props.strokes
+ base=recovered||latest||[]
  active.value=base
  drawing.value=true
  emit('activate')
@@ -74,8 +73,11 @@ function finish(e){
  render()
  const completed=active.value
  drawing.value=false
- try{if(captureEl?.hasPointerCapture?.(pointer))captureEl.releasePointerCapture(pointer)}catch{}
- if(completed&&(!rubbing||completed.length!==props.strokes.length))emit('change',completed)
+ const previous=base||latest||[]
+ if(completed&&(!rubbing||completed.length!==previous.length)){
+   latest=completed
+   emit('change',completed)
+ }
  active.value=null
  points=[]
  pointer=undefined
@@ -85,19 +87,31 @@ function finish(e){
  return completed
 }
 function blur(){if(drawing.value)finish(null)}
+// iOS/iPadOS 的 Scribble 会吞掉紧接短笔画后的手写笔输入；在书写表面阻止 touch 默认行为可避免。
+function guardTouch(e){
+ const current=e.changedTouches?.[0]||e.touches?.[0]
+ const type=current?.touchType
+ const pen=type==='stylus'||type==='pen'||(!type&&lastPointerType==='pen')
+ if(props.scrolling&&!props.armed&&!pen&&!drawing.value)return
+ if(e.cancelable)e.preventDefault()
+}
 onMounted(()=>{
  window.addEventListener('pointerup',finish,true)
  window.addEventListener('pointercancel',finish,true)
  window.addEventListener('blur',blur)
+ surface.value?.addEventListener('touchstart',guardTouch,{passive:false})
+ surface.value?.addEventListener('touchmove',guardTouch,{passive:false})
 })
 onUnmounted(()=>{
  window.removeEventListener('pointerup',finish,true)
  window.removeEventListener('pointercancel',finish,true)
  window.removeEventListener('blur',blur)
+ surface.value?.removeEventListener('touchstart',guardTouch)
+ surface.value?.removeEventListener('touchmove',guardTouch)
 })
 </script>
 <template>
- <svg class="ink" :class="{armed}" viewBox="0 0 1280 720" @pointerdown="start" @pointermove="move" @lostpointercapture="finish" @contextmenu.prevent>
+ <svg ref="surface" class="ink" :class="{armed}" viewBox="0 0 1280 720" @pointerdown="start" @pointermove="move" @contextmenu.prevent>
   <g v-for="(s,i) in (active||strokes)" :key="i" :style="{color:s.color}">
    <polyline :points="s.points.join(' ')" stroke="currentColor" :stroke-width="s.width"/>
    <polyline :points="s.points.join(' ')" stroke="white" opacity=".75" :stroke-width="s.width*.3"/>
