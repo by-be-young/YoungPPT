@@ -23,6 +23,27 @@ test('演示、目录、连续阅读和进度',async({page})=>{
  await page.locator('.card .open').first().click()
  await expect(num).toHaveValue('58')
 })
+test('页面目录每次打开都定位到当前页',async({page})=>{
+ await page.goto('/#/review/47')
+ const nav=page.locator('.toc nav')
+ const check=async()=>{
+  const info=await nav.evaluate(el=>{
+   const cur=el.querySelector('.current'),box=el.getBoundingClientRect(),item=cur.getBoundingClientRect()
+   return {index:[...el.children].indexOf(cur)+1,scrollTop:el.scrollTop,visible:item.top>=box.top-1&&item.bottom<=box.bottom+1,centered:Math.abs((item.top+item.bottom)/2-(box.top+box.bottom)/2)<item.height}
+  })
+  expect(info.index).toBe(47)
+  expect(info.scrollTop).toBeGreaterThan(0)
+  expect(info.visible).toBe(true)
+  expect(info.centered).toBe(true)
+ }
+ for(let i=0;i<2;i++){
+  await page.getByTitle('页面目录').click()
+  await expect(nav).toBeVisible()
+  await check()
+  await page.getByTitle('关闭目录').click()
+  await expect(nav).toHaveCount(0)
+ }
+})
 test('逐页验证画布、文字边界、公式与图片',async({page})=>{
  await page.goto('/')
  await page.evaluate(()=>{

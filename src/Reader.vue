@@ -39,11 +39,18 @@ function advance(){
 const open=ref(pinned.value)
 const full=ref(false)
 const visible=computed(()=>deck.pages.map((p,i)=>({...p,n:i+1})).filter(p=>scrolling.value||p.n===page.value))
+function locateToc(){
+ const nav=toc.value,cur=nav?.querySelector('.current')
+ if(!nav||!cur)return
+ const box=nav.getBoundingClientRect(),item=cur.getBoundingClientRect()
+ nav.scrollTop=Math.max(0,nav.scrollTop+item.top-box.top-(nav.clientHeight-item.height)/2)
+}
 function remember(){
  recent.value[deck.id]={page:page.value,time:Date.now(),edition:deck.edition}
  history.replaceState(null,'','#/'+deck.id+'/'+page.value)
- toc.value?.querySelector('.current')?.scrollIntoView({block:'nearest'})
+ locateToc()
 }
+watch(open,opened=>{if(opened)nextTick(locateToc)})
 function align(){
  if(!stage.value)return
  if(scrolling.value){
