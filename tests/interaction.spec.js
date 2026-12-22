@@ -32,6 +32,8 @@ test('PC 右键菜单可上一步、上一页与下一步',async({page})=>{
  await expect(page.locator('.ctx-menu')).toBeVisible()
  await page.getByRole('menuitem',{name:'上一步'}).click()
  await expect(progress).toContainText('1 / 8 步')
+ await expect(slide.locator('[data-step="2"]').first()).toBeHidden()
+ await expect(slide.locator('[data-step="1"]').first()).toBeVisible()
  await slide.click({button:'right'})
  await page.getByRole('menuitem',{name:'下一页'}).click()
  await expect(page.getByLabel('页码')).toHaveValue('14')
@@ -41,6 +43,21 @@ test('PC 右键菜单可上一步、上一页与下一步',async({page})=>{
  await expect(page.getByLabel('页码')).toHaveValue('13')
  await expect(progress).toContainText('8 / 8 步')
  await expect(page.locator('.ctx-menu')).toHaveCount(0)
+})
+
+test('自动播放模式下菜单上一步回到当前步并暂停自动播放',async({page})=>{
+ await page.goto('/#/focus/13')
+ const slide=page.locator('.stage .slide')
+ const progress=page.locator('.progress')
+ await expect(page.getByLabel('动画模式')).toHaveValue('auto')
+ await expect(progress).toContainText('2 / 8 步',{timeout:3000})
+ await slide.click({button:'right'})
+ await page.getByRole('menuitem',{name:'上一步'}).click()
+ await expect(progress).toContainText('1 / 8 步')
+ await expect(slide.locator('[data-step="2"]').first()).toBeHidden()
+ await expect(slide.locator('[data-step="1"]').first()).toBeVisible()
+ await page.waitForTimeout(1600)
+ await expect(progress).toContainText('1 / 8 步')
 })
 
 test('移动端长按打开菜单，不误触翻页',async({browser})=>{

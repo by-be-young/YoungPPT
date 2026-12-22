@@ -24,18 +24,20 @@ const stage=ref(),reader=ref(),toc=ref()
 const scrolling=computed(()=>mode.value==='scroll')
 const step=ref(1)
 const quiet=ref(false)
+const settled=ref(false)
 const steps=computed(()=>scrolling.value||!animate.value?1:deck.pages[page.value-1].steps)
-const playing=computed(()=>animate.value&&!scrolling.value&&!quiet.value)
+const playing=computed(()=>animate.value&&!scrolling.value&&!settled.value)
 const menuOpen=ref(false),menuPos=ref({x:0,y:0})
 const canBackStep=computed(()=>!scrolling.value&&step.value>1)
 const canForwardStep=computed(()=>scrolling.value?page.value<total:step.value<steps.value||page.value<total)
-watch([page,mode,animationMode],()=>{step.value=1;quiet.value=false},{flush:'sync'})
+watch([page,mode,animationMode],()=>{step.value=1;quiet.value=false;settled.value=false},{flush:'sync'})
 watch([page,step,animationMode,mode,armed,quiet],(_,__,cleanup)=>{
  if(animationMode.value!=='auto'||step.value>=steps.value||armed.value||quiet.value)return
  const timer=setTimeout(()=>step.value++,1250)
  cleanup(()=>clearTimeout(timer))
 },{immediate:true})
 function advance(){
+ quiet.value=false
  if(step.value<steps.value)step.value++
  else go(page.value+1)
 }
@@ -82,6 +84,7 @@ function align(){
 }
 function go(n,close=true){
  quiet.value=false
+ settled.value=false
  page.value=clamp(n)
  if(close&&!pinned.value)open.value=false
  nextTick(align)
@@ -91,6 +94,7 @@ function previous(){
  if(target===page.value)return
  page.value=target
  quiet.value=true
+ settled.value=true
  step.value=steps.value
  if(!pinned.value)open.value=false
  nextTick(align)
