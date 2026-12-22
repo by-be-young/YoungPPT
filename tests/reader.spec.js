@@ -44,6 +44,10 @@ test('逐页验证画布、文字边界、公式与图片',async({page})=>{
     if(Math.abs(r.width/r.height-16/9)>.002)out.push('ratio')
     if(el.querySelector('.katex-error'))out.push('katex-error')
     if(/\\\(|\\\[/.test(el.innerText))out.push('raw-math')
+    for(const n of el.querySelectorAll('[class*="ink-"]')){
+     const cs=getComputedStyle(n),ps=getComputedStyle(n.parentElement)
+     if(cs.fontSize!==ps.fontSize||cs.fontFamily!==ps.fontFamily)out.push('ink-font')
+    }
     for(const n of el.querySelectorAll('section,h1,p,b,li,th,td,footer,small,strong,span')){
      if(n.closest('.katex-mathml')||n.classList.contains('ghost')||(n.tagName==='SECTION'&&n.querySelector('.ghost')))continue
      const range=document.createRange(); range.selectNodeContents(n)

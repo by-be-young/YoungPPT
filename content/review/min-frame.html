@@ -8,6 +8,6 @@
     <li data-step="5" data-anim="pop"><b>\(2\tau\)</b><span>争用期，端到端传播时延的两倍</span></li>
     <li data-step="6" data-anim="pop"><b>\(\tau\)</b><span>单程传播时延 = 距离 ÷ 传播速度</span></li>
   </ul>
-  <aside class="plain" data-step="7" data-anim="up"><b>通俗解释</b>发送方必须在“冲突信号最晚传回来”之前还在发，才能察觉冲突。所以发完一帧的时间要不少于 2τ，帧长至少 R × 2τ。</aside>
-  <footer data-step="8" data-anim="spotlight"><b>口诀</b><span>最短帧长等于速率乘 2τ；以太网经典数：10 Mbit/s、2τ = 51.2 μs，得 64 B。</span></footer>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗解释</b>发送方必须在“冲突信号最晚传回来”之前还在发，才能察觉冲突，所以帧的发送时延**不小于 2τ**，帧长至少 R × 2τ。反过来，给定最短帧长与传播速度，[[最大跨距 s = Lmin × v ÷ (2R)]]。</aside>
+  <footer data-step="8" data-anim="spotlight"><b>口诀</b><span>最短帧长等于速率乘 2τ；以太网经典数：==10 Mbit/s、2τ = 51.2 μs，得 64 B==。</span></footer>
 </section>

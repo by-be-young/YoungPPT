@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">OSI 各层的职责与数据单元</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/osi-roles.svg" alt="OSI 七层的主要职责、协议数据单元与 TCP/IP、五层模型归属对照示意图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>应用/表示/会话层：直接服务进程、格式转换与加密压缩、建立管理终止会话</span></li>
+    <li data-step="4" data-anim="right"><span>传输层端到端通信与复用分用；网络层负责路由选择、分组转发与拥塞控制</span></li>
+    <li data-step="5" data-anim="right"><span>数据链路层在相邻结点间传帧并做介质访问控制；物理层__透明传送比特流__</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>TCP/IP 四层把 OSI 的 5～7 层并为应用层、1～2 层并为网络接口层；五层教学模型保留物理、链路、网络、传输，上三层并为应用。互联网实际采用 TCP/IP，==OSI 是理论参考模型==；((路由器覆盖物理、数据链路、网络三层))。</aside>
+</section>

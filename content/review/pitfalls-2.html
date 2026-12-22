@@ -2,12 +2,12 @@
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">易错点清单（二）路由·TCP·应用</h1>
   <div class="cards six">
-    <article data-step="2" data-anim="flip"><span>01</span><h2>最长前缀匹配</h2><p>逐条按位与，选前缀最长者；默认路由 /0 最后匹配，别漏了直连路由</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>帧解析与 MAC</h2><p>前 6 B 目的 MAC、6 B 源 MAC、2 B 类型；IP 首部从第 15 字节起，长度 = IHL×4；跨网段目的 MAC 是网关的</p></article>
+    <article data-step="2" data-anim="flip"><span>01</span><h2>最长前缀匹配</h2><p>逐条按位与，选前缀最长者；[[默认路由 /0 最后匹配]]，别漏了直连路由</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>帧解析与 MAC</h2><p>前 6 B 目的 MAC、6 B 源 MAC、2 B 类型；IP 首部从第 15 字节起，长度 = IHL×4；((跨网段目的 MAC 是网关的))</p></article>
     <article data-step="4" data-anim="flip"><span>03</span><h2>TCP 确认号</h2><p>失序报文只回重复确认，不能越过缺口给新确认号；累计确认只认连续部分</p></article>
     <article data-step="5" data-anim="flip"><span>04</span><h2>TCP 窗口</h2><p>发送窗口 = min(cwnd, rwnd)；rwnd 小时 cwnd 仍按规则增长，只是实际发送受限</p></article>
-    <article data-step="6" data-anim="flip"><span>05</span><h2>RIP 更新</h2><p>邻居距离先加 1；新目的加入，下一跳同必更新，下一跳不同则更小才替换；16 表示不可达</p></article>
-    <article data-step="7" data-anim="flip"><span>06</span><h2>DNS 与端口</h2><p>主机→本地 DNS 是递归，本地→根/顶级/权限是迭代；80/443 是服务器监听端口，客户端多用临时端口</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>RIP 更新</h2><p>邻居距离先加 1；新目的加入，**下一跳同必更新，下一跳不同则更小才替换**；16 表示不可达</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>DNS、端口与归层</h2><p>主机→本地 DNS 递归，本地→根/顶级/权限迭代；RARP/ICMP/IGMP/ARP 属网络层，PPP 属链路层，DHCP 属应用层</p></article>
   </div>
-  <p class="foot" data-step="8" data-anim="spotlight">一句话：读题先问“哪一层、哪个地址、哪个方向”，再标单位和“求什么”，用“公式—代入—单位—反算”四步自查。</p>
+  <p class="foot" data-step="8" data-anim="spotlight">先问“哪一层、哪个地址、哪个方向”，再标单位和“求什么”，用“公式—代入—单位—反算”四步自查；80/443 是服务器监听端口，客户端多用临时端口。</p>
 </section>

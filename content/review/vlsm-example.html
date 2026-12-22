@@ -3,9 +3,9 @@
   <h1 data-step="1" data-anim="title">按主机数规划子网</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>某单位分到 192.77.32.0/23，三个部门分别有 90、60、50 台主机。要求尽量节省地址空间、各局域网地址连续，给出三个网络号与子网掩码。</span></p>
   <ol>
-    <li data-step="2" data-anim="left"><strong>分析</strong><span>按主机数从大到小分配，每块可用地址数不少于 主机数 + 2。/25 有 126 个可用地址，/26 有 62 个，/24 有 254 个。</span></li>
-    <li data-step="3" data-anim="left"><strong>推导</strong><span>90 台需 /25（126 ≥ 90），分得 192.77.32.0/25；60 台需 /26（62 ≥ 60），分得 192.77.32.128/26；50 台也需 /26，分得 192.77.32.192/26。</span></li>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>__按主机数从大到小分__配，每块可用地址数不少于 主机数 + 2。/25 有 126 个可用地址，/26 有 62 个，/24 有 254 个。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>90 台需 /25（126 ≥ 90），分得 [[192.77.32.0/25]]；((60 台需 /26（62 ≥ 60）))，分得 192.77.32.128/26；50 台也需 /26，分得 192.77.32.192/26。</span></li>
     <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>90 台：192.77.32.0/25，掩码 255.255.255.128；60 台：192.77.32.128/26，掩码 255.255.255.192；50 台：192.77.32.192/26，同掩码。</span></li>
   </ol>
-  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>三块首尾相接：0～127、128～191、192～255，都在 /23 内，没有重叠也没有浪费；下一题接着看扩容。</span></footer>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>三块首尾相接：0～127、128～191、192～255，都在 /23 内，没有重叠也没有浪费；按主机数从大到小分，先满足大块；若题目要求给网关接口留地址，还要再多占 1 个主机地址。</span></footer>
 </section>

@@ -5,10 +5,10 @@
     <thead><tr><th scope="col">比较维度</th><th scope="col">距离向量算法（RIP）</th><th scope="col">链路状态算法（OSPF）</th></tr></thead>
     <tbody>
       <tr data-step="2" data-anim="wipe"><th scope="row">每台路由器知道什么</th><td>只知道到各目的网络的距离与下一跳</td><td>知道全网拓扑：每条链路的状态与开销</td></tr>
-      <tr data-step="3" data-anim="wipe"><th scope="row">交换内容与对象</th><td>定期把整张路由表发给相邻路由器</td><td>把自身链路状态洪泛给全网所有路由器</td></tr>
-      <tr data-step="4" data-anim="wipe"><th scope="row">算法与收敛</th><td>Bellman-Ford 思想，逐跳累加，坏消息传得慢</td><td>用 Dijkstra 算最短路径树，收敛快</td></tr>
-      <tr data-step="5" data-anim="wipe"><th scope="row">协议与适用范围</th><td>RIP，最多 15 跳，适合小型网络</td><td>OSPF，无跳数限制、支持分区，适合较大网络</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">交换内容与对象</th><td>[[每 30 s 定期把整张路由表发给相邻路由器]]</td><td>链路状态变化时，把自身链路状态洪泛给全网所有路由器</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">算法与收敛</th><td>逐跳累加，坏消息传得慢；((最大 15 跳，16 表示不可达))</td><td>用 **Dijkstra 算最短路径树**，收敛快；可用带宽等度量</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">协议与适用范围</th><td>RIP：封在 UDP 中（端口 520），适合小型网络</td><td>OSPF：直接封在 IP 中（协议号 89），无跳数限制、支持分区</td></tr>
     </tbody>
   </table>
-  <p data-step="6" data-anim="spotlight">口诀：距离向量“只告诉邻居我多远”，链路状态“告诉所有人我连谁”；RIP 报文封装在 UDP 中，OSPF 直接封装在 IP 中。</p>
+  <p data-step="6" data-anim="spotlight">口诀：距离向量“只告诉邻居我多远”，链路状态“告诉所有人我连谁”。自治系统内用 IGP（RIP、OSPF），自治系统之间用 EGP，常用 **==BGP-4==**（封在 TCP 中，端口 179）。</p>
 </section>

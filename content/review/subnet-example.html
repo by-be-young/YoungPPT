@@ -5,7 +5,7 @@
   <ol>
     <li data-step="2" data-anim="left"><strong>分析</strong><span>掩码 255.255.255.192 对应 /26，主机位 6 位，块大小 2⁶ = 64。目标：网络号、广播地址、可用范围、主机数。</span></li>
     <li data-step="3" data-anim="left"><strong>推导</strong><span>子网边界为 0、64、128、192，72 落在 64～127 这一段；72 AND 192 = 64，得网络地址 .64；主机位全 1 得广播地址 .127。</span></li>
-    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>网络地址 202.168.12.64，广播地址 202.168.12.127；可用主机 .65～.126，共 2⁶ − 2 = 62 台。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>网络地址 [[202.168.12.64]]，广播地址 ((202.168.12.127))；可用主机 .65～.126，__共 2⁶ − 2 = 62 台__。</span></li>
   </ol>
   <footer data-step="5" data-anim="up"><strong>易错点</strong><span>72 距 64 为 8、距 127 为 55，确在区间内；62 = 64 − 2。网络地址和广播地址各占一个，不能分给主机。</span></footer>
 </section>

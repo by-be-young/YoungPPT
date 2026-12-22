@@ -2,11 +2,11 @@
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">PPP 协议的五个特点</h1>
   <div class="cards five">
-    <article data-step="2" data-anim="flip"><span>01</span><h2>点对点链路</h2><p>只用于两个节点之间的串行或拨号链路，不支持多点共享线路</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>面向字节</h2><p>以字节为单位组织帧，异步链路上用 0x7E 做帧定界并做字节填充</p></article>
+    <article data-step="2" data-anim="flip"><span>01</span><h2>点对点与简单</h2><p>只用于两个节点之间的串行或拨号链路，不支持多点共享线路；协议尽量简单</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>面向字节</h2><p>以字节为单位组织帧，异步链路上用 ((0x7E 做帧定界并做字节填充))</p></article>
     <article data-step="4" data-anim="flip"><span>03</span><h2>多网络层协议</h2><p>通过 NCP 为不同网络层协议协商参数，如为拨号主机分配 IP 地址</p></article>
-    <article data-step="5" data-anim="flip"><span>04</span><h2>同步与异步</h2><p>既支持同步链路也支持异步链路，同步链路用零比特填充定界</p></article>
-    <article data-step="6" data-anim="flip"><span>05</span><h2>不保证可靠</h2><p>不带序号与确认，只做差错检测；可靠交付交给上层协议</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>同步与异步</h2><p>__既支持同步链路也支持异步链路__，同步链路用零比特填充定界</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>不保证可靠</h2><p>[[不带序号与确认，不提供流量控制]]，只做差错检测；可靠交付交给上层协议</p></article>
   </div>
   <p class="foot" data-step="7" data-anim="spotlight">一句话：PPP 在点对点链路上运行，简单、面向字节、支持多种网络层协议与同步/异步链路，但不保证可靠。</p>
 </section>

@@ -1,0 +1,10 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">滑动窗口的三条边界</h1>
+  <div class="cards three">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>下沿约束</h2><p>发送窗口下沿不得大于接收窗口下沿，((不能越过接收窗口))</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>尺寸约束</h2><p>发送窗口尺寸不得大于接收窗口尺寸</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>无序接收上限</h2><p>无序接收且序号位数为 n 时，[[接收窗口最大为 2ⁿ⁻¹]]（如 n=8 时最大 128）</p></article>
+  </div>
+  <p class="foot" data-step="5" data-anim="spotlight">无序接收窗口若超过序号空间一半 2ⁿ⁻¹，__新旧序号空间可能重叠__，发送方重传的旧帧会被误当成新帧。**GBN 的确认是累积的**：收到 5 号帧的确认就表示 0～5 号帧都已正确收到；SACK 则只重传真正缺失的块。</p>
+</section>

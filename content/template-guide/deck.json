@@ -9,7 +9,7 @@
     "占位文本"
   ],
   "date": "2026-12-22",
-  "description": "逐页展示 16 类母版的 35 种结构：封面、导图、流程、公式、对比表、例题、图解与图表，并说明点数差分的处理方式。",
+  "description": "逐页展示 16 类母版的 37 种结构：封面、导图、流程、公式、对比表、例题、图解与图表，并说明点数差分的处理方式。",
   "accent": "#416c5c",
   "pages": [
     {
@@ -83,6 +83,18 @@
       "title": "思维导图 · 四分支",
       "type": "map4",
       "tone": "blue"
+    },
+    {
+      "file": "map5.html",
+      "title": "思维导图 · 五分支",
+      "type": "map5",
+      "tone": "ochre"
+    },
+    {
+      "file": "map6.html",
+      "title": "思维导图 · 六分支",
+      "type": "map6",
+      "tone": "rose"
     },
     {
       "file": "steps2.html",

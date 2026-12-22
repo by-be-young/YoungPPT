@@ -2,10 +2,10 @@
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">五种特殊 IP 地址</h1>
   <div class="cards five">
-    <article data-step="2" data-anim="flip"><span>01</span><h2>0.0.0.0</h2><p>本网络上的本主机，只能作源地址，常表示“还没配 IP”</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>255.255.255.255</h2><p>受限广播地址，只能作目的地址，发给本网络所有主机</p></article>
-    <article data-step="4" data-anim="flip"><span>03</span><h2>127.0.0.0/8</h2><p>环回地址，本机测试用，数据报不进入网络，不能标识其他主机</p></article>
-    <article data-step="5" data-anim="flip"><span>04</span><h2>私有地址</h2><p>10/8、172.16/12、192.168/16，只在内网使用，出网需 NAT</p></article>
+    <article data-step="2" data-anim="flip"><span>01</span><h2>0.0.0.0</h2><p>本网络上的本主机，((只能作源地址))，常表示“还没配 IP”</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>255.255.255.255</h2><p>受限广播地址，[[只能作目的地址]]，发给本网络所有主机</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>127.0.0.0/8</h2><p>环回地址，本机测试用，==数据报不进入网络==，不能标识其他主机</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>私有地址</h2><p>10/8、172.16/12、192.168/16；不同内网可复用，不能在公网路由，**出网需 NAT**</p></article>
     <article data-step="6" data-anim="flip"><span>05</span><h2>169.254.0.0/16</h2><p>链路本地地址，DHCP 失败时主机自动给自己配上</p></article>
   </div>
   <p class="foot" data-step="7" data-anim="spotlight">一句话：全 0 作源、全 1 作目的，127 找自己；10、172.16、192.168 是内网地址，169.254 是没要到地址时的临时号。</p>

@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family='"Noto Sans SC","Microsoft YaHei",sans-serif'>
+<rect width="800" height="400" rx="18" fill="#fbf9f4"/>
+<text x="82" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#6c7873">层次</text>
+<text x="365" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#6c7873">主要职责</text>
+<text x="678" y="34" text-anchor="middle" font-size="14" font-weight="700" fill="#6c7873">协议数据单元</text>
+
+<g>
+  <rect x="28" y="44" width="744" height="42" rx="11" fill="#eef2f6"/>
+  <rect x="28" y="44" width="108" height="42" rx="11" fill="#617b94"/>
+  <text x="82" y="70" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">7 应用层</text>
+  <text x="152" y="70" font-size="13.5" font-weight="600" fill="#2c3835">直接为应用进程提供网络服务</text>
+  <text x="760" y="70" text-anchor="end" font-size="12.5" font-weight="700" fill="#40566b">报文</text>
+</g>
+<g>
+  <rect x="28" y="90" width="744" height="42" rx="11" fill="#f3f0f6"/>
+  <rect x="28" y="90" width="108" height="42" rx="11" fill="#7f6e91"/>
+  <text x="82" y="116" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">6 表示层</text>
+  <text x="152" y="116" font-size="13.5" font-weight="600" fill="#2c3835">数据格式转换、加密与解密、压缩与解压</text>
+  <text x="760" y="116" text-anchor="end" font-size="12.5" font-weight="700" fill="#574867">报文</text>
+</g>
+<g>
+  <rect x="28" y="136" width="744" height="42" rx="11" fill="#eaf2f2"/>
+  <rect x="28" y="136" width="108" height="42" rx="11" fill="#4d7579"/>
+  <text x="82" y="162" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">5 会话层</text>
+  <text x="152" y="162" font-size="13.5" font-weight="600" fill="#2c3835">建立、管理和终止会话</text>
+  <text x="760" y="162" text-anchor="end" font-size="12.5" font-weight="700" fill="#335254">报文</text>
+</g>
+<g>
+  <rect x="28" y="182" width="744" height="42" rx="11" fill="#f7efea"/>
+  <rect x="28" y="182" width="108" height="42" rx="11" fill="#a5745f"/>
+  <text x="82" y="208" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">4 传输层</text>
+  <text x="152" y="208" font-size="13.5" font-weight="600" fill="#2c3835">端到端通信、复用分用、差错与流量控制</text>
+  <text x="760" y="208" text-anchor="end" font-size="12.5" font-weight="700" fill="#784f3e">报文段 / 用户数据报</text>
+</g>
+<g>
+  <rect x="28" y="228" width="744" height="42" rx="11" fill="#f7f3e7"/>
+  <rect x="28" y="228" width="108" height="42" rx="11" fill="#a5884f"/>
+  <text x="82" y="254" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">3 网络层</text>
+  <text x="152" y="254" font-size="13.5" font-weight="600" fill="#2c3835">路由选择、分组转发、拥塞控制、异构网互连</text>
+  <text x="760" y="254" text-anchor="end" font-size="12.5" font-weight="700" fill="#755f37">分组（IP 数据报）</text>
+</g>
+<g>
+  <rect x="28" y="274" width="744" height="42" rx="11" fill="#f0f3e8"/>
+  <rect x="28" y="274" width="108" height="42" rx="11" fill="#6f7b4d"/>
+  <text x="82" y="300" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">2 数据链路层</text>
+  <text x="152" y="300" font-size="13.5" font-weight="600" fill="#2c3835">相邻结点间传帧、介质访问控制、差错检测</text>
+  <text x="760" y="300" text-anchor="end" font-size="12.5" font-weight="700" fill="#4c5632">帧</text>
+</g>
+<g>
+  <rect x="28" y="320" width="744" height="42" rx="11" fill="#ebf3ef"/>
+  <rect x="28" y="320" width="108" height="42" rx="11" fill="#5c7f70"/>
+  <text x="82" y="346" text-anchor="middle" font-size="14.5" font-weight="700" fill="#fff">1 物理层</text>
+  <text x="152" y="346" font-size="13.5" font-weight="600" fill="#2c3835">透明传送比特流，屏蔽传输媒体与设备差异</text>
+  <text x="760" y="346" text-anchor="end" font-size="12.5" font-weight="700" fill="#3d594d">比特流</text>
+</g>
+<text x="400" y="388" text-anchor="middle" font-size="12.5" font-weight="600" fill="#6c7873">路由器覆盖物理层 · 数据链路层 · 网络层；五层模型上三层合并为应用层</text>
+</svg>

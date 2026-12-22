@@ -1,0 +1,12 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">CSMA 家族与令牌环</h1>
+  <div class="cards five">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>ALOHA</h2><p>站点随时发送，碰撞后随机重发；用于早期无线分组网</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>CSMA</h2><p>先监听后发送，信道忙就等待；用于有线、无线</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>CSMA/CD</h2><p>先听后发、边发边听、冲突停发、随机重发；==用于共享总线以太网（半双工）==</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>CSMA/CA</h2><p>发送前预约或随机退避，((用 ACK 确认))；用于无线局域网 802.11</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>令牌环</h2><p>令牌控制发送权，__同一时刻只有一个站点能发__，不会冲突；用于早期局域网</p></article>
+  </div>
+  <p class="foot" data-step="7" data-anim="spotlight">**无线不用 CSMA/CD**：发送时近处信号强、远处信号弱，无法边发边检测远处冲突，改用 **CSMA/CA + RTS/CTS 预约 + ACK**。CSMA/CD 检测到冲突先发**阻塞信号**强化冲突，再按**截断二进制指数退避**等随机时间重试。</p>
+</section>

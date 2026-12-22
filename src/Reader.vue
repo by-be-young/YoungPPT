@@ -23,8 +23,10 @@ function selectPen(c){
 const stage=ref(),reader=ref(),toc=ref()
 const scrolling=computed(()=>mode.value==='scroll')
 const step=ref(1)
+const quiet=ref(false)
 const steps=computed(()=>scrolling.value||!animate.value?1:deck.pages[page.value-1].steps)
-watch([page,mode,animationMode],()=>{step.value=1},{flush:'sync'})
+const playing=computed(()=>animate.value&&!scrolling.value&&!quiet.value)
+watch([page,mode,animationMode],()=>{step.value=1;quiet.value=false},{flush:'sync'})
 watch([page,step,animationMode,mode,armed],(_,__,cleanup)=>{
  if(animationMode.value!=='auto'||step.value>=steps.value||armed.value)return
  const timer=setTimeout(()=>step.value++,1250)
@@ -50,8 +52,18 @@ function align(){
  }else stage.value.scrollTop=0
 }
 function go(n,close=true){
+ quiet.value=false
  page.value=clamp(n)
  if(close&&!pinned.value)open.value=false
+ nextTick(align)
+}
+function previous(){
+ const target=clamp(page.value-1)
+ if(target===page.value)return
+ page.value=target
+ quiet.value=true
+ step.value=steps.value
+ if(!pinned.value)open.value=false
  nextTick(align)
 }
 function track(){
@@ -161,7 +173,7 @@ onUnmounted(()=>{
    </nav>
   </aside>
   <div class="stage" ref="stage" :class="{continuous:scrolling}" @scroll.passive="track" @pointerdown="start" @pointerup="end" @pointercancel="swipe=null">
-    <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="animate&&!scrolling" :step="step" :data-page="p.n">
+    <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="playing" :step="step" :data-page="p.n">
       <Ink :strokes="strokes[p.file]||[]" :armed="armed" :erase="erase" :width="width" :color="color" :scrolling="scrolling" @change="update(p.file,$event)" @activate="swipe=null;page=p.n"/>
     </Slide>
   </div>
@@ -171,7 +183,7 @@ onUnmounted(()=>{
     <span v-if="steps>1">{{step}} / {{steps}} 步</span>
     {{step<steps?'下一步':page===total?'已结束':'翻页'}}<ChevronRight v-if="page<total||step<steps"/>
   </button>
-  <button class="icon" title="上一页" :disabled="page===1" @click="go(page-1)"><ChevronLeft/></button>
+  <button class="icon" title="上一页" :disabled="page===1" @click="previous"><ChevronLeft/></button>
   <label><input aria-label="页码" type="number" min="1" :max="total" :value="page" @change="go($event.target.value);$event.target.value=page" @keydown.enter="$event.target.blur()"> / {{total}}</label>
   <button class="icon" title="下一页" :disabled="page===total" @click="go(page+1)"><ChevronRight/></button>
   <button class="tool brush" :class="{active:palette||armed}" title="批注工具" @click="palette=!palette"><PenLine/><span>批注</span>{{dirty?'•':''}}</button>

@@ -4,8 +4,8 @@
   <figure data-step="2" data-anim="zoom"><img src="art/aggregation.svg" alt="四个 /21 地址块按第 3 字节二进制公共前缀聚合为 /19 示意图"></figure>
   <ul class="points">
     <li data-step="3" data-anim="right"><span>把各网络地址写成二进制，从左往右找最长公共前缀</span></li>
-    <li data-step="4" data-anim="right"><span>57.6.96、104、112、120 的第 3 字节前 3 位都是 011</span></li>
-    <li data-step="5" data-anim="right"><span>前缀长度 16 + 3 = 19，聚合为 57.6.96.0/19</span></li>
+    <li data-step="4" data-anim="right"><span>57.6.96、104、112、120 的第 3 字节((前 3 位都是 011))</span></li>
+    <li data-step="5" data-anim="right"><span>[[前缀长度 16 + 3 = 19]]，聚合为 57.6.96.0/19</span></li>
   </ul>
-  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像把“3 单元 301、302、303、304”合并成“3 单元”一个地址，邮递员只看前 3 位。聚合块大小必须是 2 的幂，起点还要对齐。</aside>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>路由聚合能减少路由表表项、查表开销和路由信息交换量。像把“3 单元 301、302、303、304”合并成“3 单元”一个地址，邮递员只看前 3 位；各块须同前缀且连续，聚合块大小必须是 2 的幂，__起点还要对齐__。</aside>
 </section>

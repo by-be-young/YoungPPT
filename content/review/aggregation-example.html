@@ -3,9 +3,9 @@
   <h1 data-step="1" data-anim="title">八个 C 类的最大聚合</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>某大学分到 8 个 C 类地址块：211.98.130.0/24 至 211.98.137.0/24。把它们聚合成尽可能少的地址块。</span></p>
   <ol>
-    <li data-step="2" data-anim="left"><strong>分析</strong><span>8 个 /24 在第三字节连续，区间 130～137。聚合块大小须为 2 的幂，且起点能被块大小整除（对齐）。</span></li>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>8 个 /24 在第三字节连续，区间 130～137。聚合((块大小须为 2 的幂))，且__起点能被块大小整除（对齐）__。</span></li>
     <li data-step="3" data-anim="left"><strong>推导</strong><span>130 是偶数却不能被 4 整除，130～131 合成 /23；132 能被 4 整除，132～135 共 4 个合成 /22；136 能被 2 整除，136～137 合成 /23。</span></li>
-    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>211.98.130.0/23（130～131）、211.98.132.0/22（132～135）、211.98.136.0/23（136～137），共 3 块。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>[[211.98.130.0/23]]（130～131）、211.98.132.0/22（132～135）、211.98.136.0/23（136～137），共 3 块。</span></li>
   </ol>
   <footer data-step="5" data-anim="up"><strong>易错点</strong><span>核对对齐：/22 起点 132 = 4 × 33，满足；/23 起点 130、136 都是偶数。不能直接写 130/21，因为 130 不是 8 的倍数，会覆盖到 128～129。</span></footer>
 </section>

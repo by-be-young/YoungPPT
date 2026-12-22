@@ -3,10 +3,10 @@
   <h1 data-step="1" data-anim="title">IP 数据报首部</h1>
   <figure data-step="2" data-anim="zoom"><img src="art/ipv4-header.svg" alt="IPv4 首部 5 行 × 32 位字段布局示意图"></figure>
   <ul class="points">
-    <li data-step="3" data-anim="right"><span>版本 4 位、首部长度 4 位、区分服务 8 位、总长度 16 位</span></li>
-    <li data-step="4" data-anim="right"><span>标识 16 位、标志 3 位、片偏移 13 位，分片与重组靠它们</span></li>
-    <li data-step="5" data-anim="right"><span>生存时间 TTL、协议、首部检验和：TTL 每跳减 1，为 0 丢弃</span></li>
-    <li data-step="6" data-anim="right"><span>源 IP 地址与目的 IP 地址各占 32 位</span></li>
+    <li data-step="3" data-anim="right"><span>版本 4 位、[[首部长度 4 位（单位 4 B，最小 5=20 B）]]，区分服务 8 位、总长度 16 位（最大 65535 B）</span></li>
+    <li data-step="4" data-anim="right"><span>标识 16 位、标志 3 位（DF 禁止分片 / MF 还有分片）、((片偏移 13 位（单位 8 B）))；分片数据长须为 8 B 整数倍，最后一片除外</span></li>
+    <li data-step="5" data-anim="right"><span>生存时间 TTL 每跳减 1、为 0 丢弃；协议 8 位（6 TCP、17 UDP、1 ICMP）；**首部校验和 16 位只校验首部**</span></li>
+    <li data-step="6" data-anim="right"><span>源/目的 IP 各 32 位；路由器只分片不重组，目的主机按标识、标志、片偏移重组；IPv6 首部固定 40 B、__中间路由器不分片__</span></li>
   </ul>
-  <aside class="plain" data-step="7" data-anim="up"><b>通俗批注</b>IP 首部像快递面单：单号（标识）、收件地址（目的 IP）、寄件地址（源 IP）、保鲜期（TTL）和“能拆几包”（标志与片偏移）。首部长度以 4 B 为单位，值为 5 就是 20 B；片偏移以 8 B 为单位，路由器只分片、目的主机才重组；IPv6 首部固定 40 B，地址 128 位用冒号十六进制。</aside>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗批注</b>首字节 0x45 表示版本 4、首部 5×4=20 B；传输层报文起点 = 以太网首部 14 B + IP 首部长度。每过一个路由器，TTL 与首部校验和都会变化。IPv6 地址 128 位用冒号十六进制，每 16 位一组，:: 可压缩连续 0。</aside>
 </section>

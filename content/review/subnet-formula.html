@@ -4,10 +4,10 @@
   <div class="eq" data-step="2" data-anim="zoom">\[\begin{aligned}\text{子网数}&=2^n\\ \text{可用主机数}&=2^h-2\end{aligned}\]</div>
   <ul class="vars">
     <li data-step="3" data-anim="pop"><b>\(n\)</b><span>从主机位借来作子网号的位数</span></li>
-    <li data-step="4" data-anim="pop"><b>\(h\)</b><span>剩余的主机位位数，h + n 等于原主机位</span></li>
-    <li data-step="5" data-anim="pop"><b>\(2^n\)</b><span>可划分的子网个数，若禁用全 0 全 1 子网则再减 2</span></li>
+    <li data-step="4" data-anim="pop"><b>\(h\)</b><span>((剩余的主机位位数))，h + n 等于原主机位</span></li>
+    <li data-step="5" data-anim="pop"><b>\(2^n\)</b><span>可划分的子网个数，**若禁用全 0 全 1 子网则再减 2**</span></li>
     <li data-step="6" data-anim="pop"><b>\(2^h-2\)</b><span>扣除网络地址（全 0）与广播地址（全 1）后的可用主机数</span></li>
   </ul>
-  <aside class="plain" data-step="7" data-anim="up"><b>通俗解释</b>借位就像把一个大院隔成几个小院：借 n 位隔出 2ⁿ 个院子，每院剩 h 位住人；院门口（全 0）和院广播喇叭（全 1）不能住人，所以每院少 2 个。</aside>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗解释</b>借位就像把一个大院隔成几个小院：借 n 位隔出 2ⁿ 个院子，每院剩 h 位住人；院门口（全 0）和院广播喇叭（全 1）不能住人，所以每院少 2 个。若还要==给网关接口留地址，也要从可用主机地址中再扣 1 个==。</aside>
   <footer data-step="8" data-anim="spotlight"><b>口诀</b><span>借 n 位得 2ⁿ 个子网，剩 h 位得 2ʰ − 2 台主机；题目要几个子网就借几位，要每网多少主机就留几位。</span></footer>
 </section>

@@ -1,0 +1,11 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">邮件系统的组件与格式</h1>
+  <div class="cards">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>用户代理 UA</h2><p>用户界面，负责撰写、显示、发送和接收邮件</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>邮件服务器</h2><p>发送和接收邮件，维护用户邮箱队列</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>邮件格式</h2><p>电子[[邮件 = 信封 + 内容]]；内容又分首部和主体</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>MIME</h2><p>对 SMTP 的扩展：首部增加内容类型与编码方式，使邮件能传图片、音视频、附件等((非 ASCII 内容))</p></article>
+  </div>
+  <p class="foot" data-step="6" data-anim="spotlight">① 发件人 UA → 发送方邮件服务器：**SMTP**；② 发送方服务器 → 接收方服务器：**SMTP**；③ 收件人 UA ← 接收方服务器：**POP3 或 IMAP**。__SMTP 只能推、不能收__；SMTP 服务器与 POP3 服务器可以是同一台主机上的不同服务。</p>
+</section>

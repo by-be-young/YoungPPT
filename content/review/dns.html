@@ -1,11 +1,11 @@
 <section class="figure">
   <small data-step="1" data-anim="fade">图解 / FIGURE</small>
   <h1 data-step="1" data-anim="title">DNS 递归与迭代查询</h1>
-  <figure data-step="2" data-anim="zoom"><img src="art/dns.svg" alt="主机到本地 DNS 递归、本地 DNS 到根、顶级、权限服务器迭代查询示意图"></figure>
+  <figure data-step="2" data-anim="zoom"><img src="art/dns.svg" alt="主机到本地 DNS 递归、本地 DNS 到根、顶级、权限服务器((迭代查询))示意图"></figure>
   <ul class="points">
-    <li data-step="3" data-anim="right"><span>主机 → 本地 DNS：递归查询，本地 DNS 替主机查到底</span></li>
+    <li data-step="3" data-anim="right"><span>主机 → 本地 DNS：[[递归查询]]，本地 DNS 替主机查到底</span></li>
     <li data-step="4" data-anim="right"><span>本地 DNS → 根、顶级、权限：迭代查询，每级只指明下一步问谁</span></li>
     <li data-step="5" data-anim="right"><span>权限域名服务器给出最终 IP，逐级返回并被缓存（受 TTL 控制）</span></li>
   </ul>
-  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>递归像找代办：你只问一次，代办帮你跑完；迭代像问路：路人只说“到前面路口问保安”，你自己一家家问过去。根服务器只指路，所以负担小。</aside>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>递归像找代办：你只问一次，代办帮你跑完；迭代像问路：路人只说“到前面路口问保安”，你自己一家家问过去。__根服务器只指路__，所以负担小。无缓存纯递归时主机与本地 DNS **各发 1 条请求**；迭代最多 3 次（根、顶级、权限）。</aside>
 </section>

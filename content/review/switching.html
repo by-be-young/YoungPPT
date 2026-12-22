@@ -5,9 +5,9 @@
     <thead><tr><th scope="col">比较维度</th><th scope="col">电路交换</th><th scope="col">报文交换</th><th scope="col">分组交换</th></tr></thead>
     <tbody>
       <tr data-step="2" data-anim="wipe"><th scope="row">是否预先建立连接</th><td>要，先建立专用通路</td><td>不要，整份报文逐跳存储转发</td><td>不要（虚电路除外），分组各自独立转发</td></tr>
-      <tr data-step="3" data-anim="wipe"><th scope="row">资源与转发方式</th><td>通信时独占整条电路</td><td>整份报文整块排队</td><td>分组在链路间流水线前进</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">资源与转发方式</th><td>通信时独占整条电路</td><td>整份报文整块排队</td><td>分组在链路间__流水线前进__</td></tr>
       <tr data-step="4" data-anim="wipe"><th scope="row">时延与典型例子</th><td>建立连接慢，之后时延小；固定电话网</td><td>时延大；早期电报</td><td>高效灵活；互联网</td></tr>
     </tbody>
   </table>
-  <p data-step="5" data-anim="spotlight">生活类比：电路交换像包车直达，报文交换像整车货物中转，分组交换像把大件拆成快递小包，各路同时跑。</p>
+  <p data-step="5" data-anim="spotlight">生活类比：电路交换像包车直达，报文交换像整车货物中转，分组交换像把大件拆成快递小包，各路同时跑。分组交换把报文切成带首部的小分组，提高信道利用率但会带来==首部开销与乱序==；报文交换[[要求结点缓存大、时延随报文变长]]。</p>
 </section>

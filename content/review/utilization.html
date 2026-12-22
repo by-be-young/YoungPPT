@@ -1,0 +1,13 @@
+<section class="formula">
+  <small data-step="1" data-anim="fade">核心公式 / FORMULA</small>
+  <h1 data-step="1" data-anim="title">信道利用率与时延带宽积</h1>
+  <div class="eq" data-step="2" data-anim="zoom">\[U=\frac{T_s}{T_s+RTT}\]</div>
+  <ul class="vars">
+    <li data-step="3" data-anim="pop"><b>\(U\)</b><span>信道利用率：发送方把信道真正用起来的时间比例</span></li>
+    <li data-step="4" data-anim="pop"><b>\(T_s\)</b><span>有效数据发送时延：发完一个发送窗口的数据所需时间</span></li>
+    <li data-step="5" data-anim="pop"><b>\(RTT\)</b><span>往返时延：从发出数据到收到确认的一个来回</span></li>
+    <li data-step="6" data-anim="pop"><b>\(BDP\)</b><span>时延带宽积 = 传播时延 × 带宽，链路上正在传播的比特数</span></li>
+  </ul>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗解释</b>发完一个窗口就停下等确认时，((一个周期约)) (T_s+RTT)。窗口小于时延带宽积 BDP 时链路填不满，发送方每发完一窗就停等，**利用率受窗口限制**；窗口至少等于 BDP 才能连续填满链路，利用率接近 100%。</aside>
+  <footer data-step="8" data-anim="spotlight"><b>口诀</b><span>利用率 = 有效发送时间 ÷（有效发送时间 + RTT）；要跑满管子，发送[[窗口至少等于时延带宽积]]。</span></footer>
+</section>

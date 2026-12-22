@@ -2,9 +2,9 @@
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">三种检错方法</h1>
   <div class="cards three">
-    <article data-step="2" data-anim="flip"><span>01</span><h2>奇偶校验</h2><p>数据后加 1 位校验位，让 1 的总数为奇数或偶数；只能查出奇数个比特出错</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>循环冗余校验 CRC</h2><p>把比特串当多项式，模 2 除以生成多项式，余数附在数据后；检错强、硬件实现简单</p></article>
+    <article data-step="2" data-anim="flip"><span>01</span><h2>奇偶校验</h2><p>数据后加 1 位校验位，让整串 1 的个数为奇数或偶数；((只能查出奇数个比特出错))</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>循环冗余校验 CRC</h2><p>把比特串当多项式，模 2 除以生成多项式，余数附在数据后；__检错强、硬件实现简单__</p></article>
     <article data-step="4" data-anim="flip"><span>03</span><h2>校验和</h2><p>把数据分成定长段相加再取反；开销小、检错较弱，IP、TCP、UDP 首部都用它</p></article>
   </div>
-  <p class="foot" data-step="5" data-anim="spotlight">一句话：奇偶校验只能查奇数个错；CRC 是数据链路层主力，以太网检出错误就丢帧、不重传，可靠交付交给上层 TCP。</p>
+  <p class="foot" data-step="5" data-anim="spotlight">一句话：奇偶校验只能查奇数个错；CRC 是数据链路层主力，**以太网检出错误就丢帧、不重传**，可靠交付交给上层 TCP。</p>
 </section>

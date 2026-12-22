@@ -1,0 +1,13 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">六个常考协议的层次与作用</h1>
+  <div class="cards six">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>RARP · 网络层</h2><p>反向地址解析：((由 MAC 地址求 IP 地址))，曾用于无盘工作站启动</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>ICMP · 网络层</h2><p>封装在 IP 数据报中，传递差错报告与询问（ping、目的不可达）</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>IGMP · 网络层</h2><p>网际组管理协议：[[让多播路由器知道]]本局域网内是否有主机加入或离开多播组</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>SMTP · 应用层</h2><p>简单邮件传送协议：**用户代理→邮件服务器**、邮件服务器之间传送邮件</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>POP3 · 应用层</h2><p>邮局协议版本 3：用户从邮件服务器读取邮件</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>PPP · 数据链路层</h2><p>点对点链路上封装数据帧，提供链路建立、身份鉴别、差错检测等功能</p></article>
+  </div>
+  <p class="foot" data-step="8" data-anim="spotlight">按 TCP/IP 层次记：网络层 IP 及配套 ARP/RARP、ICMP、IGMP；传输层 TCP/UDP；应用层 DNS、HTTP、SMTP、POP3、FTP、DHCP；链路层 PPP、以太网。**浏览器访问网页不会用到 SMTP**，发送邮件才用。</p>
+</section>

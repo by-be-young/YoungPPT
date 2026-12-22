@@ -2,10 +2,10 @@
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">易错点清单（一）时延·定理·链路</h1>
   <div class="cards six">
-    <article data-step="2" data-anim="flip"><span>01</span><h2>时延别漏项</h2><p>发送 L÷R、传播 D÷v 别混；报文交换不能当分组流水线，流水线是 (n+k−1)T</p></article>
+    <article data-step="2" data-anim="flip"><span>01</span><h2>时延与利用率</h2><p>发送 L÷R、传播 D÷v 别混；流水线是 (n+k−1)T；利用率 = Ts÷(Ts+RTT)，[[窗口至少等于时延带宽积]]</p></article>
     <article data-step="3" data-anim="flip"><span>02</span><h2>两个定理取小</h2><p>奈氏 2W log₂V、香农 W log₂(1+S/N) 同时给时，实际上限取较小值</p></article>
-    <article data-step="4" data-anim="flip"><span>03</span><h2>CRC 余数补零</h2><p>余数不足 r 位要在前面（高位）补 0；接收端用同一除数除，余数为 0 才无错</p></article>
-    <article data-step="5" data-anim="flip"><span>04</span><h2>CSMA/CD 单位</h2><p>bit 与 Byte、km/s、Gbps 先统一；Lmin = R·2τ，τ = 距离 ÷ 传播速度</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>CRC 余数补零</h2><p>**余数不足 r 位要在前面（高位）补 0**；接收端用同一除数除，余数为 0 才无错</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>CSMA/CD 单位</h2><p>统一 bit/Byte、km/s、Gbps；Lmin = R·2τ，τ = 距离 ÷ 传播速度；((反求最大跨距 s = Lmin·v ÷ (2R)))</p></article>
     <article data-step="6" data-anim="flip"><span>05</span><h2>子网边界</h2><p>借位后主机位剩几位；全 0 全 1 子网能否用按题设；主机位全 1 是广播地址</p></article>
     <article data-step="7" data-anim="flip"><span>06</span><h2>聚合要对齐</h2><p>聚合块大小必须是 2 的幂且起点对齐；不对齐就按 2 的幂拆成多块</p></article>
   </div>

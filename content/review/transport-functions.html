@@ -1,0 +1,11 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">传输层的四项功能</h1>
+  <div class="cards">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>进程到进程通信</h2><p>屏蔽网络核心细节，为不同主机上的应用进程提供((端到端通信))</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>复用与分用</h2><p>发送方多个进程复用同一传输层协议；接收方按**目的端口号**把数据交给对应进程</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>差错检测</h2><p>TCP、UDP 首部都有[[校验和]]，用来检测传输差错</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>流量与拥塞控制</h2><p>TCP 同时照顾接收方缓存与网络拥塞；__UDP 不提供这两项控制__</p></article>
+  </div>
+  <p class="foot" data-step="6" data-anim="spotlight">一句话：网络层把分组送到目的主机，**传输层才把数据交到具体应用进程**；端口号 16 位，服务器监守熟知端口，客户端用临时端口；**套接字 =（IP 地址：端口号）**，唯一标识网络中的一个应用进程。</p>
+</section>

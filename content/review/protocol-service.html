@@ -1,0 +1,13 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">协议、服务与分层</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">协议</th><th scope="col">服务</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">关系方向</th><td>对等层之间，((水平关系))</td><td>相邻层之间，[[垂直关系]]</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">回答什么</th><td>怎么实现：规定报文格式、含义与交互规则</td><td>提供什么：下层向上层提供功能，经服务访问点使用</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">第 N 层视角</th><td>按第 N 层协议与对等实体交换信息</td><td>使用第 N−1 层服务，并向上层提供服务</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">分层原因：把复杂通信拆成相对独立的子问题；每层只用下层服务、向上层提供服务，__某层实现改变不影响其他层__，也便于标准化与设备互连。**第 N 层实体 = 使用 N−1 层服务 + 按 N 层协议与对等实体交换信息**。</p>
+</section>

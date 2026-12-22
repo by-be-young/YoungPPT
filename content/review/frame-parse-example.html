@@ -3,9 +3,9 @@
   <h1 data-step="1" data-anim="title">以太网帧与 IP 首部的逐层解析</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>一帧的前 42 字节（十六进制）：00 D0 D0 72 A4 B4 00 16 EA C3 8C 6C 08 00 45 00 ｜ 00 3E 00 F4 00 00 80 11 14 71 C0 A8 01 0A DB 8D ｜ 88 0A E1 01 00 35 00 2A 1B B6。求：(1) 网络层分组 N 与传输层报文 T 的起始位置；(2) 目的 MAC 及发送方如何得知；(3) 目的 IP 及交给 UDP 还是 TCP。</span></p>
   <ol>
-    <li data-step="2" data-anim="left"><strong>分析</strong><span>以太网首部 14 B，从偏移 14（第 15 字节）起是 IP 首部；首字节 0x45 的低 4 位 IHL = 5，首部长 5 × 4 = 20 B，所以 T 从偏移 14 + 20 = 34 起。</span></li>
-    <li data-step="3" data-anim="left"><strong>推导</strong><span>偏移 0～5 是目的 MAC 00 D0 D0 72 A4 B4，发送方查 ARP 缓存或广播 ARP 请求解析下一跳 MAC；IP 首部协议字段位于偏移 23，值为 0x11 = 17 → UDP；目的 IP 在偏移 30～33：DB 8D 88 0A = 219.141.136.10。</span></li>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>以太网首部 14 B，从偏移 14（第 15 字节）起是 IP 首部；首字节 0x45 的低 4 位 IHL = 5，首部长 5 × 4 = 20 B，所以 T 从[[偏移 14 + 20 = 34]] 起。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>偏移 0～5 是目的 MAC 00 D0 D0 72 A4 B4，发送方查 ARP 缓存或广播 ARP 请求解析下一跳 MAC；IP 首部协议字段位于偏移 23，值为 ((0x11 = 17 → UDP))；目的 IP 在偏移 30～33：DB 8D 88 0A = 219.141.136.10。</span></li>
     <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>(1) N 从偏移 14（字节 45）开始，T 从偏移 34（字节 E1）开始；(2) 目的 MAC = 00 D0 D0 72 A4 B4，由 ARP 解析得到；(3) 目的 IP = 219.141.136.10，协议字段 0x11 → UDP，目的端口 53 → DNS。</span></li>
   </ol>
-  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>偏移从 0 数，第 n 个字节的偏移是 n−1；IHL 的单位是 4 B。源地址 C0 A8 01 0A = 192.168.1.10；跨网段时帧的目的 MAC 是网关的 MAC，不是最终主机的 MAC。</span></footer>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>偏移从 0 数，第 n 个字节的偏移是 n−1；IHL 的单位是 4 B。源地址 C0 A8 01 0A = 192.168.1.10；__跨网段时帧的目的 MAC 是网关的 MAC__，不是最终主机的 MAC。</span></footer>
 </section>

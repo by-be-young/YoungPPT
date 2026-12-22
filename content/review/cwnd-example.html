@@ -5,7 +5,7 @@
   <ol>
     <li data-step="2" data-anim="left"><strong>分析</strong><span>慢开始每轮翻倍直到 ssthresh，之后每轮加 1；超时后 ssthresh = 当前 cwnd ÷ 2 = 5，cwnd 重置为 1。</span></li>
     <li data-step="3" data-anim="left"><strong>推导</strong><span>第 1～4 轮：1、2、4、8 到达门限；第 5～6 轮拥塞避免：9、10；第 6 轮后超时，ssthresh = 5；第 7～9 轮慢开始：1、2、4；第 10～12 轮拥塞避免：5、6、7。</span></li>
-    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>12 轮 cwnd 依次为 1、2、4、8、9、10、1、2、4、5、6、7（单位：报文段）。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>12 轮 cwnd 依次为 [[1、2、4、8、9、10、1、2、4、5、6、7]]（单位：报文段）。</span></li>
   </ol>
-  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>分段数：慢开始 4 轮 + 拥塞避免 2 轮 + 慢开始 3 轮 + 拥塞避免 3 轮 = 12 轮。翻倍到 8 恰好等于门限，那一轮仍算慢开始；超时后的门限是 10 ÷ 2 = 5，不是 4。</span></footer>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>分段数：慢开始 4 轮 + 拥塞避免 2 轮 + 慢开始 3 轮 + 拥塞避免 3 轮 = 12 轮。__翻倍到 8 恰好等于门限__，那一轮仍算慢开始；((超时后的门限是 10 ÷ 2 = 5))，不是 4。</span></footer>
 </section>

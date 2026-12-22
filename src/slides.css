@@ -144,7 +144,7 @@
 .canvas .cards.three,.canvas .cards.six{grid-template-columns:repeat(3,1fr)}
 .canvas .cards.three,.canvas .cards.two{gap:18px 24px}
 .canvas .cards.two article,.canvas .cards.three article{display:flex;flex-direction:column;justify-content:center;padding:22px 26px}
-.canvas .cards.two article span,.canvas .cards.three article span{align-self:flex-start}
+.canvas .cards.two article > span,.canvas .cards.three article > span{align-self:flex-start}
 .canvas .cards.two article h2{font-size:31px;margin:10px 0 8px}
 .canvas .cards.two article p{font-size:23px;line-height:1.62}
 .canvas .cards.three article h2,.canvas .cards.six article h2{font-size:23px;margin:6px 0 4px}
@@ -158,7 +158,7 @@
 .canvas .cards.five article:nth-child(5){grid-column:4 / span 2}
 .canvas .cards.five article h2{font-size:22px;margin:6px 0 4px}
 .canvas .cards.five article p{font-size:18.5px;line-height:1.46}
-.canvas .cards article span{
+.canvas .cards article > span{
   display:inline-block;font:800 14px/1 Arial,sans-serif;letter-spacing:2px;color:var(--cd);
   background:none;padding:0;border-radius:0;
 }
@@ -193,12 +193,36 @@
 .canvas .tree p:nth-child(2){--c:#a5745f;--cd:#784f3e;--cs:#f2e4dd}
 .canvas .tree p:nth-child(3){--c:#7f6e91;--cd:#574867;--cs:#eae3f0}
 .canvas .tree p:nth-child(4){--c:#4d7579;--cd:#335254;--cs:#deebec}
+.canvas .tree p:nth-child(5){--c:#a5884f;--cd:#74602f;--cs:#f1e8d4}
+.canvas .tree p:nth-child(6){--c:#a8616b;--cd:#7a434b;--cs:#f3e2e4}
 .canvas .mind.two .tree p:first-child{--rot:-17deg}
 .canvas .mind.two .tree p:last-child{--rot:17deg}
 .canvas .mind.four .tree{gap:46px;margin-top:14px}
 .canvas .mind.four .tree p{min-height:70px;padding:13px 20px;font-size:22px}
 .canvas .mind.four .tree p:first-child{--rot:-29deg}
 .canvas .mind.four .tree p:last-child{--rot:29deg}
+.canvas .mind.five .tree{gap:50px;margin-top:12px}
+.canvas .mind.five .tree>div{gap:12px}
+.canvas .mind.five .tree p{min-height:64px;padding:10px 20px;font-size:21px}
+.canvas .mind.six .tree{gap:42px;margin-top:8px}
+.canvas .mind.six .tree>div{gap:10px}
+.canvas .mind.six .tree p{min-height:56px;padding:9px 18px;font-size:20px}
+.canvas .mind.five .tree>div,.canvas .mind.six .tree>div{position:relative}
+.canvas .mind.five .tree>div:before,.canvas .mind.six .tree>div:before{
+  content:"";position:absolute;left:-30px;width:2px;background:var(--accent-soft);border-radius:2px;
+}
+.canvas .mind.five .tree>div:before{top:32px;bottom:32px}
+.canvas .mind.six .tree>div:before{top:28px;bottom:28px}
+.canvas .mind.five .tree>div:after,.canvas .mind.six .tree>div:after{
+  content:"";position:absolute;top:50%;height:2px;background:var(--accent-soft);border-radius:2px;
+}
+.canvas .mind.five .tree>div:after{right:calc(100% + 30px);width:20px}
+.canvas .mind.six .tree>div:after{right:calc(100% + 30px);width:12px}
+.canvas .mind.five .tree p:before,.canvas .mind.six .tree p:before{
+  transform:none;right:100%;height:2px;background:var(--c);
+}
+.canvas .mind.five .tree p:before{width:30px}
+.canvas .mind.six .tree p:before{width:30px}
 .canvas .tree p:before{
   content:"";position:absolute;right:100%;top:50%;width:88px;height:3px;border-radius:3px;
   background:var(--c);transform-origin:right center;transform:rotate(var(--rot,0deg));
@@ -522,3 +546,34 @@
 .canvas .katex{font-size:1.04em;color:inherit}
 .canvas .katex-display{margin:0;text-align:center}
 .canvas .katex-display>.katex{display:inline-block;white-space:nowrap}
+
+/* 正文圈点勾画：标记在 data.js 里由轻量符号转成 span，样式统一走这里 */
+.canvas .ink-hl,.canvas .ink-ul,.canvas .ink-dot,.canvas .ink-ring,.canvas .ink-box{
+  font-size:inherit;font-family:inherit;line-height:inherit;letter-spacing:inherit;
+}
+.canvas .ink-hl{
+  color:inherit;font-weight:600;padding:0 .08em;border-radius:3px;
+  background:linear-gradient(180deg,transparent 48%,color-mix(in srgb,var(--accent-soft) 72%,#f0cf8a 28%) 48%,color-mix(in srgb,var(--accent-soft) 72%,#f0cf8a 28%) 93%,transparent 93%);
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.canvas .ink-ul{
+  font-weight:600;color:inherit;text-decoration-line:underline;text-decoration-style:wavy;
+  text-decoration-color:var(--m-clay);text-decoration-thickness:1.6px;text-underline-offset:4px;
+}
+.canvas .ink-dot{
+  font-weight:800;color:var(--accent-deep);
+  text-decoration-line:underline;text-decoration-style:dotted;
+  text-decoration-color:var(--m-clay);text-decoration-thickness:2px;text-underline-offset:4px;
+}
+.canvas .ink-ring{
+  display:inline;font-weight:600;padding:0 .16em;margin:0 -.02em;color:inherit;white-space:nowrap;
+  border:1.8px solid var(--m-clay);background:rgba(255,255,255,.32);
+  border-radius:48% 52% 45% 55% / 60% 42% 58% 40%;
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.canvas .ink-box{
+  display:inline;font-weight:600;padding:0 .18em;margin:0 -.02em;color:var(--accent-deep);
+  border:1.55px solid var(--accent-deep);border-radius:4px;background:var(--accent-tint);
+  box-decoration-break:clone;-webkit-box-decoration-break:clone;
+}
+.canvas .note .ink-ring,.canvas .note .ink-box,.canvas .note .ink-dot{border-color:#8a5139;background:rgba(255,255,255,.35)}

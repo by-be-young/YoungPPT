@@ -10,7 +10,7 @@
     "期末复习"
   ],
   "date": "2026-12-22",
-  "description": "把六章内容串成一条线：用快递、打电话、寄信等生活例子讲清五层协议，配 18 张手绘图解和 17 道代表性例题，考前快速过一遍。",
+  "description": "把六章内容串成一条线：用快递、打电话、寄信等生活例子讲清五层协议，配 19 张手绘图解、圈点勾画标注和 17 道代表性例题，考前快速过一遍。",
   "accent": "#416c5c",
   "pages": [
     {
@@ -33,9 +33,15 @@
     },
     {
       "file": "divider-01.html",
-      "title": "概述与体系结构",
-      "type": "divider",
+      "title": "概述与体系结构：本章思维导图",
+      "type": "map4",
       "tone": "blue"
+    },
+    {
+      "file": "network-definition.html",
+      "title": "网络的定义与组网必需设备",
+      "type": "terms3",
+      "tone": "mauve"
     },
     {
       "file": "network-parts.html",
@@ -116,6 +122,18 @@
       "tone": "ochre"
     },
     {
+      "file": "osi-roles.html",
+      "title": "OSI 各层的职责与数据单元",
+      "type": "figure",
+      "tone": "mauve"
+    },
+    {
+      "file": "protocol-service.html",
+      "title": "协议、服务与分层",
+      "type": "table",
+      "tone": "rose"
+    },
+    {
       "file": "protocol-three.html",
       "title": "协议的三要素",
       "type": "terms3",
@@ -124,13 +142,13 @@
     {
       "file": "pdu.html",
       "title": "协议数据单元",
-      "type": "terms",
+      "type": "terms5",
       "tone": "olive"
     },
     {
       "file": "divider-02.html",
-      "title": "物理层",
-      "type": "divider",
+      "title": "物理层：本章思维导图",
+      "type": "map6",
       "tone": "teal"
     },
     {
@@ -189,9 +207,21 @@
     },
     {
       "file": "divider-03.html",
-      "title": "数据链路层",
-      "type": "divider",
+      "title": "数据链路层：本章思维导图",
+      "type": "map6",
       "tone": "olive"
+    },
+    {
+      "file": "dl-functions.html",
+      "title": "数据链路层的五项功能",
+      "type": "terms5",
+      "tone": "olive"
+    },
+    {
+      "file": "framing-methods.html",
+      "title": "帧定界与透明传输的四种方法",
+      "type": "terms",
+      "tone": "blue"
     },
     {
       "file": "framing.html",
@@ -222,6 +252,12 @@
       "title": "CRC 码字的计算",
       "type": "example",
       "tone": "clay"
+    },
+    {
+      "file": "csma-family.html",
+      "title": "CSMA 家族与令牌环",
+      "type": "terms5",
+      "tone": "mauve"
     },
     {
       "file": "csmacd.html",
@@ -279,8 +315,8 @@
     },
     {
       "file": "divider-04.html",
-      "title": "网络层",
-      "type": "divider",
+      "title": "网络层：本章思维导图",
+      "type": "map4",
       "tone": "blue"
     },
     {
@@ -374,6 +410,12 @@
       "tone": "teal"
     },
     {
+      "file": "icmp.html",
+      "title": "ICMP 差错报告与 TTL",
+      "type": "terms",
+      "tone": "rose"
+    },
+    {
       "file": "arp.html",
       "title": "ARP 的广播与单播",
       "type": "figure",
@@ -399,8 +441,14 @@
     },
     {
       "file": "divider-05.html",
-      "title": "传输层",
-      "type": "divider",
+      "title": "传输层：本章思维导图",
+      "type": "map5",
+      "tone": "clay"
+    },
+    {
+      "file": "transport-functions.html",
+      "title": "传输层的四项功能",
+      "type": "terms",
       "tone": "clay"
     },
     {
@@ -446,6 +494,12 @@
       "tone": "clay"
     },
     {
+      "file": "utilization.html",
+      "title": "信道利用率与时延带宽积",
+      "type": "formula",
+      "tone": "mauve"
+    },
+    {
       "file": "cwnd-curve.html",
       "title": "慢开始与拥塞避免曲线",
       "type": "figure",
@@ -476,9 +530,15 @@
       "tone": "teal"
     },
     {
+      "file": "window-limits.html",
+      "title": "滑动窗口的三条边界",
+      "type": "terms3",
+      "tone": "blue"
+    },
+    {
       "file": "divider-06.html",
-      "title": "应用层",
-      "type": "divider",
+      "title": "应用层：本章思维导图",
+      "type": "map6",
       "tone": "sage"
     },
     {
@@ -494,6 +554,18 @@
       "tone": "blue"
     },
     {
+      "file": "dns-servers.html",
+      "title": "DNS 的四类域名服务器",
+      "type": "terms",
+      "tone": "blue"
+    },
+    {
+      "file": "mail-system.html",
+      "title": "邮件系统的组件与格式",
+      "type": "terms",
+      "tone": "mauve"
+    },
+    {
       "file": "mail-protocols.html",
       "title": "SMTP、POP3 与 IMAP",
       "type": "table3",
@@ -506,9 +578,15 @@
       "tone": "sage"
     },
     {
+      "file": "ftp.html",
+      "title": "FTP 的控制连接与数据连接",
+      "type": "table",
+      "tone": "teal"
+    },
+    {
       "file": "www.html",
-      "title": "WWW 的五个核心术语",
-      "type": "terms5",
+      "title": "WWW 的六个核心术语",
+      "type": "terms6",
       "tone": "teal"
     },
     {
@@ -518,6 +596,12 @@
       "tone": "clay"
     },
     {
+      "file": "protocol-roles.html",
+      "title": "六个常考协议的层次与作用",
+      "type": "terms6",
+      "tone": "olive"
+    },
+    {
       "file": "browser-example.html",
       "title": "浏览器访问校园网主页的协议链",
       "type": "example",
@@ -525,8 +609,8 @@
     },
     {
       "file": "divider-07.html",
-      "title": "解题方法与易错点",
-      "type": "divider",
+      "title": "解题方法与易错点：本章思维导图",
+      "type": "map",
       "tone": "rose"
     },
     {

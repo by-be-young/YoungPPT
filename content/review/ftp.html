@@ -1,0 +1,13 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">FTP 的控制连接与数据连接</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">控制连接</th><th scope="col">数据连接</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">端口与模式</th><td>TCP 21，[[整个会话期间保持]]</td><td>主动模式 TCP 20；被动模式使用临时端口</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">传什么</th><td>传送 FTP 控制命令与应答</td><td>传送文件数据，每__传完一个文件就关闭__</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">存在时间</th><td>从登录到会话结束始终存在</td><td>按需建立，可反复建立和关闭</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">FTP 使用**((两个 TCP 连接))**：控制连接管命令、数据连接管文件；控制连接整个会话保持，数据连接传完一个文件就关闭；两者都基于 TCP。</p>
+</section>
