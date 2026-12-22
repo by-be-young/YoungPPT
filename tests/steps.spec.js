@@ -1,7 +1,14 @@
 import {test,expect} from '@playwright/test'
 
+test('默认动画模式为自动播放',async({page})=>{
+ await page.goto('/#/focus/13')
+ await expect(page.getByLabel('动画模式')).toHaveValue('auto')
+ await expect(page.locator('.progress')).toContainText('1 / 8 步')
+ await expect(page.locator('.progress')).toContainText('2 / 8 步',{timeout:3000})
+})
 test('按母版分组推进，完成后翻页，动画模式与连续阅读可切换',async({page})=>{
  await page.goto('/#/focus/13')
+ await page.getByLabel('动画模式').selectOption('click')
  const slide=page.locator('.stage .slide')
  const step=page.locator('.progress')
  const num=page.getByLabel('页码')
@@ -41,6 +48,7 @@ test('按母版分组推进，完成后翻页，动画模式与连续阅读可�
 })
 test('底部上一页按钮跳过动画并完整显示上一页',async({page})=>{
  await page.goto('/#/focus/13')
+ await page.getByLabel('动画模式').selectOption('click')
  await page.getByTitle('下一页').click()
  await expect(page.getByLabel('页码')).toHaveValue('14')
  await expect(page.locator('.progress')).toContainText('1 / 5 步')
@@ -57,6 +65,7 @@ test('底部上一页按钮跳过动画并完整显示上一页',async({page})=>
 })
 test('鼠标书写与擦除不触发演示',async({page})=>{
  await page.goto('/#/focus/6')
+ await page.getByLabel('动画模式').selectOption('click')
  await page.getByTitle('批注工具').click()
  await page.getByTitle('蓝色').click()
  const ink=page.locator('.stage .ink')
@@ -70,6 +79,7 @@ test('鼠标书写与擦除不触发演示',async({page})=>{
 test('触屏轻点推进，滑动跳页',async({browser})=>{
  const page=await browser.newPage({hasTouch:true,viewport:{width:844,height:390}})
  await page.goto('/#/focus/3')
+ await page.getByLabel('动画模式').selectOption('click')
  await page.locator('.stage .slide').tap()
  await expect(page.locator('.progress')).toContainText('2 / 4 步')
  const session=await page.context().newCDPSession(page)

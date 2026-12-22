@@ -33,7 +33,7 @@ for(const deck of decks){
   if(recent.value[deck.id]?.edition!==deck.edition)delete recent.value[deck.id]
 }
 export const animate=saved('animate',!matchMedia('(prefers-reduced-motion: reduce)').matches)
-const autoplay=saved('autoplay',false)
+const autoplay=saved('autoplay',true)
 export const animationMode=computed({
   get:()=>animate.value?(autoplay.value?'auto':'click'):'off',
   set:value=>{

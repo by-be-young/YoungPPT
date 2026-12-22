@@ -1,6 +1,6 @@
 <script setup>
 import {ref,computed,onMounted,onUnmounted,nextTick,watch} from 'vue'
-import {ChevronLeft,ChevronRight,ArrowLeft,PanelLeft,Pin,PinOff,Maximize,Minimize,Presentation,Rows2,WandSparkles,X} from '@lucide/vue'
+import {ChevronLeft,ChevronRight,ArrowLeft,PanelLeft,Pin,PinOff,Maximize,Minimize,Presentation,Rows2,WandSparkles,X,StepBack,StepForward} from '@lucide/vue'
 import Slide from './Slide.vue'
 import {recent,pinned,mode,animate,animationMode} from './data'
 import './reader.css'
@@ -26,9 +26,12 @@ const step=ref(1)
 const quiet=ref(false)
 const steps=computed(()=>scrolling.value||!animate.value?1:deck.pages[page.value-1].steps)
 const playing=computed(()=>animate.value&&!scrolling.value&&!quiet.value)
+const menuOpen=ref(false),menuPos=ref({x:0,y:0})
+const canBackStep=computed(()=>!scrolling.value&&step.value>1)
+const canForwardStep=computed(()=>scrolling.value?page.value<total:step.value<steps.value||page.value<total)
 watch([page,mode,animationMode],()=>{step.value=1;quiet.value=false},{flush:'sync'})
-watch([page,step,animationMode,mode,armed],(_,__,cleanup)=>{
- if(animationMode.value!=='auto'||step.value>=steps.value||armed.value)return
+watch([page,step,animationMode,mode,armed,quiet],(_,__,cleanup)=>{
+ if(animationMode.value!=='auto'||step.value>=steps.value||armed.value||quiet.value)return
  const timer=setTimeout(()=>step.value++,1250)
  cleanup(()=>clearTimeout(timer))
 },{immediate:true})
@@ -38,7 +41,26 @@ function advance(){
 }
 const open=ref(pinned.value)
 const full=ref(false)
+const chrome=ref(true)
+let chromeTimer=null
 const visible=computed(()=>deck.pages.map((p,i)=>({...p,n:i+1})).filter(p=>scrolling.value||p.n===page.value))
+function clearChromeTimer(){clearTimeout(chromeTimer);chromeTimer=null}
+function scheduleChromeHide(){
+ clearChromeTimer()
+ if(!full.value||!chrome.value||palette.value||menuOpen.value)return
+ chromeTimer=setTimeout(()=>{if(full.value&&!palette.value&&!menuOpen.value)chrome.value=false},3500)
+}
+function showChrome(){
+ if(!full.value)return
+ chrome.value=true
+ scheduleChromeHide()
+}
+function hideChrome(){clearChromeTimer();chrome.value=false}
+function backgroundClick(e){
+ if(!full.value||e.target!==stage.value||suppressClick)return
+ if(chrome.value)hideChrome()
+ else showChrome()
+}
 function locateToc(){
  const nav=toc.value,cur=nav?.querySelector('.current')
  if(!nav||!cur)return
@@ -91,25 +113,67 @@ function toggleMenu(){
  if(open.value)pinned.value=false
  open.value=!open.value
 }
+function closeMenu(){menuOpen.value=false}
+watch([palette,menuOpen],()=>{if(full.value&&chrome.value)scheduleChromeHide()})
+function openMenuAt(x,y){
+ const w=Math.min(220,innerWidth-16),h=Math.min(286,innerHeight-16)
+ menuPos.value={x:Math.max(8,Math.min(x,innerWidth-w-8)),y:Math.max(8,Math.min(y,innerHeight-h-8))}
+ menuOpen.value=true
+}
+function contextMenu(e){
+ if(e.target.closest('input,select,.ctx-menu'))return
+ e.preventDefault()
+ const touch=press
+ cancelPress()
+ if(touch){
+   swipe=null
+   suppressNextClick()
+   openMenuAt(touch.x,touch.y)
+ }else openMenuAt(e.clientX,e.clientY)
+}
+function stepBack(){
+ if(!canBackStep.value)return
+ quiet.value=true
+ step.value--
+ closeMenu()
+}
+function stepForward(){
+ if(!canForwardStep.value)return
+ quiet.value=true
+ if(scrolling.value||step.value>=steps.value)go(page.value+1)
+ else step.value++
+ closeMenu()
+}
+function prevPage(){closeMenu();if(page.value>1)previous()}
+function nextPage(){closeMenu();if(page.value<total)go(page.value+1)}
+function menuFull(){closeMenu();fullscreen()}
 function exit(){
+ closeMenu()
  if(dirty.value&&!confirm('还有未保存的笔迹。确定放弃改动并退出吗？'))return
  if(document.fullscreenElement)document.exitFullscreen().catch(()=>{})
  location.hash=''
 }
 function onFull(){full.value=!!document.fullscreenElement}
 async function fullscreen(){
+ clearChromeTimer()
  if(full.value){
-   if(document.fullscreenElement)await document.exitFullscreen()
+   if(document.fullscreenElement)await document.exitFullscreen().catch(()=>{})
    full.value=false
  }else{
    try{await reader.value.requestFullscreen();await screen.orientation.lock('landscape')}catch{}
    full.value=true
  }
 }
+watch(full,isFull=>{
+ clearChromeTimer()
+ chrome.value=!isFull
+ nextTick(()=>{align();if(!isFull)locateToc()})
+})
 function keys(e){
  if(e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select'))return
  if(e.key==='Escape'){
-   if(palette.value)palette.value=false
+   if(menuOpen.value)closeMenu()
+   else if(palette.value)palette.value=false
    else if(full.value)fullscreen()
    else if(open.value&&!pinned.value)open.value=false
    else exit()
@@ -120,13 +184,42 @@ function keys(e){
  if(Object.hasOwn(targets,e.key)){e.preventDefault();go(targets[e.key])}
  if(e.key.toLowerCase()==='f')fullscreen()
 }
-let swipe
+let swipe,pressTimer=null,press=null,suppressClick=false,suppressTimer=null
+function cancelPress(){clearTimeout(pressTimer);pressTimer=null;press=null}
+function suppressNextClick(){
+ suppressClick=true
+ clearTimeout(suppressTimer)
+ suppressTimer=setTimeout(()=>{suppressClick=false},800)
+}
 function start(e){
  swipe=null
+ if(e.pointerType==='touch'&&e.isPrimary&&!armed.value&&e.button===0&&e.target.closest('.stage')){
+   cancelPress()
+   press={id:e.pointerId,x:e.clientX,y:e.clientY}
+   pressTimer=setTimeout(()=>{
+     if(!press)return
+     const pt=press
+     cancelPress()
+     suppressNextClick()
+     try{navigator.vibrate?.(12)}catch{}
+     openMenuAt(pt.x,pt.y)
+   },500)
+ }
  if(scrolling.value||armed.value||!e.isPrimary||e.button!==0||e.pointerType==='pen'||!e.target.closest('.slide'))return
  swipe={id:e.pointerId,x:e.clientX,y:e.clientY}
 }
+function move(e){
+ if(press&&e.pointerId===press.id&&Math.hypot(e.clientX-press.x,e.clientY-press.y)>10)cancelPress()
+}
+function cancel(){cancelPress();swipe=null}
 function end(e){
+ cancelPress()
+ if(suppressClick){
+   swipe=null
+   clearTimeout(suppressTimer)
+   setTimeout(()=>{suppressClick=false},0)
+   return
+ }
  if(!swipe||swipe.id!==e.pointerId||armed.value)return
  const dx=e.clientX-swipe.x,dy=e.clientY-swipe.y
  swipe=null
@@ -135,6 +228,7 @@ function end(e){
 }
 const observer=new ResizeObserver(align)
 watch(page,remember,{flush:'post'})
+watch(page,()=>{if(menuOpen.value)closeMenu()},{flush:'post'})
 watch(()=>props.url,url=>go(url.split('/')[2]))
 watch(mode,()=>nextTick(align))
 onMounted(()=>{
@@ -146,6 +240,9 @@ onMounted(()=>{
  align()
 })
 onUnmounted(()=>{
+ cancelPress()
+ clearTimeout(suppressTimer)
+ clearChromeTimer()
  observer.disconnect()
  document.body.style.overflow=''
  window.removeEventListener('keydown',keys)
@@ -153,10 +250,10 @@ onUnmounted(()=>{
 })
 </script>
 <template>
-<div class="reader" ref="reader" :class="{full}">
+<div class="reader" ref="reader" :class="{full,chrome:!full||chrome}" @contextmenu="contextMenu">
  <header class="reader-top">
   <button class="icon" title="返回文稿库" @click="exit"><ArrowLeft/></button>
-  <button class="icon" title="页面目录" :class="{active:open}" @click="toggleMenu"><PanelLeft/></button>
+  <button v-if="!full" class="icon" title="页面目录" :class="{active:open}" @click="toggleMenu"><PanelLeft/></button>
   <h2>{{deck.title}}</h2>
   <div class="grow"></div>
   <button class="tool" :title="scrolling?'切换单页演示':'切换连续阅读'" @click="mode=scrolling?'single':'scroll'">
@@ -170,8 +267,8 @@ onUnmounted(()=>{
   <button class="icon" :title="full?'退出全屏':'全屏演示'" @click="fullscreen"><Minimize v-if="full"/><Maximize v-else/></button>
  </header>
  <div class="reader-body">
-  <div class="veil" v-if="open&&!pinned" @click="open=false"></div>
-  <aside class="toc" v-if="open" :class="{floating:!pinned}">
+  <div class="veil" v-if="open&&!pinned&&!full" @click="open=false"></div>
+  <aside class="toc" v-if="open&&!full" :class="{floating:!pinned}">
    <header>页面目录<div class="grow"></div><button class="icon" :title="pinned?'取消固定':'固定目录'" @click="togglePin"><PinOff v-if="pinned"/><Pin v-else/></button><button class="icon" title="关闭目录" @click="toggleMenu"><X/></button></header>
    <nav ref="toc">
     <button v-for="(p,i) in deck.pages" :key="p.file" :class="{current:page===i+1}" @click="go(i+1)">
@@ -179,7 +276,7 @@ onUnmounted(()=>{
     </button>
    </nav>
   </aside>
-  <div class="stage" ref="stage" :class="{continuous:scrolling}" @scroll.passive="track" @pointerdown="start" @pointerup="end" @pointercancel="swipe=null">
+  <div class="stage" ref="stage" :class="{continuous:scrolling}" @scroll.passive="track" @pointerdown="start" @pointermove="move" @pointerup="end" @pointercancel="cancel" @click="backgroundClick">
     <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="playing" :step="step" :data-page="p.n">
       <Ink :strokes="strokes[p.file]||[]" :armed="armed" :erase="erase" :width="width" :color="color" :scrolling="scrolling" @change="update(p.file,$event)" @activate="swipe=null;page=p.n"/>
     </Slide>
@@ -210,5 +307,15 @@ onUnmounted(()=>{
   </div>
   <div class="message" v-if="message" role="status">{{message}}</div>
  </footer>
+ <div v-if="menuOpen" class="ctx-mask" @pointerdown="closeMenu" @contextmenu.prevent.stop="closeMenu"></div>
+ <div v-if="menuOpen" class="ctx-menu" role="menu" aria-label="页面操作" :style="{left:menuPos.x+'px',top:menuPos.y+'px'}" @contextmenu.prevent.stop>
+  <button role="menuitem" :disabled="!canBackStep" @click="stepBack"><StepBack/><span>上一步</span></button>
+  <button role="menuitem" :disabled="!canForwardStep" @click="stepForward"><StepForward/><span>下一步</span></button>
+  <hr>
+  <button role="menuitem" :disabled="page<=1" @click="prevPage"><ChevronLeft/><span>上一页</span></button>
+  <button role="menuitem" :disabled="page>=total" @click="nextPage"><ChevronRight/><span>下一页</span></button>
+  <button v-if="full" role="menuitem" @click="closeMenu();showChrome()"><PanelLeft/><span>显示导航栏</span></button>
+  <button role="menuitem" @click="menuFull"><Minimize v-if="full"/><Maximize v-else/><span>{{full?'退出全屏':'全屏显示'}}</span></button>
+ </div>
 </div>
 </template>
