@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="376" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="202" y="38" font-size="18" fill="#a5884f" font-weight="800" text-anchor="middle">异步传输 · 按字符成帧</text>
+<rect x="30" y="56" width="42" height="36" rx="7" fill="#f2e4dd" stroke="#a5745f" stroke-width="1.5"/><text x="51" y="81" font-size="18" fill="#784f3e" font-weight="800" text-anchor="middle">0</text>
+<rect x="80" y="56" width="25" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="92" y="81" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">1</text><rect x="108" y="56" width="25" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="120" y="81" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">0</text><rect x="136" y="56" width="25" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="148" y="81" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">1</text><rect x="164" y="56" width="25" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="176" y="81" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">1</text><rect x="192" y="56" width="25" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="204" y="81" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">0</text><rect x="220" y="56" width="25" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="232" y="81" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">1</text><rect x="248" y="56" width="25" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="260" y="81" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">0</text><rect x="276" y="56" width="25" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="288" y="81" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">1</text>
+<rect x="312" y="56" width="38" height="36" rx="7" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="331" y="81" font-size="18" fill="#3d594d" font-weight="800" text-anchor="middle">1</text>
+<text x="51" y="110" font-size="14" fill="#784f3e" font-weight="700" text-anchor="middle">起始位</text><text x="196" y="110" font-size="14" fill="#40566b" font-weight="700" text-anchor="middle">数据位 8 位</text><text x="331" y="110" font-size="14" fill="#3d594d" font-weight="700" text-anchor="middle">停止位</text>
+<text x="202" y="140" font-size="16" fill="#66736e" font-weight="700" text-anchor="middle">每个字符独立加起止位</text>
+<rect x="410" y="14" width="376" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="598" y="38" font-size="18" fill="#4d7579" font-weight="800" text-anchor="middle">同步传输 · 统一时钟</text>
+<rect x="436" y="56" width="320" height="42" rx="9" fill="#deebec" stroke="#4d7579" stroke-width="1.5"/><text x="596" y="83" font-size="19" fill="#335254" font-weight="800" text-anchor="middle">10110101 10110101 …</text>
+<text x="598" y="126" font-size="16" fill="#335254" font-weight="700" text-anchor="middle">收发共用时钟，连续发送数据块</text>
+<text x="598" y="148" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">不逐字符加起止位</text>
+
+</svg>

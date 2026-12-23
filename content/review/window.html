@@ -9,5 +9,5 @@
   </ul>
   <aside class="plain" data-step="6" data-anim="up"><b>通俗解释</b>rwnd 是“接收方吃不吃得下”，管流量控制；cwnd 是“网络堵不堵”，管拥塞控制。发送方两边都要听，所以取较小值；((当前还能发多少 = 发送窗口 − 已发送未确认))的字节数。接收缓存满时通告 rwnd=0，发送方启动持续计时器，定期发送**零窗口探测报文**；发送窗口随确认与通告动态变化。</aside>
   <footer data-step="7" data-anim="spotlight"><b>口诀</b><span>[[发送窗口取小值]]：cwnd 管网、rwnd 管对方；已经发出去还没被确认的，要先从窗口里扣掉。</span></footer>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/tcp-seq-window.svg" alt="TCP 按字节编号的发送窗口"><figcaption>发送窗口从最早未确认字节起算；窗口大小受接收窗口和拥塞窗口共同限制</figcaption></figure>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-tcp-seq-window.svg" alt="TCP 按字节编号的发送窗口"><figcaption>发送窗口从最早未确认字节起算；窗口大小受接收窗口和拥塞窗口共同限制</figcaption></figure>
 </section>

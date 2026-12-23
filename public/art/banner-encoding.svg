@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="38" y="74" width="698" height="1" rx="10" fill="#dcd8ce" stroke="#dcd8ce" stroke-width="1.5"/>
+<rect x="14" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="14" y="14" width="185" height="5" rx="2.5" fill="#617b94" opacity=".85"/><text x="106.5" y="46" font-size="18" fill="#617b94" font-weight="800" text-anchor="middle">NRZ · 非归零</text><path d="M62,76 L98,76 L98,56 L134,56 L134,76 L170,76 L170,56 L188,56" fill="none" stroke="#617b94" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="106.5" y="146" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">高 1 低 0，不归零</text>
+<rect x="209" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="209" y="14" width="185" height="5" rx="2.5" fill="#a5884f" opacity=".85"/><text x="301.5" y="46" font-size="18" fill="#a5884f" font-weight="800" text-anchor="middle">RZ · 归零</text><path d="M242,76 L252,58 L270,58 L286,76 L296,58 L314,58 L320,76 L326,58 L344,58 L350,76 L356,58 L374,58 L380,76" fill="none" stroke="#a5884f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="301.5" y="146" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">码元中间回到零</text>
+<rect x="404" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="404" y="14" width="185" height="5" rx="2.5" fill="#5c7f70" opacity=".85"/><text x="496.5" y="46" font-size="18" fill="#5c7f70" font-weight="800" text-anchor="middle">曼彻斯特</text><path d="M422,56 L440,56 L440,76 L458,76 L458,56 L476,56 L476,76 L494,76 L494,56 L512,56 L512,76 L530,76 L530,56 L548,56 L548,76 L566,76 L566,56 L584,56" fill="none" stroke="#5c7f70" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="496.5" y="146" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">每位中间必跳变</text>
+<rect x="599" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="599" y="14" width="185" height="5" rx="2.5" fill="#7f6e91" opacity=".85"/><text x="691.5" y="46" font-size="18" fill="#7f6e91" font-weight="800" text-anchor="middle">差分曼彻斯特</text><path d="M618,56 L636,56 L636,76 L654,76 L654,56 L672,56 L672,76 L690,76 L690,56 L708,56 L708,76 L726,76 L726,56 L744,56 L744,76" fill="none" stroke="#7f6e91" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="691.5" y="146" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">中间跳变，位首判值</text>
+
+</svg>

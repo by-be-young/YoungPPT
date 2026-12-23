@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="20" y="46" width="148" height="64" rx="11" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="94" y="74" font-size="17" fill="#40566b" font-weight="800" text-anchor="middle">发件人 UA</text><text x="94" y="96" font-size="13" fill="#66736e" font-weight="600" text-anchor="middle">撰写 · 发送</text>
+<rect x="212" y="46" width="172" height="64" rx="11" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="298" y="74" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">发送方服务器</text><text x="298" y="96" font-size="13" fill="#66736e" font-weight="600" text-anchor="middle">队列 · 转发</text>
+<rect x="428" y="46" width="172" height="64" rx="11" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="514" y="74" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">接收方服务器</text><text x="514" y="96" font-size="13" fill="#66736e" font-weight="600" text-anchor="middle">用户邮箱</text>
+<rect x="644" y="46" width="138" height="64" rx="11" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="713" y="74" font-size="17" fill="#40566b" font-weight="800" text-anchor="middle">收件人 UA</text><text x="713" y="96" font-size="13" fill="#66736e" font-weight="600" text-anchor="middle">读取邮件</text>
+<path d="M172,78 L208,78" fill="none" stroke="#5c7f70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-sage)"/><text x="190" y="64" font-size="13" fill="#3d594d" font-weight="800" text-anchor="middle">SMTP</text>
+<path d="M388,78 L424,78" fill="none" stroke="#5c7f70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-sage)"/><text x="406" y="64" font-size="13" fill="#3d594d" font-weight="800" text-anchor="middle">SMTP</text>
+<path d="M644,78 L604,78" fill="none" stroke="#617b94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-blue)"/><text x="624" y="34" font-size="13" fill="#40566b" font-weight="800" text-anchor="middle">POP3 / IMAP</text>
+<rect x="184" y="126" width="432" height="28" rx="10" fill="#f2e4dd" stroke="none" stroke-width="1.5"/><text x="400" y="146" font-size="15" fill="#784f3e" font-weight="800" text-anchor="middle">SMTP 只能推；POP3 / IMAP 用于拉取邮件</text>
+
+</svg>

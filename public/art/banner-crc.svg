@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="20" width="162" height="130" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="14" y="20" width="162" height="5" rx="2.5" fill="#617b94" opacity=".85"/><text x="95" y="50" font-size="19" fill="#617b94" font-weight="800" text-anchor="middle">发送数据 M</text><text x="95" y="77" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">后面补 r 个 0</text>
+<text x="198" y="78" font-size="32" fill="#66736e" font-weight="800" text-anchor="middle">→</text>
+<rect x="238" y="20" width="172" height="130" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="238" y="20" width="172" height="5" rx="2.5" fill="#a5745f" opacity=".85"/><text x="324" y="50" font-size="19" fill="#a5745f" font-weight="800" text-anchor="middle">模 2 除法</text><text x="324" y="77" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">除以生成多项式 G</text>
+<text x="432" y="78" font-size="32" fill="#66736e" font-weight="800" text-anchor="middle">→</text>
+<rect x="472" y="20" width="144" height="130" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="472" y="20" width="144" height="5" rx="2.5" fill="#a5884f" opacity=".85"/><text x="544" y="50" font-size="19" fill="#a5884f" font-weight="800" text-anchor="middle">余数 R</text><text x="544" y="77" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">r 位校验位</text>
+<text x="638" y="78" font-size="32" fill="#66736e" font-weight="800" text-anchor="middle">→</text>
+<rect x="678" y="20" width="108" height="130" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="678" y="20" width="108" height="5" rx="2.5" fill="#5c7f70" opacity=".85"/><text x="732" y="50" font-size="19" fill="#5c7f70" font-weight="800" text-anchor="middle">发送</text><text x="732" y="77" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">M 后接 R</text>
+<text x="400" y="160" font-size="17" fill="#66736e" font-weight="700" text-anchor="middle">接收端用同一 G 去除收到的码字：余数为 0 → 判为无差错</text>
+
+</svg>

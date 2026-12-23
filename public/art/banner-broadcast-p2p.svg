@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="376" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="202" y="38" font-size="18" fill="#40566b" font-weight="800" text-anchor="middle">广播式网络 · 共享信道</text>
+<line x1="66" y1="108" x2="346" y2="108" stroke="#dcd8ce" stroke-width="5" stroke-linecap="round"/>
+<line x1="80" y1="80" x2="80" y2="106" stroke="#617b94" stroke-width="1.8" stroke-linecap="round"/><circle cx="80" cy="60" r="18" fill="#e2e9f0" stroke="#617b94" stroke-width="2"/><text x="80" y="66" font-size="15" fill="#40566b" font-weight="800" text-anchor="middle">A</text><line x1="176" y1="80" x2="176" y2="106" stroke="#5c7f70" stroke-width="1.8" stroke-linecap="round"/><circle cx="176" cy="60" r="18" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2"/><text x="176" y="66" font-size="15" fill="#3d594d" font-weight="800" text-anchor="middle">B</text><line x1="266" y1="80" x2="266" y2="106" stroke="#5c7f70" stroke-width="1.8" stroke-linecap="round"/><circle cx="266" cy="60" r="18" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2"/><text x="266" y="66" font-size="15" fill="#3d594d" font-weight="800" text-anchor="middle">C</text><line x1="336" y1="80" x2="336" y2="106" stroke="#5c7f70" stroke-width="1.8" stroke-linecap="round"/><circle cx="336" cy="60" r="18" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2"/><text x="336" y="66" font-size="15" fill="#3d594d" font-weight="800" text-anchor="middle">D</text>
+<path d="M100,108 L330,108" fill="none" stroke="#617b94" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-blue)"/>
+<text x="202" y="136" font-size="15" fill="#40566b" font-weight="700" text-anchor="middle">一人发送，其余结点都收到</text>
+<rect x="410" y="14" width="376" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="598" y="39" font-size="18" fill="#3d594d" font-weight="800" text-anchor="middle">点对点网络 · 逐跳转发</text>
+<circle cx="450" cy="74" r="19" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2"/><text x="450" y="80" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">A</text><path d="M472,74 L524,74" fill="none" stroke="#5c7f70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-sage)"/><circle cx="550" cy="74" r="19" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2"/><text x="550" y="80" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">B</text><path d="M572,74 L624,74" fill="none" stroke="#5c7f70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-sage)"/><circle cx="650" cy="74" r="19" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2"/><text x="650" y="80" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">C</text><path d="M672,74 L724,74" fill="none" stroke="#5c7f70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-sage)"/><circle cx="750" cy="74" r="19" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2"/><text x="750" y="80" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">D</text>
+<text x="598" y="124" font-size="16" fill="#3d594d" font-weight="700" text-anchor="middle">每条链路只连一对结点</text><text x="598" y="146" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">中间结点存储转发</text>
+
+</svg>

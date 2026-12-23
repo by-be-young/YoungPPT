@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<text x="24" y="28" font-size="17" fill="#2c3835" font-weight="800" text-anchor="start">IPv4 固定首部前 2 行（每行 32 位）</text>
+<rect x="24" y="40" width="90" height="44" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="69" y="60" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">版本</text><text x="69" y="78" font-size="14" fill="#66736e" font-weight="700" text-anchor="middle">4 b</text>
+<rect x="116" y="40" width="90" height="44" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="161" y="60" font-size="15" fill="#40566b" font-weight="800" text-anchor="middle">首部长度</text><text x="161" y="78" font-size="14" fill="#66736e" font-weight="700" text-anchor="middle">4 b</text>
+<rect x="208" y="40" width="180" height="44" rx="8" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/><text x="298" y="60" font-size="15" fill="#755f37" font-weight="800" text-anchor="middle">区分服务</text><text x="298" y="78" font-size="14" fill="#66736e" font-weight="700" text-anchor="middle">8 b</text>
+<rect x="390" y="40" width="354" height="44" rx="8" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="567" y="60" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">总长度</text><text x="567" y="78" font-size="14" fill="#3d594d" font-weight="700" text-anchor="middle">16 b · 首部 + 数据</text>
+<rect x="24" y="92" width="360" height="44" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="204" y="112" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">标识</text><text x="204" y="130" font-size="14" fill="#66736e" font-weight="700" text-anchor="middle">16 b · 同一数据报</text>
+<rect x="386" y="92" width="68" height="44" rx="8" fill="#f2e4dd" stroke="#a5745f" stroke-width="1.5"/><text x="420" y="112" font-size="15" fill="#784f3e" font-weight="800" text-anchor="middle">标志</text><text x="420" y="130" font-size="14" fill="#66736e" font-weight="700" text-anchor="middle">3 b</text>
+<rect x="456" y="92" width="288" height="44" rx="8" fill="#eae3f0" stroke="#7f6e91" stroke-width="1.5"/><text x="600" y="112" font-size="16" fill="#574867" font-weight="800" text-anchor="middle">片偏移</text><text x="600" y="130" font-size="14" fill="#574867" font-weight="700" text-anchor="middle">13 b · 单位 8 B</text>
+<text x="24" y="158" font-size="15" fill="#66736e" font-weight="700" text-anchor="start">首部长度单位 4 B；总长度单位 1 B；固定首部 20 B</text>
+
+</svg>

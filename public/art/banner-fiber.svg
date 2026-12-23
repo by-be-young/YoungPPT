@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="376" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="14" y="14" width="376" height="5" rx="2.5" fill="#5c7f70" opacity=".85"/><text x="202" y="44" font-size="19" fill="#5c7f70" font-weight="800" text-anchor="middle">单模光纤</text><text x="202" y="71" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">一种模式 · 远距离</text>
+<rect x="42" y="56" width="320" height="42" rx="21" fill="#eef4f0" stroke="#5c7f70" stroke-width="1.5"/><path d="M70,77 L334,77" fill="none" stroke="#3d594d" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-sage)"/>
+<text x="202" y="128" font-size="17" fill="#66736e" font-weight="600" text-anchor="middle">纤芯细，光沿直线传播</text>
+<rect x="410" y="14" width="376" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="410" y="14" width="376" height="5" rx="2.5" fill="#617b94" opacity=".85"/><text x="598" y="44" font-size="19" fill="#617b94" font-weight="800" text-anchor="middle">多模光纤</text><text x="598" y="71" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">多种模式 · 近距离</text>
+<rect x="438" y="56" width="320" height="42" rx="21" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/>
+<path d="M466,77 L500,61 L540,93 L580,61 L620,93 L660,61 L700,93 L740,67" fill="none" stroke="#40566b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M466,77 L510,67 L552,87 L594,67 L636,87 L678,67 L720,87 L740,78" fill="none" stroke="#a5745f" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<text x="598" y="128" font-size="17" fill="#66736e" font-weight="600" text-anchor="middle">纤芯粗，光线多次反射</text>
+
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<text x="24" y="30" font-size="18" fill="#2c3835" font-weight="800" text-anchor="start">RIP 以跳数计距离：最大 15，16 表示不可达</text>
+<rect x="28" y="58" width="88" height="48" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="72" y="90" font-size="22" fill="#5c7f70" font-weight="800" text-anchor="middle">1</text><path d="M120,82 L136,82" fill="none" stroke="#66736e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-clay)"/><rect x="140" y="58" width="88" height="48" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="184" y="90" font-size="22" fill="#5c7f70" font-weight="800" text-anchor="middle">2</text><path d="M232,82 L248,82" fill="none" stroke="#66736e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-clay)"/><rect x="252" y="58" width="88" height="48" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="296" y="90" font-size="22" fill="#5c7f70" font-weight="800" text-anchor="middle">3</text><path d="M344,82 L360,82" fill="none" stroke="#66736e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-clay)"/><rect x="364" y="58" width="88" height="48" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="408" y="90" font-size="22" fill="#5c7f70" font-weight="800" text-anchor="middle">…</text><path d="M456,82 L472,82" fill="none" stroke="#66736e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-clay)"/><rect x="476" y="58" width="88" height="48" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="520" y="90" font-size="22" fill="#5c7f70" font-weight="800" text-anchor="middle">15</text><path d="M568,82 L584,82" fill="none" stroke="#66736e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-clay)"/><rect x="588" y="58" width="88" height="48" rx="10" fill="#f2e4dd" stroke="#a5745f" stroke-width="1.5"/><text x="632" y="90" font-size="22" fill="#a5745f" font-weight="800" text-anchor="middle">16</text>
+<text x="24" y="138" font-size="16" fill="#66736e" font-weight="700" text-anchor="start">网络故障后，距离沿邻居逐轮上升（慢收敛），直到 16 才判定不可达</text>
+<text x="24" y="160" font-size="15" fill="#66736e" font-weight="700" text-anchor="start">每轮向邻居交换整张路由表（距离向量），度量单位：跳数</text>
+
+</svg>

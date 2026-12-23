@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<text x="22" y="36" font-size="17" fill="#66736e" font-weight="800" text-anchor="start">普通以太网帧</text>
+<rect x="24" y="46" width="220" height="38" rx="8" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="134" y="71" font-size="15" fill="#66736e" font-weight="700" text-anchor="middle">目的 MAC</text>
+<rect x="248" y="46" width="160" height="38" rx="8" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="328" y="71" font-size="15" fill="#66736e" font-weight="700" text-anchor="middle">源 MAC</text>
+<rect x="412" y="46" width="90" height="38" rx="8" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="457" y="71" font-size="15" fill="#66736e" font-weight="700" text-anchor="middle">类型</text>
+<rect x="506" y="46" width="270" height="38" rx="8" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="641" y="71" font-size="15" fill="#66736e" font-weight="700" text-anchor="middle">数据 + FCS</text>
+<text x="22" y="116" font-size="17" fill="#3d594d" font-weight="800" text-anchor="start">802.1Q 帧</text>
+<rect x="24" y="126" width="104" height="34" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="76" y="149" font-size="14" fill="#40566b" font-weight="800" text-anchor="middle">目的 MAC</text>
+<rect x="132" y="126" width="104" height="34" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="184" y="149" font-size="14" fill="#40566b" font-weight="800" text-anchor="middle">源 MAC</text>
+<rect x="240" y="126" width="244" height="34" rx="8" fill="#5c7f70" stroke="#5c7f70" stroke-width="1.5"/><text x="362" y="149" font-size="15" fill="#fff" font-weight="800" text-anchor="middle">802.1Q 标签：TPID + VID</text>
+<rect x="488" y="126" width="76" height="34" rx="8" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="526" y="149" font-size="14" fill="#66736e" font-weight="700" text-anchor="middle">类型</text>
+<rect x="568" y="126" width="208" height="34" rx="8" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="672" y="149" font-size="14" fill="#66736e" font-weight="700" text-anchor="middle">数据 + FCS</text>
+<text x="362" y="112" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">VID 12 位：把帧划入不同 VLAN，隔离广播域</text>
+
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="376" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="202" y="40" font-size="20" fill="#40566b" font-weight="800" text-anchor="middle">GBN · 回退 N 帧</text>
+<rect x="38" y="54" width="328" height="36" rx="9" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="202" y="79" font-size="20" fill="#40566b" font-weight="800" text-anchor="middle">W_T ≤ 2^n − 1，W_R = 1</text>
+<text x="202" y="114" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">接收窗口恒为 1：只按序收</text><text x="202" y="140" font-size="17" fill="#40566b" font-weight="800" text-anchor="middle">n = 3 → W_T 最大为 7</text>
+<rect x="410" y="14" width="376" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="598" y="40" font-size="20" fill="#3d594d" font-weight="800" text-anchor="middle">SR · 选择重传</text>
+<rect x="434" y="54" width="328" height="36" rx="9" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="598" y="79" font-size="20" fill="#3d594d" font-weight="800" text-anchor="middle">W_T + W_R ≤ 2^n</text>
+<text x="598" y="114" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">接收方缓存失序帧，逐帧确认</text><text x="598" y="140" font-size="17" fill="#3d594d" font-weight="800" text-anchor="middle">n = 3 且 W_T = W_R → 各为 4</text>
+
+</svg>

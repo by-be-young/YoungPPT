@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="772" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/>
+<text x="30" y="42" font-size="17" fill="#40566b" font-weight="800" text-anchor="start">FDM 频分</text>
+<rect x="150" y="24" width="112" height="26" rx="7" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="206" y="43" font-size="15" fill="#40566b" font-weight="700" text-anchor="middle">用户 A</text><rect x="276" y="24" width="112" height="26" rx="7" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="332" y="43" font-size="15" fill="#40566b" font-weight="700" text-anchor="middle">用户 B</text><rect x="402" y="24" width="112" height="26" rx="7" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="458" y="43" font-size="15" fill="#40566b" font-weight="700" text-anchor="middle">用户 C</text>
+<text x="30" y="80" font-size="17" fill="#3d594d" font-weight="800" text-anchor="start">TDM 时分</text>
+<rect x="150" y="62" width="112" height="26" rx="7" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="206" y="81" font-size="15" fill="#3d594d" font-weight="700" text-anchor="middle">时隙 A</text><rect x="276" y="62" width="112" height="26" rx="7" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="332" y="81" font-size="15" fill="#3d594d" font-weight="700" text-anchor="middle">时隙 B</text><rect x="402" y="62" width="112" height="26" rx="7" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="458" y="81" font-size="15" fill="#3d594d" font-weight="700" text-anchor="middle">时隙 C</text>
+<text x="30" y="118" font-size="17" fill="#755f37" font-weight="800" text-anchor="start">WDM 波分</text>
+<rect x="150" y="100" width="112" height="26" rx="7" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/><text x="206" y="119" font-size="15" fill="#755f37" font-weight="700" text-anchor="middle">波长 A</text><rect x="276" y="100" width="112" height="26" rx="7" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/><text x="332" y="119" font-size="15" fill="#755f37" font-weight="700" text-anchor="middle">波长 B</text><rect x="402" y="100" width="112" height="26" rx="7" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/><text x="458" y="119" font-size="15" fill="#755f37" font-weight="700" text-anchor="middle">波长 C</text>
+<text x="30" y="152" font-size="17" fill="#574867" font-weight="800" text-anchor="start">CDMA 码分</text>
+<rect x="150" y="134" width="112" height="24" rx="7" fill="#eae3f0" stroke="#7f6e91" stroke-width="1.5"/><text x="206" y="152" font-size="14" fill="#574867" font-weight="700" text-anchor="middle">码片 A</text><rect x="276" y="134" width="112" height="24" rx="7" fill="#eae3f0" stroke="#7f6e91" stroke-width="1.5"/><text x="332" y="152" font-size="14" fill="#574867" font-weight="700" text-anchor="middle">码片 B</text><rect x="402" y="134" width="112" height="24" rx="7" fill="#eae3f0" stroke="#7f6e91" stroke-width="1.5"/><text x="458" y="152" font-size="14" fill="#574867" font-weight="700" text-anchor="middle">码片 C</text>
+
+</svg>

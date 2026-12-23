@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="244" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="14" y="14" width="244" height="5" rx="2.5" fill="#617b94" opacity=".85"/><text x="136" y="44" font-size="19" fill="#617b94" font-weight="800" text-anchor="middle">奇偶校验</text><text x="136" y="76" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">信息位 + 1 位校验位</text>
+<text x="136" y="94" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">只能检奇数个错</text><text x="136" y="122" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">不能定位出错位</text>
+<rect x="278" y="14" width="244" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="278" y="14" width="244" height="5" rx="2.5" fill="#5c7f70" opacity=".85"/><text x="400" y="44" font-size="19" fill="#5c7f70" font-weight="800" text-anchor="middle">CRC 循环冗余</text><text x="400" y="76" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">数据后补 r 个 0</text>
+<text x="400" y="94" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">模 2 除 G(x) 求余</text><text x="400" y="122" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">检错能力强</text>
+<rect x="542" y="14" width="244" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="542" y="14" width="244" height="5" rx="2.5" fill="#7f6e91" opacity=".85"/><text x="664" y="44" font-size="19" fill="#7f6e91" font-weight="800" text-anchor="middle">海明码</text><text x="664" y="76" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">按码距 d 判能力</text>
+<text x="664" y="94" font-size="16" fill="#574867" font-weight="800" text-anchor="middle">可纠 ⌊(d−1)/2⌋ 位错</text><text x="664" y="122" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">可检 d−1 位错</text>
+
+</svg>

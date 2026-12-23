@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<text x="22" y="39" font-size="19" fill="#2c3835" font-weight="800" text-anchor="start">帧定界与透明传输</text>
+<text x="312" y="39" font-size="16" fill="#784f3e" font-weight="800" text-anchor="start">每 5 个连续 1 插 0</text>
+<rect x="24" y="58" width="104" height="44" rx="9" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="76" y="86" font-size="17" fill="#3d594d" font-weight="800" text-anchor="middle">01111110</text>
+<text x="76" y="122" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">帧首标志</text>
+<rect x="144" y="58" width="286" height="44" rx="9" fill="#fff" stroke="#617b94" stroke-width="1.5"/>
+<text x="184" y="88" font-size="21" fill="#40566b" font-weight="800" text-anchor="middle">11111</text>
+<rect x="230" y="63" width="34" height="34" rx="8" fill="#f2e4dd" stroke="#a5745f" stroke-width="1.5"/><text x="247" y="87" font-size="22" fill="#784f3e" font-weight="800" text-anchor="middle">0</text>
+<text x="292" y="88" font-size="21" fill="#40566b" font-weight="800" text-anchor="middle">1</text>
+<text x="342" y="88" font-size="22" fill="#66736e" font-weight="800" text-anchor="middle">…</text>
+<rect x="486" y="58" width="104" height="44" rx="9" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="538" y="86" font-size="17" fill="#3d594d" font-weight="800" text-anchor="middle">01111110</text>
+<text x="538" y="122" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">帧尾标志</text>
+<path d="M244,52 C244,46 290,46 290,52" fill="none" stroke="#a5745f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-clay)"/>
+<text x="630" y="74" font-size="17" fill="#2c3835" font-weight="700" text-anchor="start">接收端：删去</text>
+<rect x="630" y="84" width="148" height="36" rx="9" fill="#f2e4dd" stroke="#a5745f" stroke-width="1.5"/><text x="704" y="109" font-size="16" fill="#784f3e" font-weight="800" text-anchor="middle">11111 后的 0</text>
+
+</svg>

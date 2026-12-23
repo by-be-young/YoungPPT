@@ -84,3 +84,67 @@
 | art/cidr-match.svg | 最长前缀匹配错例：128.96.40.66 超出 40.0/26 的 0～63 范围，匹配失败后走默认路由 R4 | 《计网理论总复习》网络层最长前缀匹配例题；/26 每块 64 个地址，注意 40.66 的陷阱 |
 | art/cidr-match-network.svg | 132.19.237.5 的最长前缀匹配：匹配 /8、/11 与 /0，/22 不匹配，最长 /11 指向 R2 | 王道考研《计算机网络》第 4 章；逐条按位与后在前缀最长的匹配项转发 |
 | art/distance-link.svg | 距离向量 RIP 只与邻居交换完整路由表，链路状态 OSPF 向全网洪泛 LSP 并建立相同 LSDB 后用 Dijkstra 计算最短路径树 | 同上；RIP 不知道全网拓扑，OSPF 每台路由器拥有相同链路状态数据库 |
+## 页末横幅图解（800 × 170）
+
+以下 58 张横幅由 `.local/make-banner-art.mjs` 按统一莫兰迪色板生成，专用于各页末尾的 `.page-art` 图解条；每张只保留 6–20 个关键文本、字号 14–26px，供横条缩略显示时直接辨认。原始的 800 × 400 详图继续保留给 `figure*` 图解页。
+
+| 文件 | 内容 | 绘制依据 |
+| --- | --- | --- |
+| art/banner-aggregation.svg | 四条 /21 路由第 3 字节二进制找共同前缀，聚合为 35.230.32.0/19 | 王道《计算机网络》第 4 章；共同前缀 001 共 16+3=19 位 |
+| art/banner-aggregation-blocks.svg | 130–137 八个 C 类块按对齐拆成 /23、/22、/23 三块 | 《计网理论总复习》；块大小取 2 的幂且起点对齐 |
+| art/banner-arp.svg | A 广播 ARP 请求、B 单播应答、C 丢弃 | 王道《计算机网络》第 4 章；ARP 请求广播、应答单播 |
+| art/banner-bgp.svg | AS1→AS2→AS3→目的网络的 AS 路径向量 | 同上；BGP 交换完整 AS 序列，按策略选路 |
+| art/banner-bridge.svg | 交换机自学习、查表、转发三步 | 王道《计算机网络》第 3 章；源 MAC 学入端口，查表转发或泛洪 |
+| art/banner-broadband-access.svg | ADSL、HFC、FTTH、以太网接入四类对比 | 王道《计算机网络》第 2 章；电话线、同轴共享、光纤入户、双绞线到楼宇 |
+| art/banner-broadcast-p2p.svg | 广播式共享信道与点对点逐跳转发对比 | 《计网理论总复习》；广播一人发送全体收到，点对点每条链路连一对结点 |
+| art/banner-cidr-match-network.svg | 132.19.237.5 逐条匹配 /8、/11、/22、/0，最长 /11 命中 R2 | 王道《计算机网络》第 4 章；最长前缀匹配，/22 第三字节不含 237 |
+| art/banner-conversions.svg | 数字/模拟数据与数字/模拟信号四种转换关系 | 王道《计算机网络》第 2 章；编码、调制及 PCM、ASK/FSK/QPSK |
+| art/banner-crc.svg | 发送 M 补 r 个 0 → 模 2 除 G → 余数 R → 发送 M 后接 R | 同上；接收端余数为 0 判无差错 |
+| art/banner-csma-ca.svg | CSMA/CD 总线监听冲突检测与 CSMA/CA 无线预约对比 | 王道《计算机网络》第 3 章；无线无法边发边听，用 RTS/CTS 与 ACK |
+| art/banner-cwnd.svg | 慢开始每轮翻倍，达到 ssthresh 后线性增长，超时后 ssthresh 减半并重置 | 王道《计算机网络》第 5 章；ssthresh=8→超时后为 5 |
+| art/banner-dns.svg | 主机→本地 DNS→根→顶级→权限 DNS 的递归与迭代查询 | 王道《计算机网络》第 6 章；本地 DNS 代查，根/顶级给下一站指引 |
+| art/banner-duplex.svg | 单工、半双工、全双工信道方向 | 王道《计算机网络》第 2 章；单工单向，半双工双向不同时，全双工双向同时 |
+| art/banner-email.svg | 发件人 UA→发送方服务器→接收方服务器→收件人 UA，SMTP 推送、POP3/IMAP 拉取 | 王道《计算机网络》第 6 章 |
+| art/banner-encoding.svg | NRZ、RZ、曼彻斯特、差分曼彻斯特波形与判读规则 | 王道《计算机网络》第 2 章；曼彻斯特每位中间必跳变 |
+| art/banner-ethernet-address.svg | 48 位 MAC 地址：24 位 OUI + 24 位序列号，全 1 广播，I/G 位 | 王道《计算机网络》第 3 章 |
+| art/banner-ethernet-frame.svg | 以太网 V2 帧：目的/源 MAC 各 6 B、类型 2 B、数据 46–1500 B、FCS 4 B | 同上；最小帧 64 B，不足 46 B 填充 |
+| art/banner-fiber.svg | 单模光纤直线传播与多模光纤多次反射对比 | 王道《计算机网络》第 2 章；单模纤芯细、多模纤芯粗 |
+| art/banner-fragmentation.svg | 3800 B 数据分 3 片：1400/1400/1000 B，偏移 0/175/350，MF 1/1/0 | 王道《计算机网络》第 4 章；片偏移以 8 B 为单位 |
+| art/banner-framing-four.svg | 字符计数、字符填充、零比特填充、违规编码四类组帧法 | 王道《计算机网络》第 3 章；DLE 转义、每 5 个 1 插 0、违例码作边界 |
+| art/banner-framing.svg | 01111110 标志定界与每 5 个连续 1 插 0 的透明传输 | 同上；接收端删除填充的 0，恢复原比特流 |
+| art/banner-hamming-code.svg | m=4→r=3，7 位海明码按 1、2、4 位放校验位并由三组偶校验定位 | 王道《计算机网络》第 3 章；2^r ≥ m+r+1，信息位 1100 |
+| art/banner-hdlc.svg | HDLC 首尾 01111110 定界、零比特填充与 I/S/U 三类帧 | 同上；控制字段区分信息帧、监督帧、无编号帧 |
+| art/banner-icmp-errors.svg | ICMP 五类差错报告：终点不可达、源点抑制、时间超过、参数问题、改变路由 | 王道《计算机网络》第 4 章；源点抑制已废弃但教材保留 |
+| art/banner-icmp.svg | ICMP 差错报文携带原 IP 首部 + 原数据前 8 B 及四类常见报文 | 同上；用于源点识别与诊断 |
+| art/banner-ip-special-review.svg | 0.0.0.0、255.255.255.255、127/8、私有地址、169.254/16 五类特殊地址速记 | 《计网理论总复习》第 4 章；全 0 作源、全 1 作目的、169.254 为 DHCP 失败地址 |
+| art/banner-ip-special.svg | 六类特殊 IPv4：0.0.0.0、0.x、255.255.255.255、net.0、net.255、127.x | 王道《计算机网络》第 4 章 |
+| art/banner-ipv4-class.svg | A～E 五类地址的首字节前缀、范围、默认前缀与用途 | 同上；A 1–126、B 128–191、C 192–223、D 组播、E 保留 |
+| art/banner-ipv4-fields.svg | IPv4 首部固定前 2 行（每行 32 位）关键字段：版本、首部长度、区分服务、总长度、标识、标志、片偏移 | 同上；首部长度单位 4 B，总长度单位 1 B，固定首部 20 B |
+| art/banner-ipv4-protocols.svg | IPv4 协议字段常见值：ICMP 1、IGMP 2、TCP 6、UDP 17、IPv6 41、OSPF 89 | 同上 |
+| art/banner-ipv6.svg | IPv6 固定首部 40 B、地址 128 位，取消首部检验和、分片交给源主机 | 王道《计算机网络》第 4 章 |
+| art/banner-min-frame.svg | 争用期 2τ 内发送端仍在发送，最短帧长 L_min = R × 2τ | 王道《计算机网络》第 3 章；CSMA/CD 能检测冲突的条件 |
+| art/banner-mobile-ip.svg | 归属代理把归属网络永久地址经隧道转交到外部网络的转交地址 | 王道《计算机网络》第 4 章；永久地址表身份，转交地址表位置 |
+| art/banner-modulation.svg | ASK 调幅、FSK 调频、PSK 调相三种波形 | 王道《计算机网络》第 2 章；幅度、频率、相位分别携带信息 |
+| art/banner-multiplex.svg | FDM 频分、TDM 时分、WDM 波分、CDMA 码分四类复用 | 同上；按频段、时隙、波长、码片划分信道 |
+| art/banner-nat.svg | NAT 转换表两行：内网 IP:端口 ↔ 公网 IP:端口 | 王道《计算机网络》第 4 章；全球 IP 加不同端口区分内网主机 |
+| art/banner-network-router.svg | 源主机→路由器查转发表选出口→目的网络逐跳转发 | 同上；路由选择建表、分组转发查表 |
+| art/banner-osi-roles.svg | OSI 三层关系：同层协议、服务为层间接口、下层向上层提供 | 王道《计算机网络》第 1 章；协议是同级对等实体规则，服务是上下层接口 |
+| art/banner-osi-tcpip.svg | OSI 七层与 TCP/IP 协议栈及各层代表协议 | 同上；应用层 HTTP/DNS/SMTP/POP3/FTP/DHCP，传输层 TCP/UDP，网际 IP/ARP/ICMP/IGMP |
+| art/banner-ospf-area.svg | 区域 1、2 经 ABR 连接骨干区域 0，ASBR 连接其他 AS | 王道《计算机网络》第 4 章；所有非主干区域须与骨干相连 |
+| art/banner-parity.svg | 奇偶校验、CRC 循环冗余、海明码三类差错控制手段对比 | 王道《计算机网络》第 3 章；奇偶只检奇数位错，CRC 检错，海明可纠错 |
+| art/banner-pcm-flow.svg | PCM 三步：采样→量化→编码，模拟信号转数字信号 | 王道《计算机网络》第 2 章 |
+| art/banner-pipeline.svg | 4 个分组经 2 段链路流水线转发，总时延 (4+2−1)T = 5T | 同上；每个单位 T 为一个分组发送时延 |
+| art/banner-ppp.svg | PPP 帧：7E 标志、FF 地址、03 控制、2 B 协议、信息、FCS、7E 标志 | 王道《计算机网络》第 3 章；首尾 7E，异步字节填充保透明传输 |
+| art/banner-rate-relation.svg | 4 进制码元映射 2 bit，R_b = R_B × log₂M | 王道《计算机网络》第 2 章；码元速率与信息速率换算 |
+| art/banner-rip.svg | RIP 以跳数为距离，最大 15，16 表示不可达，慢收敛逐轮加 1 | 王道《计算机网络》第 4 章；每轮与邻居交换整张距离向量表 |
+| art/banner-router-ports.svg | 路由器输入端口→交换结构→输出端口，队列溢出导致丢包 | 同上；输入查表、交换、输出排队封装发送 |
+| art/banner-routing-compare.svg | AS 内部运行 RIP/OSPF，AS 之间运行 BGP：RIP 用 UDP 520、OSPF IP 协议号 89、BGP 用 TCP 179 | 王道《计算机网络》第 4 章；内部网关协议与外部网关协议的分工 |
+| art/banner-routing-encap.svg | 三种路由协议的封装：RIP 报文装 UDP 520 再进 IP，OSPF 报文直接装进 IP（协议号 89），BGP 报文装 TCP 179 再进 IP | 同上；路由协议本身也是网络层或应用层报文，需经下层封装 |
+| art/banner-serial-parallel.svg | 串行 1 条信道逐位发送与并行 8 条信道同一拍发送 | 王道《计算机网络》第 2 章；串行按时间展开，并行按空间展开 |
+| art/banner-sliding-window.svg | 滑动窗口：已发送已确认、已发送未确认、还可发送三段 | 王道《计算机网络》第 3 章；窗口随 ACK 向右滑动 |
+| art/banner-subnet-mask.svg | 202.168.12.72/26 与掩码按位与得到网络地址 .64，广播 .127，可用 62 台 | 王道《计算机网络》第 4 章；子网划分与主机数计算 |
+| art/banner-switching-band.svg | 电路交换、报文交换、分组交换的时延与流水线对比 | 王道《计算机网络》第 2 章；分组交换按流水线并行转发，时延小、利用率高 |
+| art/banner-sync-async.svg | 同步传输统一时钟成块发送与异步传输按字符起止位成帧对比 | 同上；同步靠共用时钟，异步靠起始位与停止位 |
+| art/banner-tcp-seq-window.svg | TCP 按字节编号的发送窗口：已确认、已发送未确认、窗内还可发送 | 王道《计算机网络》第 5 章；确认号为期望收到的下一字节 |
+| art/banner-vlan.svg | 802.1Q VLAN 标签 4 B 插入源 MAC 后，包含 TPID 0x8100、PRI、CFI/DEI、VID 12 位 | 王道《计算机网络》第 3 章；VID 1–4094，带标签帧最长 1522 B |
+| art/banner-window-size.svg | GBN 与 SR 序号空间与窗口上限：GBN W_T ≤ 2^n−1，SR W_T+W_R ≤ 2^n | 同上；n=3 时 GBN 最大窗口 7，SR 收发窗口最大各 4 |

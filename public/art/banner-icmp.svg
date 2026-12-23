@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<text x="24" y="28" font-size="18" fill="#2c3835" font-weight="800" text-anchor="start">ICMP 差错报文体：原 IP 首部 + 原数据前 8 B</text>
+<rect x="24" y="42" width="320" height="44" rx="9" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="184" y="70" font-size="18" fill="#40566b" font-weight="800" text-anchor="middle">原 IP 首部</text>
+<rect x="350" y="42" width="190" height="44" rx="9" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="445" y="70" font-size="18" fill="#3d594d" font-weight="800" text-anchor="middle">原数据前 8 B</text>
+<rect x="546" y="42" width="230" height="44" rx="9" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/><text x="661" y="70" font-size="15" fill="#755f37" font-weight="800" text-anchor="middle">用于源点识别与诊断</text>
+<rect x="18" y="104" width="180" height="44" rx="9" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="108" y="131" font-size="15" fill="#2c3835" font-weight="800" text-anchor="middle">终点不可达</text><rect x="212" y="104" width="180" height="44" rx="9" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="302" y="131" font-size="15" fill="#2c3835" font-weight="800" text-anchor="middle">时间超过（TTL=0）</text><rect x="406" y="104" width="180" height="44" rx="9" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="496" y="131" font-size="15" fill="#2c3835" font-weight="800" text-anchor="middle">参数问题</text><rect x="600" y="104" width="180" height="44" rx="9" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="690" y="131" font-size="15" fill="#2c3835" font-weight="800" text-anchor="middle">改变路由（重定向）</text>
+
+</svg>

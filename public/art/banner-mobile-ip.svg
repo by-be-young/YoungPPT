@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<text x="139" y="28" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">归属网络</text>
+<text x="661" y="28" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">外部网络</text>
+<rect x="24" y="38" width="230" height="100" rx="12" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="139" y="70" font-size="19" fill="#3d594d" font-weight="800" text-anchor="middle">归属代理</text><text x="139" y="94" font-size="13" fill="#3d594d" font-weight="700" text-anchor="middle">绑定：永久地址 ↔ 转交地址</text><text x="139" y="120" font-size="15" fill="#3d594d" font-weight="800" text-anchor="middle">永久地址 = 身份</text>
+<rect x="546" y="38" width="230" height="100" rx="12" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="661" y="68" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">外部代理 + 移动结点</text><text x="661" y="94" font-size="15" fill="#40566b" font-weight="800" text-anchor="middle">转交地址 = 当前位置</text><text x="661" y="120" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">外部代理转发</text>
+<path d="M258,84 L542,84" fill="none" stroke="#a5745f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 5" marker-end="url(#a-clay)"/><text x="400" y="72" font-size="16" fill="#784f3e" font-weight="800" text-anchor="middle">归属代理 → 转交地址（隧道）</text>
+
+</svg>

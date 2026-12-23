@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="14" y="14" width="185" height="5" rx="2.5" fill="#617b94" opacity=".85"/><text x="106.5" y="44" font-size="17" fill="#617b94" font-weight="800" text-anchor="middle">字符计数法</text><text x="106.5" y="73" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">计数字段 + 数据</text>
+<text x="106" y="94" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">5  A B C D E</text><text x="106" y="122" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">出错即失步</text>
+<rect x="209" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="209" y="14" width="185" height="5" rx="2.5" fill="#a5884f" opacity=".85"/><text x="301.5" y="44" font-size="17" fill="#a5884f" font-weight="800" text-anchor="middle">字符填充法</text><text x="301.5" y="73" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">DLE 转义</text>
+<text x="301" y="94" font-size="15" fill="#755f37" font-weight="800" text-anchor="middle">DLE → DLE DLE</text><text x="301" y="122" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">STX / ETX 定界</text>
+<rect x="404" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="404" y="14" width="185" height="5" rx="2.5" fill="#5c7f70" opacity=".85"/><text x="496.5" y="44" font-size="17" fill="#5c7f70" font-weight="800" text-anchor="middle">零比特填充</text><text x="496.5" y="73" font-size="15" fill="#66736e" font-weight="600" text-anchor="middle">11111 → 111110</text>
+<text x="496" y="94" font-size="15" fill="#3d594d" font-weight="800" text-anchor="middle">连续 5 个 1 插 0</text><text x="496" y="122" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">适合任意比特流</text>
+<rect x="599" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="599" y="14" width="185" height="5" rx="2.5" fill="#7f6e91" opacity=".85"/><text x="691.5" y="44" font-size="17" fill="#7f6e91" font-weight="800" text-anchor="middle">违规编码法</text><text x="691.5" y="73" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">物理层编码违例</text>
+<text x="691" y="94" font-size="15" fill="#574867" font-weight="800" text-anchor="middle">故意违规码作边界</text><text x="691" y="122" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">如曼彻斯特缺跳变</text>
+
+</svg>

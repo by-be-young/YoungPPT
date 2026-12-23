@@ -474,7 +474,7 @@
 .canvas .end p{max-width:990px;font-size:25px;line-height:1.72;background:rgba(255,255,255,.14);padding:22px 28px;border-radius:0 20px 20px 0;border-left:5px solid rgba(255,255,255,.85)}
 
 /* 页末可选图解条：为没有插图位的母版补充适配当页的图解或实拍 */
-.canvas>section:has(>.page-art){padding-bottom:176px}
+.canvas>section:has(>.page-art){padding-bottom:194px}
 .canvas .terms:has(>.page-art){padding-top:38px}
 .canvas .terms:has(>.page-art) h1{margin-bottom:10px}
 .canvas .terms:has(>.page-art) .foot{margin-top:8px;padding:9px 16px 9px 42px;line-height:1.48}
@@ -496,6 +496,8 @@
 .canvas .mind:has(>.page-art){padding-top:40px}
 .canvas .mind:has(>.page-art) h1{margin-bottom:8px}
 .canvas .mind:has(>.page-art) .tree{margin-top:8px}
+.canvas .mind.four:has(>.page-art) .tree>div{gap:10px}
+.canvas .mind.four:has(>.page-art) .tree p{min-height:64px;padding:10px 20px;font-size:21px}
 .canvas .term:has(>.page-art){padding-top:34px;row-gap:10px}
 .canvas .term:has(>.page-art) .def,.canvas .term:has(>.page-art) .plain{padding:16px 22px}
 .canvas .term:has(>.page-art) .eg{padding:10px 22px}
@@ -503,41 +505,41 @@
 .canvas .process.two:has(>.page-art) .flow{margin:44px 0 30px}
 .canvas .process.five:has(>.page-art) .flow{margin:32px 0 24px}
 .canvas .process.six:has(>.page-art) .flow{margin:34px 0 26px}
-.canvas .formula:has(>.page-art){padding-top:34px;row-gap:10px}
+.canvas .formula:has(>.page-art){padding-top:30px;row-gap:8px}
 .canvas .formula:has(>.page-art) h1{margin:2px 0 4px}
 .canvas .formula:has(>.page-art) .eq{min-height:132px;padding:12px 16px}
 .canvas .formula:has(>.page-art) .vars{gap:6px}
 .canvas .formula:has(>.page-art) .vars li{min-height:38px;padding:6px 12px;line-height:1.38}
 .canvas .formula:has(>.page-art) .vars li b{min-width:68px;padding:4px 8px;font-size:21px}
-.canvas .formula:has(>.page-art) .plain{padding:9px 16px;line-height:1.48}
-.canvas .formula:has(>.page-art) footer{padding:6px 14px;line-height:1.42}
+.canvas .formula:has(>.page-art) .plain{padding:8px 16px;line-height:1.46}
+.canvas .formula:has(>.page-art) footer{padding:5px 14px;line-height:1.4}
 .canvas .comparison:has(>.page-art){padding-top:42px}
 .canvas .comparison:has(>.page-art) h1{margin:4px 0 10px}
 .canvas .comparison:has(>.page-art) table{margin:4px 0 10px}
 .canvas .comparison:has(>.page-art) :is(th,td){padding-top:8px;padding-bottom:8px}
-.canvas .comparison:has(>.page-art)>p{padding:9px 16px;line-height:1.45;margin-bottom:0}
-.canvas .comparison.rows-4:has(>.page-art) :is(th,td){padding-top:6px;padding-bottom:6px}
-.canvas .example:has(>.page-art),.canvas .practice:has(>.page-art){padding-top:32px}
-.canvas .example:has(>.page-art) h1,.canvas .practice:has(>.page-art) h1{margin:4px 0 8px;font-size:40px}
-.canvas .example:has(>.page-art) .quiz,.canvas .practice:has(>.page-art) .quiz{padding:10px 18px;margin-bottom:8px;line-height:1.5}
-.canvas .example:has(>.page-art) li,.canvas .practice:has(>.page-art) li{padding:6px 12px;line-height:1.46}
-.canvas .example:has(>.page-art) footer{padding:6px 16px;margin-top:2px;line-height:1.45}
+.canvas .comparison:has(>.page-art)>p{padding:7px 16px;line-height:1.42;margin-bottom:0}
+.canvas .comparison.rows-4:has(>.page-art) :is(th,td){padding-top:5px;padding-bottom:5px}
+.canvas .example:has(>.page-art),.canvas .practice:has(>.page-art){padding-top:26px}
+.canvas .example:has(>.page-art) h1,.canvas .practice:has(>.page-art) h1{margin:2px 0 6px;font-size:40px}
+.canvas .example:has(>.page-art) .quiz,.canvas .practice:has(>.page-art) .quiz{padding:9px 16px;margin-bottom:6px;line-height:1.48}
+.canvas .example:has(>.page-art) li,.canvas .practice:has(>.page-art) li{padding:5px 12px;line-height:1.44}
+.canvas .example:has(>.page-art) footer{padding:5px 14px;margin-top:2px;line-height:1.42}
 .canvas .page-art{
-  position:absolute;left:76px;right:76px;bottom:22px;height:136px;margin:0;z-index:2;
-  display:flex;align-items:stretch;gap:16px;padding:9px 14px 9px 10px;overflow:hidden;
+  position:absolute;left:76px;right:76px;bottom:18px;height:158px;margin:0;z-index:2;
+  display:flex;align-items:stretch;gap:14px;padding:9px 14px 9px 10px;overflow:hidden;
   background:linear-gradient(105deg,#fff 0%,var(--accent-tint) 100%);
   border:1px solid var(--accent-soft);border-radius:16px;box-shadow:0 12px 26px rgba(40,52,48,.09);
 }
 .canvas .page-art img{
-  width:47%;height:100%;flex-shrink:0;object-fit:contain;border-radius:10px;
+  width:62%;height:100%;flex-shrink:0;object-fit:contain;border-radius:10px;
   background:rgba(255,255,255,.78);border:1px solid rgba(44,56,53,.06);
 }
 .canvas .page-art img[src$=".jpg"],.canvas .page-art img[src$=".jpeg"],.canvas .page-art img[src$=".webp"],.canvas .page-art img[src$=".png"]{
-  width:39%;object-fit:cover;filter:saturate(.78) contrast(1.02);
+  width:36%;object-fit:cover;filter:saturate(.78) contrast(1.02);
 }
 .canvas .page-art figcaption{
   flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:2px 4px 2px 0;
-  font-size:19px;line-height:1.52;font-weight:500;color:#34403c;
+  font-size:18px;line-height:1.5;font-weight:500;color:#34403c;
 }
 .canvas .page-art figcaption:before{
   content:"图示";flex-shrink:0;align-self:flex-start;margin-top:4px;padding:4px 8px 5px;

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<text x="24" y="22" font-size="17" fill="#2c3835" font-weight="800" text-anchor="start">ICMP 差错报告：五种类型</text>
+<rect x="24" y="32" width="752" height="24" rx="6" fill="#fff" stroke="none" stroke-width="1.5"/><text x="40" y="49" font-size="15" fill="#2c3835" font-weight="800" text-anchor="start">01 终点不可达</text><text x="222" y="49" font-size="15" fill="#66736e" font-weight="600" text-anchor="start">路由器或主机无法交付</text><rect x="24" y="59" width="752" height="24" rx="6" fill="#e2e9f0" stroke="none" stroke-width="1.5"/><text x="40" y="76" font-size="15" fill="#784f3e" font-weight="800" text-anchor="start">02 源点抑制</text><text x="222" y="76" font-size="15" fill="#66736e" font-weight="600" text-anchor="start">拥塞时通知源点减速（现已不用，考试仍按教材）</text><rect x="24" y="86" width="752" height="24" rx="6" fill="#fff" stroke="none" stroke-width="1.5"/><text x="40" y="103" font-size="15" fill="#2c3835" font-weight="800" text-anchor="start">03 时间超过</text><text x="222" y="103" font-size="15" fill="#66736e" font-weight="600" text-anchor="start">TTL 减到 0，或分片未按时到齐</text><rect x="24" y="113" width="752" height="24" rx="6" fill="#e2e9f0" stroke="none" stroke-width="1.5"/><text x="40" y="130" font-size="15" fill="#2c3835" font-weight="800" text-anchor="start">04 参数问题</text><text x="222" y="130" font-size="15" fill="#66736e" font-weight="600" text-anchor="start">首部字段有误或取值非法</text><rect x="24" y="140" width="752" height="24" rx="6" fill="#fff" stroke="none" stroke-width="1.5"/><text x="40" y="157" font-size="15" fill="#2c3835" font-weight="800" text-anchor="start">05 改变路由</text><text x="222" y="157" font-size="15" fill="#66736e" font-weight="600" text-anchor="start">通知主机改走更好的路由</text>
+
+</svg>

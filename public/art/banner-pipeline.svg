@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<text x="22" y="38" font-size="18" fill="#2c3835" font-weight="800" text-anchor="start">4 个分组 · 2 段链路</text>
+<text x="778" y="38" font-size="15" fill="#66736e" font-weight="600" text-anchor="end">每个单位 = T（一个分组发送时延）</text>
+<rect x="22" y="54" width="92" height="36" rx="8" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="68" y="79" font-size="17" fill="#3d594d" font-weight="800" text-anchor="middle">链路 1</text>
+<rect x="130" y="54" width="78" height="36" rx="8" fill="#5c7f70" stroke="#5c7f70" stroke-width="1.5"/><text x="169" y="79" font-size="17" fill="#fff" font-weight="800" text-anchor="middle">P1</text><rect x="214" y="54" width="78" height="36" rx="8" fill="#5c7f70" stroke="#5c7f70" stroke-width="1.5"/><text x="253" y="79" font-size="17" fill="#fff" font-weight="800" text-anchor="middle">P2</text><rect x="298" y="54" width="78" height="36" rx="8" fill="#5c7f70" stroke="#5c7f70" stroke-width="1.5"/><text x="337" y="79" font-size="17" fill="#fff" font-weight="800" text-anchor="middle">P3</text><rect x="382" y="54" width="78" height="36" rx="8" fill="#5c7f70" stroke="#5c7f70" stroke-width="1.5"/><text x="421" y="79" font-size="17" fill="#fff" font-weight="800" text-anchor="middle">P4</text>
+<rect x="22" y="102" width="92" height="36" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="68" y="127" font-size="17" fill="#40566b" font-weight="800" text-anchor="middle">链路 2</text>
+<rect x="214" y="102" width="78" height="36" rx="8" fill="#617b94" stroke="#617b94" stroke-width="1.5"/><text x="253" y="127" font-size="17" fill="#fff" font-weight="800" text-anchor="middle">P1</text><rect x="298" y="102" width="78" height="36" rx="8" fill="#617b94" stroke="#617b94" stroke-width="1.5"/><text x="337" y="127" font-size="17" fill="#fff" font-weight="800" text-anchor="middle">P2</text><rect x="382" y="102" width="78" height="36" rx="8" fill="#617b94" stroke="#617b94" stroke-width="1.5"/><text x="421" y="127" font-size="17" fill="#fff" font-weight="800" text-anchor="middle">P3</text><rect x="466" y="102" width="78" height="36" rx="8" fill="#617b94" stroke="#617b94" stroke-width="1.5"/><text x="505" y="127" font-size="17" fill="#fff" font-weight="800" text-anchor="middle">P4</text>
+<text x="400" y="160" font-size="19" fill="#784f3e" font-weight="800" text-anchor="middle">总时延 =（4 + 2 − 1）T = 5T</text>
+
+</svg>

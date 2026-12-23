@@ -4,5 +4,5 @@
   <p class="def" data-step="2" data-anim="left"><b>规范定义</b>RIP 的距离是“跳数”：从一路由器到直接连接的网络距离为 [[1]]，每经过一个路由器跳数加 1；允许的最大距离为 ==15==，距离 16 表示((不可达))。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>跳数就是“要经过几个路由器”；直连的网络算 1 跳，超过 15 跳就认为太远，干脆当作到不了。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>RIP 路由表每项包含目的网络、距离与下一跳；“直接交付”表示直连网络；16 跳是((不可达))的标记，不是 16 个路由器。</p>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/network-rip-slow.svg" alt="RIP 慢收敛中距离逐轮升到 16"><figcaption>RIP 以跳数计距离，最大 15；达到 16 即不可达，慢收敛中距离会逐轮上升</figcaption></figure>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-rip.svg" alt="RIP 慢收敛中距离逐轮升到 16"><figcaption>RIP 以跳数计距离，最大 15；达到 16 即不可达，慢收敛中距离会逐轮上升</figcaption></figure>
 </section>

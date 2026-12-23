@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="14" y="14" width="185" height="5" rx="2.5" fill="#617b94" opacity=".85"/><text x="106.5" y="44" font-size="19" fill="#617b94" font-weight="800" text-anchor="middle">ADSL</text><text x="106.5" y="75" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">电话线 + 分离器</text>
+<text x="106" y="96" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">独享铜线</text><text x="106" y="124" font-size="13" fill="#66736e" font-weight="600" text-anchor="middle">利用现有电话线</text>
+<rect x="209" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="209" y="14" width="185" height="5" rx="2.5" fill="#a5884f" opacity=".85"/><text x="301.5" y="44" font-size="19" fill="#a5884f" font-weight="800" text-anchor="middle">HFC</text><text x="301.5" y="75" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">光纤到小区 + 同轴</text>
+<text x="301" y="96" font-size="16" fill="#755f37" font-weight="800" text-anchor="middle">共享同轴段</text><text x="301" y="124" font-size="13" fill="#66736e" font-weight="600" text-anchor="middle">同轴入户</text>
+<rect x="404" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="404" y="14" width="185" height="5" rx="2.5" fill="#5c7f70" opacity=".85"/><text x="496.5" y="44" font-size="19" fill="#5c7f70" font-weight="800" text-anchor="middle">FTTH</text><text x="496.5" y="75" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">光纤直接入户</text>
+<text x="496" y="96" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">带宽最高</text><text x="496" y="124" font-size="13" fill="#66736e" font-weight="600" text-anchor="middle">ONU 在用户端</text>
+<rect x="599" y="14" width="185" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="599" y="14" width="185" height="5" rx="2.5" fill="#7f6e91" opacity=".85"/><text x="691.5" y="44" font-size="17" fill="#7f6e91" font-weight="800" text-anchor="middle">以太网接入</text><text x="691.5" y="75" font-size="13" fill="#66736e" font-weight="600" text-anchor="middle">双绞线到楼宇交换机</text>
+<text x="691" y="96" font-size="15" fill="#574867" font-weight="800" text-anchor="middle">小区带宽共享</text><text x="691" y="124" font-size="13" fill="#66736e" font-weight="600" text-anchor="middle">城中村 / 小区常见</text>
+
+</svg>

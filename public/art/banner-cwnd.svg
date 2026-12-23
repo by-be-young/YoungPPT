@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<text x="24" y="22" font-size="16" fill="#2c3835" font-weight="800" text-anchor="start">慢开始：每轮翻倍 → 门限后每轮 +1</text>
+<line x1="64" y1="138" x2="760" y2="138" stroke="#66736e" stroke-width="1.6" stroke-linecap="round"/><line x1="64" y1="138" x2="64" y2="30" stroke="#66736e" stroke-width="1.6" stroke-linecap="round"/>
+<line x1="64" y1="128" x2="748" y2="128" stroke="#dcd8ce" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/><text x="54" y="133" font-size="13" fill="#66736e" font-weight="700" text-anchor="end">1</text><line x1="64" y1="88" x2="748" y2="88" stroke="#dcd8ce" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/><text x="54" y="93" font-size="13" fill="#66736e" font-weight="700" text-anchor="end">5</text><line x1="64" y1="58" x2="748" y2="58" stroke="#dcd8ce" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/><text x="54" y="63" font-size="13" fill="#66736e" font-weight="700" text-anchor="end">8</text><line x1="64" y1="38" x2="748" y2="38" stroke="#dcd8ce" stroke-width="1" stroke-dasharray="3 4" stroke-linecap="round"/><text x="54" y="43" font-size="13" fill="#66736e" font-weight="700" text-anchor="end">10</text>
+<line x1="64" y1="58" x2="372" y2="58" stroke="#a5884f" stroke-width="1.6" stroke-dasharray="6 4" stroke-linecap="round"/><line x1="386" y1="88" x2="752" y2="88" stroke="#a5884f" stroke-width="1.6" stroke-dasharray="6 4" stroke-linecap="round"/>
+<text x="214" y="48" font-size="14" fill="#755f37" font-weight="700" text-anchor="middle">ssthresh = 8</text><text x="566" y="72" font-size="14" fill="#755f37" font-weight="700" text-anchor="middle">ssthresh = 5</text>
+<path d="M76,128 L136,118 L196,108 L256,58 L316,48 L376,38" fill="none" stroke="#5c7f70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M436,128 L496,118 L556,98 L616,88 L676,78 L736,68" fill="none" stroke="#617b94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<line x1="376" y1="38" x2="410" y2="128" stroke="#a5745f" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#a-clay)" stroke-linecap="round"/><text x="398" y="32" font-size="15" fill="#784f3e" font-weight="800" text-anchor="middle">超时</text>
+<circle cx="76" cy="128" r="4" fill="#5c7f70" stroke="#fff" stroke-width="1.5"/><circle cx="136" cy="118" r="4" fill="#5c7f70" stroke="#fff" stroke-width="1.5"/><circle cx="196" cy="98" r="4" fill="#5c7f70" stroke="#fff" stroke-width="1.5"/><circle cx="256" cy="58" r="4" fill="#5c7f70" stroke="#fff" stroke-width="1.5"/><circle cx="316" cy="48" r="4" fill="#5c7f70" stroke="#fff" stroke-width="1.5"/><circle cx="376" cy="38" r="4" fill="#5c7f70" stroke="#fff" stroke-width="1.5"/><circle cx="436" cy="128" r="4" fill="#617b94" stroke="#fff" stroke-width="1.5"/><circle cx="496" cy="118" r="4" fill="#617b94" stroke="#fff" stroke-width="1.5"/><circle cx="556" cy="98" r="4" fill="#617b94" stroke="#fff" stroke-width="1.5"/><circle cx="616" cy="88" r="4" fill="#617b94" stroke="#fff" stroke-width="1.5"/><circle cx="676" cy="78" r="4" fill="#617b94" stroke="#fff" stroke-width="1.5"/><circle cx="736" cy="68" r="4" fill="#617b94" stroke="#fff" stroke-width="1.5"/>
+<text x="76" y="156" font-size="13" fill="#66736e" font-weight="700" text-anchor="middle">1</text><text x="256" y="156" font-size="13" fill="#66736e" font-weight="700" text-anchor="middle">4</text><text x="376" y="156" font-size="13" fill="#66736e" font-weight="700" text-anchor="middle">6</text><text x="436" y="156" font-size="13" fill="#66736e" font-weight="700" text-anchor="middle">7</text><text x="556" y="156" font-size="13" fill="#66736e" font-weight="700" text-anchor="middle">9</text><text x="736" y="156" font-size="13" fill="#66736e" font-weight="700" text-anchor="middle">12</text>
+<text x="746" y="156" font-size="13" fill="#66736e" font-weight="700" text-anchor="end">轮次</text>
+
+</svg>

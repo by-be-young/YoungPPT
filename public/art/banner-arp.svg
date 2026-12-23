@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="18" y="104" width="764" height="6" rx="3" fill="#dcd8ce" stroke="#dcd8ce" stroke-width="1.5"/>
+<circle cx="82" cy="68" r="24" fill="#e2e9f0" stroke="#617b94" stroke-width="2"/><text x="82" y="75" font-size="20" fill="#40566b" font-weight="800" text-anchor="middle">A</text>
+<circle cx="404" cy="68" r="24" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2"/><text x="404" y="75" font-size="20" fill="#3d594d" font-weight="800" text-anchor="middle">B</text>
+<circle cx="716" cy="68" r="24" fill="#f1e9d9" stroke="#a5884f" stroke-width="2"/><text x="716" y="75" font-size="20" fill="#755f37" font-weight="800" text-anchor="middle">C</text>
+<path d="M108,58 C200,20 330,24 378,52" fill="none" stroke="#617b94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-blue)"/><text x="244" y="32" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">① 广播请求：B 的 IP 对应哪个 MAC？</text>
+<path d="M378,84 C340,106 160,106 110,80" fill="none" stroke="#5c7f70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-sage)"/><text x="244" y="126" font-size="16" fill="#3d594d" font-weight="800" text-anchor="middle">② B 单播应答自己的 MAC；其他主机丢弃</text>
+<text x="24" y="158" font-size="15" fill="#66736e" font-weight="700" text-anchor="start">请求含发送方 IP 与 MAC；A 收到后写入 ARP 缓存</text>
+
+</svg>

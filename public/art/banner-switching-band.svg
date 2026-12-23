@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="244" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="136" y="40" font-size="19" fill="#40566b" font-weight="800" text-anchor="middle">电路交换</text>
+<rect x="34" y="56" width="204" height="24" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="136" y="73" font-size="15" fill="#40566b" font-weight="800" text-anchor="middle">先建立连接</text>
+<rect x="34" y="88" width="204" height="24" rx="8" fill="#617b94" stroke="#617b94" stroke-width="1.5"/><text x="136" y="105" font-size="15" fill="#fff" font-weight="800" text-anchor="middle">独占整条链路</text>
+<text x="136" y="138" font-size="15" fill="#66736e" font-weight="700" text-anchor="middle">时延小 · 利用率低</text>
+<rect x="278" y="14" width="244" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="400" y="40" font-size="19" fill="#755f37" font-weight="800" text-anchor="middle">报文交换</text>
+<rect x="300" y="56" width="196" height="26" rx="8" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/><text x="398" y="74" font-size="15" fill="#755f37" font-weight="800" text-anchor="middle">整段报文存储转发</text>
+<rect x="300" y="92" width="196" height="26" rx="8" fill="#fff" stroke="#a5884f" stroke-width="1.5" stroke-dasharray="5 4"/><text x="398" y="110" font-size="14" fill="#66736e" font-weight="700" text-anchor="middle">逐跳整段转发 → 时延大</text>
+<text x="400" y="140" font-size="15" fill="#66736e" font-weight="700" text-anchor="middle">不需独占 · 突发性好</text>
+<rect x="542" y="14" width="244" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><text x="664" y="40" font-size="19" fill="#3d594d" font-weight="800" text-anchor="middle">分组交换</text>
+<rect x="562" y="56" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="674" y="56" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="562" y="94" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="674" y="94" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="596" y="56" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="708" y="56" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="596" y="94" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="708" y="94" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="630" y="56" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="742" y="56" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="630" y="94" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><rect x="742" y="94" width="28" height="24" rx="6" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/>
+<path d="M664,68 L674,68" fill="none" stroke="#5c7f70" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-sage)"/><text x="664" y="140" font-size="15" fill="#66736e" font-weight="700" text-anchor="middle">时延小 · 利用率高</text>
+
+</svg>

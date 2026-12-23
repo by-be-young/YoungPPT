@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="26" y="16" width="340" height="40" rx="9" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="196" y="42" font-size="18" fill="#40566b" font-weight="800" text-anchor="middle">第 n+1 层</text>
+<rect x="26" y="76" width="340" height="40" rx="9" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="104" y="102" font-size="18" fill="#3d594d" font-weight="800" text-anchor="middle">第 n 层</text><rect x="198" y="84" width="142" height="26" rx="13" fill="#fff" stroke="#5c7f70" stroke-width="1.5"/><text x="269" y="102" font-size="13" fill="#3d594d" font-weight="700" text-anchor="middle">同层协议</text>
+<rect x="26" y="136" width="340" height="28" rx="9" fill="#f2e4dd" stroke="#a5745f" stroke-width="1.5"/><text x="196" y="156" font-size="16" fill="#784f3e" font-weight="800" text-anchor="middle">第 n−1 层</text>
+<path d="M382,96 L382,60" fill="none" stroke="#7f6e91" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-mauve)"/><path d="M382,100 L382,136" fill="none" stroke="#7f6e91" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-mauve)"/>
+<text x="400" y="84" font-size="14" fill="#574867" font-weight="700" text-anchor="start">下层向上层</text>
+<rect x="516" y="22" width="260" height="58" rx="10" fill="#fff" stroke="#7f6e91" stroke-width="1.5"/><text x="646" y="45" font-size="17" fill="#574867" font-weight="800" text-anchor="middle">协议：同层规则</text><text x="646" y="67" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">对等实体间如何通信</text>
+<rect x="516" y="94" width="260" height="58" rx="10" fill="#fff" stroke="#7f6e91" stroke-width="1.5"/><text x="646" y="117" font-size="17" fill="#574867" font-weight="800" text-anchor="middle">服务：层间接口</text><text x="646" y="139" font-size="14" fill="#66736e" font-weight="600" text-anchor="middle">下层为相邻上层提供</text>
+
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="24" y="18" width="752" height="26" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="400" y="37" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">原数据 3800 B（首部 20 B 另计；总长 3820 B）</text>
+<rect x="24" y="56" width="746" height="30" rx="8" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="40" y="77" font-size="16" fill="#3d594d" font-weight="800" text-anchor="start">片 1：1400 B  ｜  片偏移 0  ｜  MF=1</text>
+<rect x="24" y="96" width="746" height="30" rx="8" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="40" y="117" font-size="16" fill="#3d594d" font-weight="800" text-anchor="start">片 2：1400 B  ｜  片偏移 175  ｜  MF=1</text>
+<rect x="24" y="136" width="536" height="30" rx="8" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/><text x="40" y="157" font-size="16" fill="#755f37" font-weight="800" text-anchor="start">片 3：1000 B  ｜  片偏移 350  ｜  MF=0</text>
+<text x="778" y="158" font-size="14" fill="#66736e" font-weight="700" text-anchor="end">每片 20 B 首部，数据按 8 B 对齐</text>
+
+</svg>

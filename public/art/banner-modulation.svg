@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="244" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="14" y="14" width="244" height="5" rx="2.5" fill="#617b94" opacity=".85"/><text x="136" y="46" font-size="19" fill="#617b94" font-weight="800" text-anchor="middle">ASK · 调幅</text><path d="M40,94 C56,94 58,66 76,66 C92,66 96,94 112,94 C128,94 132,78 150,78 C166,78 170,94 186,94 C202,94 206,62 224,62 C238,62 242,94 244,94" fill="none" stroke="#617b94" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="136" y="144" font-size="16" fill="#66736e" font-weight="600" text-anchor="middle">幅度高低变化</text>
+<rect x="278" y="14" width="244" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="278" y="14" width="244" height="5" rx="2.5" fill="#5c7f70" opacity=".85"/><text x="400" y="46" font-size="19" fill="#5c7f70" font-weight="800" text-anchor="middle">FSK · 调频</text><path d="M302,94 C310,94 312,72 322,72 C332,72 334,94 344,94 C352,94 354,76 366,76 C378,76 380,94 390,94 C398,94 400,64 414,64 C428,64 430,94 440,94 C448,94 450,70 466,70 C482,70 484,94 500,94" fill="none" stroke="#5c7f70" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="400" y="144" font-size="16" fill="#66736e" font-weight="600" text-anchor="middle">频率疏密变化</text>
+<rect x="542" y="14" width="244" height="142" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.5"/><rect x="542" y="14" width="244" height="5" rx="2.5" fill="#a5745f" opacity=".85"/><text x="664" y="46" font-size="19" fill="#a5745f" font-weight="800" text-anchor="middle">PSK · 调相</text><path d="M566,94 C578,66 592,66 600,94 C608,122 622,122 628,94 C642,60 658,60 666,94 C674,122 688,122 696,94 C708,70 722,70 730,94 C738,112 750,112 758,94" fill="none" stroke="#a5745f" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><text x="664" y="144" font-size="16" fill="#66736e" font-weight="600" text-anchor="middle">相位翻转表示 0/1</text>
+
+</svg>

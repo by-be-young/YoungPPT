@@ -8,5 +8,5 @@
     <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>12 轮 cwnd 依次为 [[1、2、4、8、9、10、1、2、4、5、6、7]]（单位：报文段）。</span></li>
   </ol>
   <footer data-step="5" data-anim="up"><strong>易错点</strong><span>分段数：慢开始 4 轮 + 拥塞避免 2 轮 + 慢开始 3 轮 + 拥塞避免 3 轮 = 12 轮。__翻倍到 8 恰好等于门限__，那一轮仍算慢开始；((超时后的门限是 10 ÷ 2 = 5))，不是 4。</span></footer>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/cwnd-curve.svg" alt="慢开始、拥塞避免与超时重置曲线"><figcaption>超时后 ssthresh 减半、cwnd 重置为 1，再慢开始直到 ssthresh 后转拥塞避免</figcaption></figure>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-cwnd.svg" alt="慢开始、拥塞避免与超时重置曲线"><figcaption>超时后 ssthresh 减半、cwnd 重置为 1，再慢开始直到 ssthresh 后转拥塞避免</figcaption></figure>
 </section>

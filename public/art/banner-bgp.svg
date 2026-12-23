@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="a-sage" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="a-blue" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="a-clay" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="a-mauve" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="a-ochre" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+<marker id="a-rose" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a8616b"/></marker>
+<marker id="a-teal" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4d7579"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+
+<text x="24" y="30" font-size="18" fill="#2c3835" font-weight="800" text-anchor="start">BGP 路径向量：通告到达目的网络的完整 AS 序列</text>
+<rect x="44" y="54" width="140" height="54" rx="12" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/><text x="114" y="88" font-size="21" fill="#40566b" font-weight="800" text-anchor="middle">AS1</text><rect x="240" y="54" width="140" height="54" rx="12" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/><text x="310" y="88" font-size="21" fill="#3d594d" font-weight="800" text-anchor="middle">AS2</text><rect x="436" y="54" width="140" height="54" rx="12" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/><text x="506" y="88" font-size="21" fill="#755f37" font-weight="800" text-anchor="middle">AS3</text>
+<path d="M188,81 L232,81" fill="none" stroke="#617b94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-blue)"/><path d="M384,81 L428,81" fill="none" stroke="#5c7f70" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-sage)"/><path d="M580,81 L624,81" fill="none" stroke="#a5884f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#a-ochre)"/>
+<rect x="628" y="54" width="148" height="54" rx="12" fill="#eae3f0" stroke="#7f6e91" stroke-width="1.5"/><text x="702" y="88" font-size="18" fill="#574867" font-weight="800" text-anchor="middle">目的网络</text>
+<rect x="44" y="124" width="732" height="32" rx="9" fill="#f2e4dd" stroke="none" stroke-width="1.5"/><text x="410" y="146" font-size="17" fill="#784f3e" font-weight="800" text-anchor="middle">路径向量 =（AS1，AS2，AS3）→ 可避免环路，并按策略选路</text>
+
+</svg>

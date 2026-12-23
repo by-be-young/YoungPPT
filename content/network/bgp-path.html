@@ -4,5 +4,5 @@
   <p class="def" data-step="2" data-anim="left"><b>规范定义</b>BGP 使用==路径向量==：到达某目的网络时经过的一系列 AS 的序列；BGP 发言人在路径前加上自己的 AS 号再通告给邻站。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像寄国际快递时在运单上记录途经哪些国家；收到的人一看路线，就能按事先商定的规则选择一条更合适的路线。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>例：AS2 告诉 AS1“到 N1～N4 可经过 AS2”；AS1 再向外通告时路径写为（AS1，AS2）；路径向量携带((完整 AS 序列))，可帮助避免环路。</p>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/network-bgp.svg" alt="BGP 发言人与跨 AS 路径"><figcaption>BGP 路径向量记录到达目的网络经过的完整 AS 序列，并按策略选择路由</figcaption></figure>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-bgp.svg" alt="BGP 发言人与跨 AS 路径"><figcaption>BGP 路径向量记录到达目的网络经过的完整 AS 序列，并按策略选择路由</figcaption></figure>
 </section>
