@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="376" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#a5884f" opacity=".82"/><text x="32" y="41" font-size="20" fill="#a5884f" font-weight="800" text-anchor="start">异步传输 · 按字符成帧</text>
+<rect x="30" y="58" width="52" height="36" rx="7" fill="#f2e4dd" stroke="#a5745f" stroke-width="1.4"/><text x="56" y="82" font-size="18" fill="#784f3e" font-weight="800" text-anchor="middle">0</text>
+<rect x="88" y="58" width="24" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="100" y="82" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">1</text><rect x="114" y="58" width="24" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="126" y="82" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">0</text><rect x="140" y="58" width="24" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="152" y="82" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">1</text><rect x="166" y="58" width="24" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="178" y="82" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">1</text><rect x="192" y="58" width="24" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="204" y="82" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">0</text><rect x="218" y="58" width="24" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="230" y="82" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">1</text><rect x="244" y="58" width="24" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="256" y="82" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">0</text><rect x="270" y="58" width="24" height="36" rx="5" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="282" y="82" font-size="16" fill="#40566b" font-weight="800" text-anchor="middle">1</text>
+<rect x="298" y="58" width="46" height="36" rx="7" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.4"/><text x="321" y="82" font-size="18" fill="#3d594d" font-weight="800" text-anchor="middle">1</text>
+<text x="56" y="110" font-size="14" fill="#784f3e" font-weight="700" text-anchor="middle">起始位</text><text x="196" y="110" font-size="14" fill="#40566b" font-weight="700" text-anchor="middle">数据位 8 位</text><text x="321" y="110" font-size="14" fill="#3d594d" font-weight="700" text-anchor="middle">停止位</text>
+<path d="M40,144 L82,144 L82,124 L122,124 L122,144 L162,144 L162,124 L202,124 L202,144 L242,144 L242,124 L282,124 L282,144 L322,144 L322,124 L358,124" fill="none" stroke="#a5884f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="44" cy="134" r="12" fill="none" stroke="#a5745f" stroke-width="2"/>
+<text x="34" y="186" font-size="15" fill="#66736e" font-weight="500" text-anchor="start">每个字符独立加起止位，字符间可留空闲</text>
+<rect x="410" y="14" width="376" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="410" y="14" width="6" height="192" rx="3" fill="#4d7579" opacity=".82"/><text x="428" y="41" font-size="20" fill="#4d7579" font-weight="800" text-anchor="start">同步传输 · 统一时钟</text>
+<path d="M436,76 L454,76 L454,52 L472,52 L472,76 L490,76 L490,52 L508,52 L508,76 L526,76 L526,52 L544,52 L544,76 L562,76 L562,52 L580,52 L580,76 L598,76 L598,52 L616,52 L616,76 L634,76 L634,52 L652,52 L652,76 L670,76 L670,52 L688,52 L688,76 L706,76 L706,52 L724,52 L724,76 L742,76 L742,52 L760,52" fill="none" stroke="#4d7579" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="760" y="96" font-size="14" fill="#335254" font-weight="700" text-anchor="end">时钟</text>
+<rect x="440" y="106" width="314" height="50" rx="10" fill="#deebec" stroke="#4d7579" stroke-width="1.4"/>
+<text x="597" y="137" font-size="18" fill="#335254" font-weight="700" text-anchor="middle">连续数据块  1 0 1 1 0 1 0 1 …</text>
+<text x="436" y="186" font-size="15" fill="#66736e" font-weight="500" text-anchor="start">收发共用同一时钟，不逐字符加起止位</text>
+
+</svg>

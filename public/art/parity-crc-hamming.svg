@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="244" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#617b94" opacity=".82"/><text x="32" y="41" font-size="20" fill="#617b94" font-weight="800" text-anchor="start">奇偶校验</text>
+<rect x="36" y="58" width="30" height="36" rx="6" fill="#fff" stroke="#617b94" stroke-width="1.4"/><text x="51" y="82" font-size="18" fill="#2c3835" font-weight="700" text-anchor="middle">1</text><rect x="74" y="58" width="30" height="36" rx="6" fill="#fff" stroke="#617b94" stroke-width="1.4"/><text x="89" y="82" font-size="18" fill="#2c3835" font-weight="700" text-anchor="middle">0</text><rect x="112" y="58" width="30" height="36" rx="6" fill="#fff" stroke="#617b94" stroke-width="1.4"/><text x="127" y="82" font-size="18" fill="#2c3835" font-weight="700" text-anchor="middle">1</text><rect x="150" y="58" width="30" height="36" rx="6" fill="#fff" stroke="#617b94" stroke-width="1.4"/><text x="165" y="82" font-size="18" fill="#2c3835" font-weight="700" text-anchor="middle">1</text><rect x="188" y="58" width="30" height="36" rx="6" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="203" y="82" font-size="18" fill="#40566b" font-weight="700" text-anchor="middle">0</text>
+<text x="198" y="82" font-size="17" fill="#40566b" font-weight="800" text-anchor="middle">P</text>
+<text x="36" y="128" font-size="16" fill="#2c3835" font-weight="700" text-anchor="start">加 1 位校验位</text><text x="36" y="158" font-size="15" fill="#66736e" font-weight="500" text-anchor="start">只能发现奇数个错，</text><text x="36" y="182" font-size="15" fill="#66736e" font-weight="500" text-anchor="start">不能定位出错位</text>
+<rect x="272" y="14" width="244" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="272" y="14" width="6" height="192" rx="3" fill="#a5884f" opacity=".82"/><text x="290" y="41" font-size="20" fill="#a5884f" font-weight="800" text-anchor="start">循环冗余 CRC</text>
+<text x="294" y="74" font-size="18" fill="#755f37" font-weight="800" text-anchor="start">数据 × 2^r ÷ G(x)</text>
+<text x="294" y="106" font-size="16" fill="#2c3835" font-weight="600" text-anchor="start">模 2 除法求余数 R</text>
+<text x="294" y="138" font-size="15" fill="#66736e" font-weight="500" text-anchor="start">发送：数据 + R</text>
+<text x="294" y="180" font-size="15" fill="#755f37" font-weight="600" text-anchor="start">检错能力强，硬件易实现</text>
+<rect x="530" y="14" width="256" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="530" y="14" width="6" height="192" rx="3" fill="#7f6e91" opacity=".82"/><text x="548" y="41" font-size="20" fill="#7f6e91" font-weight="800" text-anchor="start">海明码 / 码距</text>
+<circle cx="582" cy="92" r="20" fill="#eae3f0" stroke="#7f6e91" stroke-width="2.2"/><circle cx="700" cy="92" r="20" fill="#f2e4dd" stroke="#a5745f" stroke-width="2.2"/>
+<line x1="604" y1="92" x2="678" y2="92" stroke="#66736e" stroke-width="1.4" stroke-dasharray="4 3" stroke-linecap="round"/><text x="641" y="82" font-size="15" fill="#66736e" font-weight="700" text-anchor="middle">d = 3</text>
+<text x="641" y="126" font-size="14" fill="#66736e" font-weight="500" text-anchor="middle">两圆不重叠</text>
+<text x="658" y="164" font-size="14" fill="#2c3835" font-weight="600" text-anchor="middle">码距 d：可纠 ⌊(d−1)/2⌋ 位</text>
+<text x="658" y="190" font-size="14" fill="#66736e" font-weight="500" text-anchor="middle">可检 d−1 位错</text>
+
+</svg>

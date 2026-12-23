@@ -8,4 +8,5 @@
     <article data-step="5" data-anim="flip"><span>04</span><h2>流量与拥塞控制</h2><p>TCP 同时照顾接收方缓存与网络拥塞；__UDP 不提供这两项控制__</p></article>
   </div>
   <p class="foot" data-step="6" data-anim="spotlight">一句话：网络层把分组送到目的主机，**传输层才把数据交到具体应用进程**；端口号 16 位，服务器监守熟知端口，客户端用临时端口；**套接字 =（IP 地址：端口号）**，唯一标识网络中的一个应用进程。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/transport-mux.svg" alt="应用进程经端口复用为报文段"><figcaption>传输层用端口号区分进程，把应用数据复用成报文段，再由 IP 负责交付</figcaption></figure>
 </section>

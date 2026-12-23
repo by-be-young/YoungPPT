@@ -1,0 +1,12 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">网络地址转换——NAT 转换表例题</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>专用网内主机 A（192.168.0.3:30000）和主机 B（192.168.0.4:30001）同时访问因特网，NAT 路由器全球 IP 为 172.38.1.5，分配端口 40001、40002。写出 NAT 转换表，以及 A 发往 213.18.2.4:80 的报文在出口处的源地址与源端口。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>NAT 表记录 [[LAN 端私有 IP:端口 ↔ WAN 端全球 IP:端口]]；目标是出方向替换源地址、入方向按表还原。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>A 的报文 192.168.0.3:30000 → 172.38.1.5:40001，目的仍为 213.18.2.4:80；B 对应 192.168.0.4:30001 → 172.38.1.5:40002。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>转换表两行：172.38.1.5:40001 ↔ 192.168.0.3:30000；172.38.1.5:40002 ↔ 192.168.0.4:30001。A 的报文出 NAT 后为源 172.38.1.5:40001、目的 213.18.2.4:80。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>外部主机只能看到==全球地址与端口== 172.38.1.5 的不同端口；回包目的端口 40001 查表还原为 192.168.0.3:30000，不会误送给 B。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/network-nat.svg" alt="NAT 转换表与内外地址端口映射"><figcaption>NAT 路由器用全球 IP 加不同端口区分内网主机，逐项对照转换表</figcaption></figure>
+</section>

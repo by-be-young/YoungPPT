@@ -1,0 +1,10 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">CIDR 地址块——/27 主机位计算</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>某地址块中的一个地址为 192.199.170.82/27。求该地址块的最小地址、最大地址、掩码、地址总数与可用主机数。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>/27 → 主机位 32 − 27 = 5 位；82 与掩码末字节 224 相与得网络地址；可用主机数要减去网络地址与广播地址。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>82 = 0101 0010，224 = 1110 0000 → 0100 0000 = 64，最小地址 192.199.170.64；主机位全 1 得最大地址 192.199.170.95；地址数 \(2^5 = 32\)，可用 \(32 - 2 = 30\) 台；掩码 255.255.255.224。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>地址块 [[192.199.170.64/27]]，最小 .64、最大 .95，掩码 255.255.255.224，共 32 个地址、30 台可用主机；__64 是 32 的整数倍__，符合 /27 地址块对齐。</span></li>
+  </ol>
+</section>

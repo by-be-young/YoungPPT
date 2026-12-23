@@ -9,4 +9,5 @@
   </ul>
   <aside class="plain" data-step="6" data-anim="up"><b>通俗解释</b>窗口太大时，新一圈的序号会和上一圈==混淆==：发送方((以为收到的是新帧))，其实可能是重传的旧帧。</aside>
   <footer data-step="7" data-anim="spotlight"><b>口诀</b><span>SR 收发窗口取同值，最大 \(2^{n-1}\)；序号空间**一半给新帧**，一半留给旧帧。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/window-size.svg" alt="SR 协议收发窗口上限关系"><figcaption>SR 要缓存失序帧：W_T + W_R ≤ 2^n；n=3 且两窗相等时各为 4</figcaption></figure>
 </section>

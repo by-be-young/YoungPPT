@@ -8,4 +8,5 @@
     <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>依次为：接口 1、接口 2、R2、R4、R3。</span></li>
   </ol>
   <footer data-step="5" data-anim="up"><strong>易错点</strong><span>按块大小 64 划范围最稳：/26 每块 64 个地址。40.66 是“看着像 40.0 网段”的陷阱，它其实不在 40.0/26 内，((只能落到默认路由))。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/cidr-match.svg" alt="40.66 在最长前缀匹配中落选并走默认路由"><figcaption>40.66 超出 40.0/26 的 0～63 范围，匹配失败后只能走默认路由 R4</figcaption></figure>
 </section>

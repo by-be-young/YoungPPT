@@ -1,0 +1,12 @@
+<section class="figure four">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">OSPF 区域——主干区域与区域划分</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-ospf-area.svg" alt="一个自治系统划分为主干区域 0.0.0.0 与若干区域（如 0.0.0.1、0.0.0.2、0.0.0.3）；区域通过区域边界路由器连接主干，AS 边界路由器连接其他自治系统"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>为适用于大规模网络，OSPF 把一个 AS 再划分为若干==区域==，每个区域有 32 位区域标识符</span></li>
+    <li data-step="4" data-anim="right"><span>主干区域标识符为 0.0.0.0，通常作为((区域间路由))的中转；其他区域都要与主干区域相连</span></li>
+    <li data-step="5" data-anim="right"><span>区域不能太大，一个区域内的路由器最好不超过 ((200 个))</span></li>
+    <li data-step="6" data-anim="right"><span>区域划分把链路状态广播限制在区域内部，减少协议流量，提高可扩展性</span></li>
+  </ul>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗批注</b>像全国交通分区管理：每个省先管好省内路线，跨省路由都要经过主干枢纽；区内路线变化只在区内广播，不必惊动全国。</aside>
+</section>

@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">网络层协议——TCP/IP 协议栈定位</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-stack.svg" alt="TCP/IP 协议栈中网络层的位置：IP 居中，ARP、ICMP、IGMP 辅助，向上承载 TCP/UDP，向下使用数据链路层与物理层"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>IP 是网络层的核心，向上承载 ==TCP== 与 ((UDP))，向下屏蔽不同链路层</span></li>
+    <li data-step="4" data-anim="right"><span>ARP 把 IP 地址解析为 MAC 地址；[[ICMP]] 报告差错与网络探询；IGMP 管理组播成员</span></li>
+    <li data-step="5" data-anim="right"><span>ARP 报文直接封装在链路层帧中；__ICMP 与 IGMP 封装在 IP 数据报中__</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>IP 像统一地址和运单，ARP 负责问清下一站的硬件门牌，ICMP 与 IGMP 像随车的通知员。</aside>
+</section>

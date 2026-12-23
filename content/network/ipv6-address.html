@@ -1,0 +1,8 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">IPv6 地址——冒号十六进制与零压缩</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>IPv6 地址 128 位，写成 ==8 组、每组 16 位== 的冒号十六进制记法；每组可省略前导 0，连续的全 0 组可用 [[::]] 代替。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像把一条很长的电话号码分成 8 段，每段用十六进制写；连续的几个 0 段太啰嗦，就用 :: 表示“这里全是 0”。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>零压缩只能出现((一次))；FF05:0:0:0:0:0:0:B3 可写作 FF05::B3；不能用 :: 同时省略两段不连续的全 0 组。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/ipv6-compress.svg" alt="IPv6 地址零压缩示例"><figcaption>每组前导 0 可省略，连续零组用 :: 代替，且 :: 在整个地址中只能出现一次</figcaption></figure>
+</section>

@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">网络地址转换——私有地址到全球地址</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-nat.svg" alt="专用网 192.168.0.0/24 内的主机 A、B 经 NAT 路由器访问因特网：源地址与端口 192.168.0.3:30000、192.168.0.4:30001 分别转换为 172.38.1.5:40001、172.38.1.5:40002"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>NAT 路由器至少有一个((全球 IP 地址))；专用网内主机使用私有地址</span></li>
+    <li data-step="4" data-anim="right"><span>出方向：把==源 IP 与源端口==换成全球 IP 与转换表中的端口</span></li>
+    <li data-step="5" data-anim="right"><span>入方向：按目的 IP 与端口查表，换回私有 IP 与端口，再交给内网主机</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像公司总机只有一个对外号码：每个分机打电话时登记“分机号 ↔ 总机端口”，外面回拨总机端口，总机再转给对应分机。</aside>
+</section>

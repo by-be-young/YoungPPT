@@ -1,0 +1,12 @@
+<section class="figure four">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">路由器——组成部件与分组转发路径</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-router.svg" alt="路由器由输入端口、交换结构、输出端口与路由选择处理机组成；路由选择处理机构造并更新路由表，路由表生成转发表，交换结构按转发表把分组从输入端口送到输出端口"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>输入端口完成物理层与数据链路层处理，到网络层((查表转发))；输出端口完成缓存管理与发送</span></li>
+    <li data-step="4" data-anim="right"><span>交换结构根据转发表在输入与输出端口之间转发分组，常见方式有存储器、总线和交叉开关</span></li>
+    <li data-step="5" data-anim="right"><span>路由选择处理机运行路由协议，构造路由表并不断更新</span></li>
+    <li data-step="6" data-anim="right"><span>路由表用于路由选择，转发表由路由表得来；__分组转发按转发表进行__</span></li>
+  </ul>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗批注</b>路由器像分拣中心：路由选择处理机是地图规划员，负责画路线（路由表）；分拣传送带（交换结构）照分拣单（转发表）把包裹送到相应出口。</aside>
+</section>

@@ -8,4 +8,5 @@
     <article data-step="5" data-anim="flip"><span>04</span><h2>权限域名服务器</h2><p>负责一个区（zone），保存区内主机域名与 IP 的映射，能给出最终权威答案</p></article>
   </div>
   <p class="foot" data-step="6" data-anim="spotlight">DNS = Domain Name System，是**[[层次树状的分布式数据库]]**：正向把域名解析为 IP，__反向把 IP 解析为域名__；普通查询用 **UDP 53**（区域传送等特殊场景用 TCP），结果与中间结果按 **TTL** 缓存以减少查询次数和时延。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/dns.svg" alt="DNS 递归与迭代查询流程"><figcaption>本地 DNS 代主机递归查询；根、顶级、权限服务器逐级给出下一跳，结果返回并缓存</figcaption></figure>
 </section>

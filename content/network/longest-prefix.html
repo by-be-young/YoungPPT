@@ -1,0 +1,7 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">最长前缀匹配——CIDR 路由选择规则</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>使用 CIDR 时，路由表项由“网络前缀 + 下一跳”组成；查找时若多个表项都匹配，选择[[网络前缀最长]]的那一条，因为前缀越长，地址块越小，路由越具体。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像问路时同时听到“去北京”和“去北京海淀区”两种回答，当然选更具体的那个；掩码越细，路线越精确。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>匹配判断：目的 IP 与表项掩码相与，结果等于表项网络地址即匹配；((默认路由 0.0.0.0/0))前缀最短，只在没有更具体匹配时使用。</p>
+</section>

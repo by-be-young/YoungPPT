@@ -1,0 +1,9 @@
+<section class="process">
+  <small data-step="1" data-anim="fade">行动步骤 / PROCESS</small>
+  <h1 data-step="1" data-anim="title">DHCP 协议——获取地址的四步交互</h1>
+  <div class="flow">
+    <b data-step="1" data-anim="flip">广播发现</b> <b data-step="2" data-anim="flip">提供地址</b> <b data-step="3" data-anim="flip">广播请求</b> <b data-step="4" data-anim="flip">广播确认</b>
+  </div>
+  <p data-step="5" data-anim="spotlight">((四步交互))：Discover（发现）→ Offer（提供）→ Request（请求）→ ACK（确认）；==前两步找服务器与提议地址，后两步选定并确认租约==；客户端广播发现，服务器提供候选地址，客户端广播选定请求，服务器确认租约。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/dhcp-flow.svg" alt="DHCP 客户端与服务器四步报文"><figcaption>客户端先广播 Discover，服务器 Offer 后客户端再广播 Request，最后 ACK 确认</figcaption></figure>
+</section>

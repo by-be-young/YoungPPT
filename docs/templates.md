@@ -61,6 +61,22 @@
 - 卡片超过 6 张、导图超过 6 分支、流程超过 6 步、公式超过 5 个符号、图解或图表超过 4 条：拆成两页；同级要点保持相同句式。
 - 确需新增固定点数时，按「维护模板体系」同步新增模板文件、样式、`scripts/check.js` 的标题映射与测试，并在《文稿模板》补一页占位示例。
 
+## 可选页内图解条
+
+`term`、`terms*`、`map*`、`flow`、`steps*`、`formula*`、`table*`、`chart*`、`example`、`practice` 这些没有预留插图位的母版，可以在 `</section>` 前追加**一个**由共享样式渲染的图解条，不改变母版字段、原有标签顺序与 `data-step` 分组：
+
+```html
+<figure class="page-art" data-step="1" data-anim="zoom">
+  <img src="art/xxx.svg" alt="图示传达的信息">
+  <figcaption>一句话说明本页知识与图中标记的对应关系</figcaption>
+</figure>
+```
+
+- 必须是 `<section>` 的最后一个直接子节点；每页最多一个。`class`、`data-step="1"`、`data-anim="zoom"` 固定，不得改写成其他值；动画在第一组随页出现，不增加页面的总步数。
+- 图片路径与母版字段同样校验：SVG 必须是 `public/art/` 下的本地文件并登记在 [docs/sources/diagrams.md](sources/diagrams.md)；实拍照片匹配 `art/[a-z0-9-]+\.(webp|png|jpg)` 并登记在 [docs/sources/photos.md](sources/photos.md)。`alt` 与 `figcaption` 必填且非空，不得写内联 `style`、脚本或额外子元素。
+- 当页没有足够空白或找不到与知识点真正适配的图时不硬塞；页末图解条由 `src/slides.css` 自动调整正文底部留白，不得在页面里局部缩字。
+- `cover`、`concept`、`divider`、`end`、`figure*` 已有图像结构，不使用该图解条；`content/template-guide` 为母版占位示例，也不使用该图解条。正式文稿的配置密度要求见 [视觉规范](visual-spec.md) 第 6 节。
+
 ## 共享样式与字段
 
 - 页面只替换 `{{字段}}`，不得改标签、顺序、类名、属性、`data-step`、`data-anim`、固定文案或尺寸。字段值不得以空格开头或结尾；同一字段不能在别处出现不同值。

@@ -1,0 +1,10 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">OSPF 协议——交换信息的三个问题</h1>
+  <div class="cards three">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>和谁交换</h2><p>向自治系统内所有路由器洪泛发送，每个相邻路由器再转发给它的邻居</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>交换什么</h2><p>与本路由器相邻的所有路由器的链路状态（是否相邻、链路度量）</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>多久交换</h2><p>只有当链路状态发生变化时才洪泛发送；每隔 30 min 刷新一次链路状态</p></article>
+  </div>
+  <p class="foot" data-step="5" data-anim="spotlight">OSPF 三件事：==向全网洪泛、只发相邻链路状态、变化才发==；((30 min)) 定期刷新数据库，收敛很快。</p>
+</section>

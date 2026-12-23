@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="772" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#a5745f" opacity=".82"/><text x="32" y="41" font-size="20" fill="#a5745f" font-weight="800" text-anchor="start">码间串扰：前一波形拖尾叠到后一码元上</text>
+<path d="M46,150 L108,150 C124,150 126,62 168,62 C206,62 212,150 236,150" fill="none" stroke="#617b94" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M236,150 C250,150 254,76 296,76 C334,76 340,150 364,150 L720,150" fill="none" stroke="#5c7f70" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M46,150 C118,150 124,86 168,86 C214,86 232,126 252,150" fill="none" stroke="#617b94" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="6 5"/>
+<line x1="212" y1="44" x2="212" y2="170" stroke="#a5745f" stroke-width="1.8" stroke-dasharray="4 4" stroke-linecap="round"/>
+<circle cx="212" cy="86" r="12" fill="none" stroke="#a5745f" stroke-width="2.2"/>
+<text x="76" y="190" font-size="15" fill="#40566b" font-weight="500" text-anchor="start">前一码元</text><text x="390" y="190" font-size="15" fill="#3d594d" font-weight="500" text-anchor="start">后一码元</text>
+<text x="470" y="88" font-size="18" fill="#784f3e" font-weight="600" text-anchor="start">拖尾还没衰减完，取样值被抬高 → 误判</text>
+<rect x="470" y="108" width="282" height="34" rx="9" fill="#fff" stroke="#a5745f" stroke-width="1.4" stroke-dasharray="4 3"/>
+<text x="611" y="131" font-size="15" fill="#2c3835" font-weight="600" text-anchor="middle">对策：限带、均衡或降低码元速率</text>
+
+</svg>

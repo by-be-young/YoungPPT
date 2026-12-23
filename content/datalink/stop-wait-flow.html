@@ -5,4 +5,5 @@
     <b data-step="1" data-anim="flip">发送数据帧</b> <b data-step="2" data-anim="flip">启动计时器</b> <b data-step="3" data-anim="flip">等待确认帧</b> <b data-step="4" data-anim="flip">确认后发下一帧</b>
   </div>
   <p data-step="5" data-anim="spotlight">发送窗口和接收窗口都为 ==1==；数据帧与确认帧都必须((编号))（1 bit 的 0、1），发送方要__保留帧的副本__，超时就重传。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/stop-wait.svg" alt="停止等待协议发送确认与超时重传"><figcaption>每发一帧启动超时计时器；收到确认才发下一帧，超时则重传该帧</figcaption></figure>
 </section>

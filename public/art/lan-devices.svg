@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="244" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#617b94" opacity=".82"/><text x="32" y="41" font-size="20" fill="#617b94" font-weight="800" text-anchor="start">中继器 · 物理层</text>
+<rect x="38" y="76" width="76" height="48" rx="9" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><rect x="156" y="76" width="76" height="48" rx="9" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/>
+<text x="76" y="106" font-size="16" fill="#40566b" font-weight="700" text-anchor="middle">再生</text><text x="194" y="106" font-size="16" fill="#40566b" font-weight="700" text-anchor="middle">整形</text>
+<line x1="122" y1="90" x2="148" y2="90" stroke="#a5745f" stroke-width="2" marker-end="url(#aC)" stroke-linecap="round"/><line x1="160" y1="108" x2="130" y2="108" stroke="#5c7f70" stroke-width="2" marker-end="url(#aP)" stroke-linecap="round"/>
+<text x="38" y="158" font-size="16" fill="#2c3835" font-weight="700" text-anchor="start">两个端口</text><text x="38" y="186" font-size="14" fill="#66736e" font-weight="500" text-anchor="start">冲突域：整段仍是 1 个</text>
+<rect x="272" y="14" width="244" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="272" y="14" width="6" height="192" rx="3" fill="#a5745f" opacity=".82"/><text x="290" y="41" font-size="20" fill="#a5745f" font-weight="800" text-anchor="start">集线器 · 物理层</text>
+<rect x="342" y="66" width="104" height="54" rx="10" fill="#f2e4dd" stroke="#a5745f" stroke-width="1.4"/><text x="394" y="99" font-size="15" fill="#784f3e" font-weight="700" text-anchor="middle">广播转发</text>
+<circle cx="306" cy="58" r="7" fill="#fff" stroke="#a5745f" stroke-width="2"/><line x1="318" y1="66" x2="362" y2="78" stroke="#a5745f" stroke-width="1.6" marker-end="url(#aC)" stroke-linecap="round"/><circle cx="482" cy="58" r="7" fill="#fff" stroke="#a5745f" stroke-width="2"/><line x1="470" y1="66" x2="426" y2="78" stroke="#a5745f" stroke-width="1.6" marker-end="url(#aC)" stroke-linecap="round"/><circle cx="306" cy="138" r="7" fill="#fff" stroke="#a5745f" stroke-width="2"/><line x1="318" y1="130" x2="362" y2="108" stroke="#a5745f" stroke-width="1.6" marker-end="url(#aC)" stroke-linecap="round"/><circle cx="482" cy="138" r="7" fill="#fff" stroke="#a5745f" stroke-width="2"/><line x1="470" y1="130" x2="426" y2="108" stroke="#a5745f" stroke-width="1.6" marker-end="url(#aC)" stroke-linecap="round"/>
+<text x="292" y="180" font-size="14" fill="#66736e" font-weight="500" text-anchor="start">所有端口同属 1 个冲突域</text>
+<rect x="530" y="14" width="256" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="530" y="14" width="6" height="192" rx="3" fill="#5c7f70" opacity=".82"/><text x="548" y="41" font-size="20" fill="#5c7f70" font-weight="800" text-anchor="start">网桥 / 交换机 · 链路层</text>
+<rect x="596" y="58" width="124" height="70" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.4"/><text x="658" y="88" font-size="15" fill="#3d594d" font-weight="700" text-anchor="middle">查 MAC 表</text><text x="658" y="110" font-size="13" fill="#3d594d" font-weight="500" text-anchor="middle">按端口转发</text>
+<circle cx="560" cy="48" r="6.5" fill="#fff" stroke="#5c7f70" stroke-width="2"/><line x1="571" y1="56" x2="610" y2="86" stroke="#5c7f70" stroke-width="1.6" marker-end="url(#aP)" stroke-linecap="round"/><circle cx="560" cy="128" r="6.5" fill="#fff" stroke="#5c7f70" stroke-width="2"/><line x1="571" y1="120" x2="610" y2="100" stroke="#5c7f70" stroke-width="1.6" marker-end="url(#aP)" stroke-linecap="round"/><circle cx="748" cy="48" r="6.5" fill="#fff" stroke="#5c7f70" stroke-width="2"/><line x1="737" y1="56" x2="706" y2="86" stroke="#5c7f70" stroke-width="1.6" marker-end="url(#aP)" stroke-linecap="round"/><circle cx="748" cy="128" r="6.5" fill="#fff" stroke="#5c7f70" stroke-width="2"/><line x1="737" y1="120" x2="706" y2="100" stroke="#5c7f70" stroke-width="1.6" marker-end="url(#aP)" stroke-linecap="round"/>
+<text x="552" y="174" font-size="14" fill="#66736e" font-weight="500" text-anchor="start">每个端口独立的冲突域</text>
+
+</svg>

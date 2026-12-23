@@ -1,0 +1,9 @@
+<section class="process six">
+  <small data-step="1" data-anim="fade">六步流程 / STEPS</small>
+  <h1 data-step="1" data-anim="title">分组转发——使用子网时的转发步骤</h1>
+  <div class="flow">
+    <b data-step="1" data-anim="flip">提取目的地址</b> <b data-step="2" data-anim="flip">判断直接交付</b> <b data-step="3" data-anim="flip">查主机路由</b> <b data-step="4" data-anim="flip">逐项匹配掩码</b> <b data-step="5" data-anim="flip">查默认路由</b> <b data-step="6" data-anim="flip">丢弃并报错</b>
+  </div>
+  <p data-step="7" data-anim="spotlight">路由表项含目的网络、子网掩码与下一跳；用掩码与目的 IP 相与匹配网络，==最长前缀==优先；都不匹配才走默认路由 0.0.0.0/0，仍无则((丢弃))并报告出错。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/router-forward.svg" alt="路由器查转发表并转发分组"><figcaption>使用子网时要按掩码匹配目的网络，再查下一跳并重新封装成帧</figcaption></figure>
+</section>

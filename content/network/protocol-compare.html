@@ -1,0 +1,13 @@
+<section class="comparison wide">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">辅助协议——ARP、DHCP、ICMP</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">ARP</th><th scope="col">DHCP</th><th scope="col">ICMP</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">所属层次</th><td>网络层</td><td>应用层</td><td>网络层</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">报文封装</th><td>直接封装在以太网帧中</td><td>封装在 UDP 中，再用 IP 传送</td><td>封装在 IP 数据报中，协议号 1</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">主要作用</th><td>IP 地址解析为 MAC 地址</td><td>动态分配 IP 地址与配置参数</td><td>差错报告与网络探询</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">ARP 与 ICMP 属网络层但封装不同；DHCP 虽配置网络层参数，却是==应用层协议==、基于 ((UDP))；三者都不使用 TCP。</p>
+</section>

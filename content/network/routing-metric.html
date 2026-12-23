@@ -1,0 +1,13 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">路由协议——度量与交换范围对比</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">RIP</th><th scope="col">OSPF</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">度量</th><td>跳数：最大 15，16 表示不可达</td><td>链路代价：费用、时延、带宽等</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">交换范围</th><td>只和相邻路由器交换整张表</td><td>向自治系统内所有路由器洪泛链路状态</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">收敛速度</th><td>慢，存在坏消息传得慢的问题</td><td>快，链路状态变化立即洪泛更新</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">RIP 以((跳数))衡量远近，OSPF 以[[链路代价]]找最短路径；OSPF 不存在慢收敛问题，更适合大型网络。</p>
+</section>

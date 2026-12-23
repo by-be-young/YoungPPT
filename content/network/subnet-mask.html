@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">子网掩码——按位与求网络地址</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/subnet-mask.svg" alt="202.168.12.72/26 的子网掩码：前 26 位为 1、后 6 位为 0；末字节 72 与掩码 192 按位与得 64，网络地址 202.168.12.64，广播地址 202.168.12.127"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>子网掩码前 1 后 0：==1 对应网络前缀==，0 对应主机位；掩码与 IP 地址((逐位相与))得到网络地址</span></li>
+    <li data-step="4" data-anim="right"><span>网络地址 = 主机位全 0；直接广播地址 = 主机位全 1；可用主机数 = \(2^n - 2\)</span></li>
+    <li data-step="5" data-anim="right"><span>前缀 /26 表示掩码有 26 个 1，对应 255.255.255.192；__掩码必须连续__，不能出现 1、0 交替</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>掩码像筛子：挡住主机位、留下网络位；把 IP 与掩码逐位做“与”，留下的就是网络地址。</aside>
+</section>

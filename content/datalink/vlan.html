@@ -4,4 +4,5 @@
   <p class="def" data-step="2" data-anim="left"><b>规范定义</b>VLAN 是在交换式局域网中按逻辑划分出的若干虚拟局域网；每个 VLAN 是一个[[独立的广播域]]，同一 VLAN 内可直接通信，==不同 VLAN 间需经路由器或三层交换机==。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像把一栋楼按部门分成几套房：虽然走同一个交换机，但广播只在各自套房内传，不会吵到别人。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>VLAN 可抑制广播风暴、提高安全性、便于灵活管理；交换机端口分为 ((Access 端口))（只属于一个 VLAN）与 Trunk 端口（可承载多个 VLAN）。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/datalink-vlan.svg" alt="普通以太网帧与 802.1Q 带标签帧"><figcaption>802.1Q 标签中的 VID 把帧划入不同 VLAN，从而隔离广播域</figcaption></figure>
 </section>

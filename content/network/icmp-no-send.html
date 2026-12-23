@@ -1,0 +1,11 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">ICMP 差错报告——不发送的四种情形</h1>
+  <div class="cards">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>ICMP 差错报文</h2><p>对 ICMP 差错报告报文本身不再发送 ICMP 差错报告报文</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>后续分片</h2><p>对第一个分片以外的后续分片都不发送 ICMP 差错报告报文</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>组播数据报</h2><p>对目的地址是组播地址的数据报不发送 ICMP 差错报告报文</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>特殊地址</h2><p>对 127.0.0.0 或 0.0.0.0 等特殊地址不发送 ICMP 差错报告报文</p></article>
+  </div>
+  <p class="foot" data-step="6" data-anim="spotlight">为避免((差错风暴))与无意义的回报，ICMP 差错报文有 ==四类例外==：不回答差错报文，也不对后续分片、组播和特殊地址发送。</p>
+</section>

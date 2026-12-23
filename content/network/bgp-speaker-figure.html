@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">BGP 发言人——跨自治系统的路由交换</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-bgp.svg" alt="AS1 与 AS2、AS3 通过各自的 BGP 发言人交换路由信息；AS2 内部、AS3 内部以及 AS1 内部各自运行 IGP，BGP 只负责 AS 之间的可达性"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>BGP 发言人可以是==BGP 边界路由器==，也可以是 AS 内部的其他路由器</span></li>
+    <li data-step="4" data-anim="right"><span>AS 之间的 BGP 会话建立在 [[TCP]] 连接上，端口 179</span></li>
+    <li data-step="5" data-anim="right"><span>BGP 发言人收集可达性信息后，按((策略))选出较好路由并通告给邻站</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>BGP 发言人像外交部：不描述国内每条街道，只对邻国说“想到我国哪些城市，可以经过我国”；具体怎么走由本国交通系统（IGP）负责。</aside>
+</section>

@@ -43,6 +43,24 @@ test('文稿模板覆盖全部 37 种母版结构与点数变体',()=>{
  const focus=JSON.parse(readFileSync('content/focus/deck.json','utf8'))
  expect(focus.category).toBe('计网')
 })
+test('可选 page-art 图解条接受合法附件并拦截非法改动',()=>{
+ const path='content/focus/rate.html'
+ const html=readFileSync(path,'utf8').replace(/[ \t]*<figure class="page-art"[\s\S]*?<\/figure>\s*/g,'')
+ const block='<figure class="page-art" data-step="1" data-anim="zoom"><img src="art/model.svg" alt="数据通信系统模型示意"><figcaption>圈出的传输路径对应本页的速率换算关系。</figcaption></figure>'
+ const withArt=html.replace('</section>',block+'</section>')
+ expect(()=>validate(path,'formula',{},withArt)).not.toThrow()
+ for(const bad of [
+  block.replace('art/model.svg','art/nope.svg'),
+  block.replace('art/model.svg','https://example.com/a.svg'),
+  block.replace('alt="数据通信系统模型示意"','alt=""'),
+  block.replace('figcaption>圈出的传输路径对应本页的速率换算关系。','figcaption></figcaption>'),
+  block.replace('data-step="1"','data-step="9"'),
+  block.replace('class="page-art"','class="page-art" style="color:red"'),
+  block+block,
+ ]) expect(()=>validate(path,'formula',{},html.replace('</section>',bad+'</section>'))).toThrow()
+ const concept=readFileSync('content/focus/look.html','utf8')
+ expect(()=>validate('content/focus/look.html','concept',{},concept.replace('</section>',block+'</section>'))).toThrow()
+})
 test('新建和插页命令不会覆盖同名文件，且可指定莫兰迪主色',()=>{
  const cwd=mkdtempSync(join(tmpdir(),'youngppt-'))
  try{

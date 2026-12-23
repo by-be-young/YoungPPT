@@ -1,0 +1,9 @@
+<section class="process">
+  <small data-step="1" data-anim="fade">行动步骤 / PROCESS</small>
+  <h1 data-step="1" data-anim="title">ARP 协议——地址解析的四个步骤</h1>
+  <div class="flow">
+    <b data-step="1" data-anim="flip">查 ARP 缓存</b> <b data-step="2" data-anim="flip">广播请求分组</b> <b data-step="3" data-anim="flip">单播应答分组</b> <b data-step="4" data-anim="flip">写入缓存</b>
+  </div>
+  <p data-step="5" data-anim="spotlight">缓存((ARP 缓存))中有 IP→MAC 就直接封装帧；没有就广播请求，==广播请求、单播应答==；收到响应后写入缓存再发数据。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/arp.svg" alt="ARP 广播请求与单播应答流程"><figcaption>A 广播 ARP 请求，B 单播应答，其他主机丢弃；请求里有发送方 IP 与 MAC</figcaption></figure>
+</section>

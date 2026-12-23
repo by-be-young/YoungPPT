@@ -1,0 +1,13 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">IPv4 首部——片偏移、TTL与地址</h1>
+  <div class="cards six">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>片偏移</h2><p>13 位，以 8 B 为单位，指出该片数据在原数据载荷中的位置</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>生存时间 TTL</h2><p>8 位，分组每经过一个路由器减 1，减到 0 就丢弃，用于防止环路</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>协议</h2><p>8 位，指出数据部分交给哪个上层协议：ICMP 1、IGMP 2、TCP 6、UDP 17</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>首部检验和</h2><p>16 位，只检验首部，不检验数据部分；每跳都要重新计算</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>源地址与目的地址</h2><p>各 32 位，分别标识发送方接口与接收方接口</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>可选字段与填充</h2><p>可选字段 0～40 B，用于排错、测量、安全；填充全 0 使首部为 4 B 的整数倍</p></article>
+  </div>
+  <p class="foot" data-step="8" data-anim="spotlight">TTL 每跳减 1，为 0 丢弃；首部检验和((只校验首部))；选项最长 40 B，填充保证首部是 ==4 B 的整数倍==。</p>
+</section>

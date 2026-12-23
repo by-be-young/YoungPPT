@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">距离向量算法——C 到各结点的最短路径</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>子网使用距离向量算法，路由器 C 收到来自 B、D、E 的向量：B（5，0，8，12，6，2）、D（16，12，6，0，9，10）、E（7，6，3，9，0，4）；C 到 B、D、E 的延迟分别为 6、3、5。求 C 到所有结点的最短路径向量。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>对每个邻居向量逐项加 C 到该邻居的延迟，再按分量取最小值，得到 C 的新路由向量。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>经 B：(5,0,8,12,6,2)+6 = (11,6,14,18,12,8)；经 D：(16,12,6,0,9,10)+3 = (19,15,9,3,12,13)；经 E：(7,6,3,9,0,4)+5 = (12,11,8,14,5,9)。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>逐分量取最小（C 到自身取 0）：[[（11，6，0，3，5，8）]]，选 ((B))。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>到 D 的 3 来自 D 向量第 4 项 0+3；到 E 的 5 来自 E 向量第 5 项 0+5；到 A 的 11 来自经 B 的 5+6；都取三条候选中最小的。</span></footer>
+</section>

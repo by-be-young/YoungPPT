@@ -1,0 +1,12 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">OSPF 路由器——四类角色划分</h1>
+  <div class="cards">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>内部路由器</h2><p>所有接口都在同一个区域内的路由器</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>区域边界路由器 ABR</h2><p>连接多个区域、位于区域边界，负责区域间路由汇总</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>主干路由器</h2><p>至少有一个接口在主干区域 0.0.0.0 的路由器</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>自治系统边界路由器 ASBR</h2><p>连接其他自治系统，负责把外部路由引入本 AS</p></article>
+  </div>
+  <p class="foot" data-step="6" data-anim="spotlight">区域边界路由器 ABR 连接((区域))，AS 边界路由器 ASBR 连接((其他 AS))；主干路由器至少有一个接口属于 ==0.0.0.0==。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/network-ospf-area.svg" alt="OSPF 区域与 ABR、ASBR 位置"><figcaption>ABR 连接区域边界，ASBR 连接其他 AS；主干路由器至少一个接口在区域 0</figcaption></figure>
+</section>

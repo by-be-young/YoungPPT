@@ -33,6 +33,43 @@ function checkMathTree(node,where){
   for(const child of node.childNodes||[])checkMathTree(child,where)
 }
 
+const ART_TYPES=/^(term|terms|map|flow|steps|formula|table|chart|example|practice)/
+
+function extractPageArt(doc,path,type){
+ const ok=(v,msg)=>assert(v,path+' [page-art] '+msg)
+ const section=children(doc).find(n=>n.nodeName==='section')
+ ok(section,'缺少 section 容器')
+ const list=children(section)
+ const blocks=list.filter(n=>n.nodeName==='figure'&&attributes(n).class==='page-art')
+ if(!blocks.length)return
+ ok(ART_TYPES.test(type),'该母版已有图像结构，不使用 .page-art')
+ ok(blocks.length===1,'每页最多一个 .page-art 图解条')
+ const fig=blocks[0]
+ ok(list.at(-1)===fig,'.page-art 必须是 section 最后一个直接子节点')
+ const attrs=attributes(fig)
+ ok(Object.keys(attrs).length===3&&attrs.class==='page-art'&&attrs['data-step']==='1'&&attrs['data-anim']==='zoom','.page-art 属性必须固定为 class="page-art" data-step="1" data-anim="zoom"')
+ const kids=children(fig)
+ ok(kids.length===2&&kids[0].nodeName==='img'&&kids[1].nodeName==='figcaption','.page-art 只能包含 img 与 figcaption 两个子元素')
+ const img=kids[0],cap=kids[1]
+ const ia=attributes(img)
+ ok(Object.keys(ia).length===2&&typeof ia.src==='string'&&typeof ia.alt==='string','img 只能包含 src 与 alt 属性')
+ ok(ia.alt.trim()===ia.alt&&ia.alt.length>0,'img 缺少 alt 说明')
+ const src=ia.src
+ if(/\.svg$/.test(src)){
+   ok(/^art\/[a-z0-9-]+\.svg$/.test(src)&&existsSync('public/'+src),'SVG 图解需使用 public/art 下的本地文件')
+   ok(diagrams.includes('| '+src+' |'),'请在 docs/sources/diagrams.md 登记图解来源')
+ }else{
+   ok(/^art\/[a-z0-9-]+\.(webp|png|jpg)$/.test(src)&&existsSync('public/'+src),'照片需使用 public/art 下的本地文件')
+   ok(photos.includes('| '+src+' |'),'请在 docs/sources/photos.md 登记照片来源')
+ }
+ ok(keysEmpty(cap),'figcaption 不能带属性或子标签')
+ const text=(cap.childNodes||[]).map(n=>n.value||'').join('')
+ ok(text.trim()===text&&text.length>0,'figcaption 不能为空或带首尾空格')
+ checkMathTree(cap,path)
+ section.childNodes.splice(section.childNodes.indexOf(fig),1)
+}
+const keysEmpty=n=>Object.keys(attributes(n)).length===0
+
 export function validate(path,type,deck,source=readFileSync(path,'utf8')){
  const expected=templates.get(type)
  const fields={}
@@ -63,6 +100,7 @@ export function validate(path,type,deck,source=readFileSync(path,'utf8')){
    left.forEach((n,i)=>compare(n,right[i]))
  }
  const doc=parseFragment(source,{onParseError:e=>assert.fail(path+' '+e.code)})
+ extractPageArt(doc,path,type)
  compare(expected,doc)
  checkMathTree(doc,path)
  if(type==='cover')ok(fields.文稿标题===deck.title&&fields.分类===deck.category,'封面信息须与清单一致')

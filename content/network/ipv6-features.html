@@ -1,0 +1,14 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">IPv6 主要特点——地址、首部与分片</h1>
+  <div class="cards six">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>128 位地址</h2><p>地址从 32 位扩大到 128 位，地址空间极大增加</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>40 B 固定首部</h2><p>基本首部固定 40 B，首部长度必须是 8 B 的整数倍</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>取消首部检验和</h2><p>彻底移除首部检验和，减少每一跳的处理时间</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>扩展首部</h2><p>把可选字段移出基本首部，改为扩展首部，路由器通常不检查</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>只在源主机分片</h2><p>路由器不分片；分片只能在源主机进行，路径 MTU 不够时返回 ICMPv6 分组过大</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>自动配置与服务质量</h2><p>支持地址自动配置，支持资源预分配与服务质量保证</p></article>
+  </div>
+  <p class="foot" data-step="8" data-anim="spotlight">IPv6 的三个关键词：==128 位地址==、((40 B 固定首部))、__只在源主机分片__；取消了首部检验和与可选字段。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/network-ipv6-header.svg" alt="IPv6 基本首部 40 B 字段布局"><figcaption>IPv6 首部固定 40 B、地址 128 位，去掉首部检验和，分片交给源主机</figcaption></figure>
+</section>

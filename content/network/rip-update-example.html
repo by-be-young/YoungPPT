@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">RIP 路由更新——R6 与 R4 例题</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>路由器 R6 的路由表：Net2 距离 3、下一跳 R4；Net3 距离 4、下一跳 R5。现收到相邻路由器 R4 发来的路由信息：Net1 距离 3、下一跳 R1；Net2 距离 4、下一跳 R2；Net3 距离 1、直接交付。写出 R6 更新后的路由表。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>先把 R4 报文的所有距离 +1、下一跳改为 R4：Net1 4/R4、Net2 5/R4、Net3 2/R4；再与 R6 原表逐项比较。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>Net1 原表没有 → 加入 (4, R4)；Net2 原表下一跳是 R4（((同一来源))）→ 用新表项替换为 5/R4；Net3 原表下一跳是 R5（((不同来源))）→ 新距离 2 比原距离 4 小 → 更新为 2/R4。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>更新后：Net1 距离 4、下一跳 R4；Net2 距离 5、下一跳 R4；Net3 距离 2、下一跳 R4。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>R4 通告的 Net1 原距离 3 是 R4 到 Net1 的距离，R6 到 Net1 要经 R4 再加 1 跳；同理 Net2 变 5、Net3 变 2。</span></footer>
+</section>

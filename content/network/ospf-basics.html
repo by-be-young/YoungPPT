@@ -1,0 +1,8 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">OSPF 协议——链路状态路由协议</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>开放最短路径优先 OSPF 是==链路状态==内部网关协议，“开放”指公开发表不受厂商控制，“最短路径优先”指使用 ((Dijkstra)) 的 SPF 算法。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>每台路由器先把自己周围的链路状况广播给全网，人人攒出一张相同的地图，再各自用最短路径算法算到各处的路。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>OSPF 最主要的特征是用分布式的链路状态协议；所有路由器最终建立==链路状态数据库==（全网拓扑图），再独立运行 SPF。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/distance-link.svg" alt="链路状态路由器洪泛 LSP 并建立 LSDB"><figcaption>OSPF 向全网洪泛链路状态，所有路由器建立相同 LSDB，再用 Dijkstra 算最短路径树</figcaption></figure>
+</section>

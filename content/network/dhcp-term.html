@@ -1,0 +1,8 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">DHCP 协议——动态配置 IP 地址</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>动态主机配置协议 DHCP 是==应用层协议==，基于 UDP（客户端 68、服务器 67），采用客户/服务器方式；主机可自动获取 IP 地址、子网掩码、默认网关与 DNS 服务器地址。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像入住酒店不用自己编房号：前台（DHCP 服务器）分配一个空房间和一张写有门禁、楼层、Wi-Fi 密码的房卡，到期还可以续住。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>特点：即插即用、地址可重用、支持移动用户加入；((支持在用地址续租))；客户端初始没有 IP 时以 0.0.0.0 为源地址、255.255.255.255 为目的地址广播。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/dhcp-flow.svg" alt="DHCP 四步交互：发现、提供、请求、确认"><figcaption>DHCP 用 UDP 68→67 四次交互：Discover、Offer、Request、ACK 分配地址</figcaption></figure>
+</section>

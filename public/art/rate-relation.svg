@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="360" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#7f6e91" opacity=".82"/><text x="32" y="41" font-size="20" fill="#7f6e91" font-weight="800" text-anchor="start">进制数决定每码元比特数</text>
+<rect x="38" y="56" width="64" height="44" rx="9" fill="#eae3f0" stroke="#7f6e91" stroke-width="1.4"/><text x="70" y="85" font-size="20" fill="#574867" font-weight="800" text-anchor="middle">00</text><rect x="118" y="56" width="64" height="44" rx="9" fill="#eae3f0" stroke="#7f6e91" stroke-width="1.4"/><text x="150" y="85" font-size="20" fill="#574867" font-weight="800" text-anchor="middle">01</text><rect x="198" y="56" width="64" height="44" rx="9" fill="#eae3f0" stroke="#7f6e91" stroke-width="1.4"/><text x="230" y="85" font-size="20" fill="#574867" font-weight="800" text-anchor="middle">10</text><rect x="278" y="56" width="64" height="44" rx="9" fill="#eae3f0" stroke="#7f6e91" stroke-width="1.4"/><text x="310" y="85" font-size="20" fill="#574867" font-weight="800" text-anchor="middle">11</text>
+<text x="38" y="126" font-size="17" fill="#574867" font-weight="700" text-anchor="start">4 进制 → M = 4</text>
+<text x="38" y="158" font-size="16" fill="#66736e" font-weight="500" text-anchor="start">每码元携带</text><text x="150" y="158" font-size="22" fill="#784f3e" font-weight="800" text-anchor="start">log₂4 = 2 bit</text>
+<rect x="400" y="14" width="386" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="400" y="14" width="6" height="192" rx="3" fill="#5c7f70" opacity=".82"/><text x="418" y="41" font-size="20" fill="#5c7f70" font-weight="800" text-anchor="start">速率换算关系</text>
+<rect x="430" y="46" width="326" height="54" rx="12" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.4"/>
+<text x="593" y="82" font-size="27" fill="#3d594d" font-weight="800" text-anchor="middle">Rb = RB × log₂M</text>
+<text x="432" y="128" font-size="16" fill="#66736e" font-weight="500" text-anchor="start">码元速率</text><text x="544" y="128" font-size="16" fill="#66736e" font-weight="500" text-anchor="start">每码元比特数</text><text x="700" y="128" font-size="16" fill="#66736e" font-weight="500" text-anchor="start">信息速率</text>
+<text x="432" y="166" font-size="19" fill="#2c3835" font-weight="700" text-anchor="start">例：4 码元/s × log₂4 = 8 bit/s</text>
+
+</svg>

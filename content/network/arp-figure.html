@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">ARP 协议——广播请求与单播应答</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/arp.svg" alt="同一局域网内主机 A（172.16.22.167）广播 ARP 请求询问主机 B（172.16.22.11）的 MAC 地址，主机 B 单播应答，A 把映射写入 ARP 缓存，主机 C 丢弃该请求"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>ARP 解决[[下一跳]]的 IP 地址到 MAC 地址映射；先查 ==ARP 高速缓存==，没有才发请求</span></li>
+    <li data-step="4" data-anim="right"><span>ARP 请求是((广播))（目的 MAC 全 1），ARP 响应是__单播__</span></li>
+    <li data-step="5" data-anim="right"><span>请求中含源 IP、源 MAC 与目标 IP；响应返回目标 MAC，发送方写入缓存（条目会老化）</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>ARP 像在楼道里喊：“谁是 22.11？请报一下门牌号！”对的人单独回答；其他人听到不是找自己就不理会。</aside>
+</section>

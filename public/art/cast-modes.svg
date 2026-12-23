@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="244" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#617b94" opacity=".82"/><text x="32" y="41" font-size="20" fill="#617b94" font-weight="800" text-anchor="start">单播 · 一对一</text>
+<circle cx="58" cy="96" r="15" fill="#e2e9f0" stroke="#617b94" stroke-width="2.2"/><text x="58" y="102" font-size="14" fill="#40566b" font-weight="800" text-anchor="middle">源</text><circle cx="190" cy="64" r="10" fill="#fff" stroke="#66736e" stroke-width="1.8"/><circle cx="224" cy="96" r="10" fill="#fff" stroke="#66736e" stroke-width="1.8"/><circle cx="190" cy="130" r="10" fill="#fff" stroke="#66736e" stroke-width="1.8"/>
+<path d="M76,92 C118,76 146,66 176,64" fill="none" stroke="#617b94" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aB)"/><text x="126" y="170" font-size="13" fill="#66736e" font-weight="500" text-anchor="middle">只发给 1 个目的主机</text>
+<rect x="272" y="14" width="244" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="272" y="14" width="6" height="192" rx="3" fill="#a5745f" opacity=".82"/><text x="290" y="41" font-size="20" fill="#a5745f" font-weight="800" text-anchor="start">广播 · 一对全体</text>
+<circle cx="316" cy="96" r="15" fill="#f2e4dd" stroke="#a5745f" stroke-width="2.2"/><text x="316" y="102" font-size="14" fill="#784f3e" font-weight="800" text-anchor="middle">源</text>
+<circle cx="458" cy="62" r="10" fill="#fff" stroke="#66736e" stroke-width="1.8"/><path d="M334,96 Q390,60 446,62" fill="none" stroke="#a5745f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aC)"/><circle cx="476" cy="96" r="10" fill="#fff" stroke="#66736e" stroke-width="1.8"/><path d="M334,96 Q390,94 464,96" fill="none" stroke="#a5745f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aC)"/><circle cx="458" cy="132" r="10" fill="#fff" stroke="#66736e" stroke-width="1.8"/><path d="M334,96 Q390,128 446,132" fill="none" stroke="#a5745f" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aC)"/>
+<text x="394" y="170" font-size="13" fill="#66736e" font-weight="500" text-anchor="middle">同一广播域内所有主机都收到</text>
+<rect x="530" y="14" width="256" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="530" y="14" width="6" height="192" rx="3" fill="#5c7f70" opacity=".82"/><text x="548" y="41" font-size="20" fill="#5c7f70" font-weight="800" text-anchor="start">组播 · 一对一组</text>
+<circle cx="574" cy="96" r="15" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2.2"/><text x="574" y="102" font-size="14" fill="#3d594d" font-weight="800" text-anchor="middle">源</text>
+<circle cx="736" cy="62" r="10" fill="#fff" stroke="#66736e" stroke-width="1.8"/><circle cx="756" cy="96" r="10" fill="#5c7f70" stroke="#5c7f70" stroke-width="1.8"/><path d="M592,96 L744,96" fill="none" stroke="#5c7f70" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aP)"/><circle cx="736" cy="132" r="10" fill="#fff" stroke="#66736e" stroke-width="1.8"/>
+<text x="658" y="170" font-size="13" fill="#66736e" font-weight="500" text-anchor="middle">只发给加入组播组的主机</text>
+
+</svg>

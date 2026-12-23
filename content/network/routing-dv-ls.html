@@ -1,0 +1,15 @@
+<section class="comparison rows-4">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">路由算法——距离向量与链路状态</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">距离向量算法</th><th scope="col">链路状态算法</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">信息范围</th><td>分散式：只知邻居与直连链路费用</td><td>全局式：掌握全网拓扑与链路费用</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">交换内容</th><td>向邻居发送自己的整张路由表</td><td>用洪泛向全网发送相邻链路的链路状态</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">典型算法</th><td>Bellman-Ford 算法</td><td>Dijkstra 最短路径算法</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">典型协议</th><td>RIP</td><td>OSPF</td></tr>
+    </tbody>
+  </table>
+  <p data-step="6" data-anim="spotlight">距离向量只把((邻居的看法))传给邻居，收敛慢；链路状态让每台路由器拥有同一张__全网拓扑图__，各自算最短路径，收敛快。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/distance-link.svg" alt="距离向量与链路状态路由算法对比"><figcaption>距离向量只和邻居交换路由表；链路状态向全网洪泛后各自跑 Dijkstra</figcaption></figure>
+</section>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="376" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#617b94" opacity=".82"/><text x="32" y="41" font-size="20" fill="#617b94" font-weight="800" text-anchor="start">模拟信号 · 连续</text>
+<path d="M34,124 C58,78 82,78 106,124 S154,170 178,124 S226,78 250,124 S298,170 322,124 S354,98 372,112" fill="none" stroke="#617b94" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="34" y="188" font-size="16" fill="#40566b" font-weight="600" text-anchor="start">幅度随时间连续变化，可取任意值</text>
+<rect x="410" y="14" width="376" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="410" y="14" width="6" height="192" rx="3" fill="#5c7f70" opacity=".82"/><text x="428" y="41" font-size="20" fill="#5c7f70" font-weight="800" text-anchor="start">数字信号 · 离散</text>
+<path d="M430,140 L452,140 L452,86 L486,86 L486,140 L520,140 L520,86 L554,86 L554,140 L588,140 L588,86 L622,86 L622,140 L656,140 L656,86 L690,86 L690,140 L730,140 L730,86 L762,86" fill="none" stroke="#5c7f70" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="469" cy="86" r="4.5" fill="#a5745f" stroke="#fff" stroke-width="1.5"/><circle cx="503" cy="140" r="4.5" fill="#a5745f" stroke="#fff" stroke-width="1.5"/><circle cx="537" cy="86" r="4.5" fill="#a5745f" stroke="#fff" stroke-width="1.5"/><circle cx="571" cy="140" r="4.5" fill="#a5745f" stroke="#fff" stroke-width="1.5"/><circle cx="605" cy="86" r="4.5" fill="#a5745f" stroke="#fff" stroke-width="1.5"/><circle cx="639" cy="140" r="4.5" fill="#a5745f" stroke="#fff" stroke-width="1.5"/><circle cx="673" cy="86" r="4.5" fill="#a5745f" stroke="#fff" stroke-width="1.5"/><circle cx="710" cy="140" r="4.5" fill="#a5745f" stroke="#fff" stroke-width="1.5"/>
+<text x="430" y="170" font-size="16" fill="#3d594d" font-weight="600" text-anchor="start">只取 0 / 1 两种离散电平</text>
+<text x="742" y="157" font-size="17" fill="#66736e" font-weight="500" text-anchor="start">t</text>
+
+</svg>

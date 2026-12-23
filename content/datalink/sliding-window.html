@@ -4,4 +4,5 @@
   <p class="def" data-step="2" data-anim="left"><b>规范定义</b>==发送窗口== \(W_T\) 是发送方允许连续发送、尚未收到确认的帧序号范围；((接收窗口)) \(W_R\) 是接收方允许接收的帧序号范围。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像柜台一次能放几张号单：发出去的号单还没被叫到，就不能再取新号；窗口跟着确认往前滑。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>__窗口内的帧不必逐帧等待确认__；按 \( (W_T, W_R) \) 分为停止-等待（1,1）、GBN（大于 1,1）、SR（大于 1,大于 1）。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/datalink-window.svg" alt="GBN 与 SR 丢帧后的重传对比"><figcaption>发送窗口控制可连续发送的帧数；接收窗口决定是否缓存失序帧</figcaption></figure>
 </section>

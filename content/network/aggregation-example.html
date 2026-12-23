@@ -1,0 +1,12 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">路由聚合——四条 /21 路由的合并计算</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>某路由器有 4 条转发接口相同的路由：35.230.32.0/21、35.230.40.0/21、35.230.48.0/21、35.230.56.0/21。聚合后的目的网络地址是（ ） A. 35.230.0.0/19　B. 35.230.0.0/20　C. 35.230.32.0/19　D. 35.230.32.0/20</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>四个网络的第 1、2 字节相同，把第 3 字节写成 8 位二进制，找共同前缀；共同前缀越长，聚合块越小。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>32 = 0010 0000，40 = 0010 1000，48 = 0011 0000，56 = 0011 1000；前 3 位同为 001，第 4 位开始不同，故共同前缀 = 16 + 3 = 19 位。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>聚合为 [[35.230.32.0/19]]，选 ((C))；覆盖 35.230.32.0～35.230.63.255。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>聚合块大小 \(2^{32-19} = 2^{13}\) 个地址 = 32 个 /24，起点 32 按块大小对齐；32、40、48、56 都在 32～63 范围内。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/aggregation.svg" alt="四个 /21 地址块聚合成 /19 块"><figcaption>把四条路由的第三字节写成二进制找共同前缀，聚合后前缀缩短为 /19</figcaption></figure>
+</section>

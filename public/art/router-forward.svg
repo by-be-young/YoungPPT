@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="772" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#5c7f70" opacity=".82"/><text x="32" y="41" font-size="20" fill="#5c7f70" font-weight="800" text-anchor="start">路由器转发 · 查表到输出端口</text>
+<rect x="34" y="60" width="110" height="50" rx="10" fill="#fff" stroke="#617b94" stroke-width="1.4"/><text x="89" y="90" font-size="16" fill="#2c3835" font-weight="800" text-anchor="middle">输入端口</text><line x1="146" y1="85" x2="164" y2="85" stroke="#66736e" stroke-width="2" marker-end="url(#aP)" stroke-linecap="round"/><rect x="148" y="60" width="110" height="50" rx="10" fill="#fff" stroke="#a5884f" stroke-width="1.4"/><text x="203" y="90" font-size="16" fill="#2c3835" font-weight="800" text-anchor="middle">查转发表</text><line x1="260" y1="85" x2="292" y2="85" stroke="#66736e" stroke-width="2" marker-end="url(#aP)" stroke-linecap="round"/><rect x="276" y="60" width="110" height="50" rx="10" fill="#fff" stroke="#7f6e91" stroke-width="1.4"/><text x="331" y="90" font-size="16" fill="#2c3835" font-weight="800" text-anchor="middle">交换结构</text><line x1="388" y1="85" x2="424" y2="85" stroke="#66736e" stroke-width="2" marker-end="url(#aP)" stroke-linecap="round"/><rect x="408" y="60" width="110" height="50" rx="10" fill="#fff" stroke="#5c7f70" stroke-width="1.4"/><text x="463" y="90" font-size="16" fill="#2c3835" font-weight="800" text-anchor="middle">输出端口</text>
+<rect x="552" y="48" width="222" height="72" rx="11" fill="#fff" stroke="#a5745f" stroke-width="1.4"/><text x="565" y="70" font-size="14" fill="#784f3e" font-weight="700" text-anchor="start">路由选择处理机</text><text x="565" y="92" font-size="14" fill="#2c3835" font-weight="500" text-anchor="start">构造路由表</text><text x="565" y="111" font-size="14" fill="#2c3835" font-weight="500" text-anchor="start">导出转发表</text>
+<line x1="562" y1="84" x2="530" y2="84" stroke="#a5745f" stroke-width="2" marker-end="url(#aC)" stroke-linecap="round"/><line x1="148" y1="132" x2="148" y2="156" stroke="#66736e" stroke-width="1.4" stroke-dasharray="4 3" marker-end="url(#aP)" stroke-linecap="round"/><rect x="34" y="158" width="488" height="34" rx="9" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.4"/><text x="278" y="181" font-size="15" fill="#3d594d" font-weight="700" text-anchor="middle">最长前缀匹配 → 下一跳 → 重新封装帧并 TTL−1</text>
+<text x="552" y="150" font-size="14" fill="#66736e" font-weight="500" text-anchor="start">IP 首部校验</text><text x="552" y="177" font-size="13" fill="#66736e" font-weight="500" text-anchor="start">TTL 减 1，为 0 则丢弃并报 ICMP</text>
+
+</svg>

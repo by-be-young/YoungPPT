@@ -1,0 +1,7 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">BGP 协议——TCP 连接与报文首部</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>BGP 是==应用层协议==，通过 [[TCP]]（端口 179）传送报文；BGP 报文通用首部 19 B：标记 16 B、长度 2 B、类型 1 B。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>BGP 把路由消息当成普通应用数据，先建立可靠的 TCP 连接，再在连接上一问一答地交换报文。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>BGP 报文 = 通用首部 19 B + 报文主体；BGP 使用 TCP 是因为 AS 之间网络环境复杂，需要可靠传输。</p>
+</section>

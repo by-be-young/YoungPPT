@@ -8,4 +8,5 @@
     <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>填充后为 [[0111110001111101010]]；发送时再在首尾各加 01111110 作帧定界标志。</span></li>
   </ol>
   <footer data-step="5" data-anim="up"><strong>易错点</strong><span>反向核对：接收方每见 5 个连续 1 就删掉紧跟的 0，还原后正好 17 位；__别把“11111 1”里的 6 个 1 少算一处__。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/framing.svg" alt="零比特填充与首尾帧标志"><figcaption>发送端每遇 5 个连续 1 就插 0，接收端删除 5 个连续 1 后的 0，恢复原数据</figcaption></figure>
 </section>

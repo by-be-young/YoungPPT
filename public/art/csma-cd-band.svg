@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="772" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#a5745f" opacity=".82"/><text x="32" y="41" font-size="20" fill="#a5745f" font-weight="800" text-anchor="start">CSMA/CD · 争用期与最小帧长</text>
+<line x1="54" y1="88" x2="746" y2="88" stroke="#66736e" stroke-width="3" stroke-linecap="round"/>
+<rect x="76" y="96" width="64" height="40" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="108" y="122" font-size="19" fill="#40566b" font-weight="800" text-anchor="middle">A</text>
+<rect x="660" y="96" width="64" height="40" rx="8" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.4"/><text x="692" y="122" font-size="19" fill="#3d594d" font-weight="800" text-anchor="middle">B</text>
+<path d="M142,82 L320,82" fill="none" stroke="#617b94" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aB)"/><path d="M656,82 L340,82" fill="none" stroke="#a5745f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aC)"/>
+<circle cx="330" cy="82" r="16" fill="none" stroke="#a5745f" stroke-width="2.6"/><text x="330" y="53" font-size="15" fill="#784f3e" font-weight="800" text-anchor="middle">冲突</text>
+<path d="M330,112 L148,112" fill="none" stroke="#a5745f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#aC)"/><circle cx="142" cy="112" r="10" fill="#f2e4dd" stroke="#a5745f" stroke-width="2"/>
+<text x="86" y="168" font-size="14" fill="#40566b" font-weight="700" text-anchor="start">t = 0 发送</text><text x="692" y="168" font-size="14" fill="#3d594d" font-weight="700" text-anchor="end">临近 τ 时发送</text>
+<text x="360" y="168" font-size="15" fill="#784f3e" font-weight="700" text-anchor="middle">冲突信号返回最迟 2τ</text>
+<text x="470" y="53" font-size="15" fill="#66736e" font-weight="500" text-anchor="start">若 A 在 2τ 前已发完，就检测不到冲突</text>
+<rect x="508" y="130" width="250" height="42" rx="10" fill="#fff" stroke="#a5745f" stroke-width="1.4"/><text x="633" y="158" font-size="19" fill="#784f3e" font-weight="800" text-anchor="middle">帧长 ≥ 2τ × 速率</text>
+
+</svg>

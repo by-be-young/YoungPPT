@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="772" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#5c7f70" opacity=".82"/><text x="32" y="41" font-size="20" fill="#5c7f70" font-weight="800" text-anchor="start">最长前缀匹配 · 目的地址 128.96.40.66</text>
+<rect x="34" y="58" width="732" height="32" rx="8" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><text x="48" y="81" font-size="17" fill="#2c3835" font-weight="800" text-anchor="start">128.96.40.0/26</text><text x="300" y="81" font-size="16" fill="#66736e" font-weight="500" text-anchor="start">范围 .40.0～.40.63；66 > 63</text><text x="660" y="81" font-size="16" fill="#77414a" font-weight="800" text-anchor="middle">不匹配 ✗</text><rect x="34" y="100" width="732" height="32" rx="8" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><text x="48" y="123" font-size="17" fill="#2c3835" font-weight="800" text-anchor="start">128.96.42.0/24</text><text x="300" y="123" font-size="16" fill="#66736e" font-weight="500" text-anchor="start">网络号 .42.0，与 .40 不同</text><text x="660" y="123" font-size="16" fill="#77414a" font-weight="800" text-anchor="middle">不匹配 ✗</text><rect x="30" y="140" width="740" height="36" rx="10" fill="#e1ebe5" stroke="#a5745f" stroke-width="2.4"/><text x="48" y="165" font-size="17" fill="#3d594d" font-weight="800" text-anchor="start">0.0.0.0/0</text><text x="300" y="165" font-size="16" fill="#66736e" font-weight="500" text-anchor="start">默认路由兜底，前缀长 0</text><text x="660" y="165" font-size="16" fill="#784f3e" font-weight="800" text-anchor="middle">匹配 ✓ 走 R4</text>
+<text x="742" y="196" font-size="13" fill="#784f3e" font-weight="700" text-anchor="end">最长前缀匹配失败后走默认路由</text>
+
+</svg>

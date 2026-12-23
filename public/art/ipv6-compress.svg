@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="772" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#4d7579" opacity=".82"/><text x="32" y="41" font-size="20" fill="#4d7579" font-weight="800" text-anchor="start">IPv6 地址 · 零压缩与前导零省略</text>
+<rect x="34" y="48" width="734" height="42" rx="9" fill="#fff" stroke="#4d7579" stroke-width="1.4"/><text x="401" y="76" font-size="20" fill="#2c3835" font-weight="700" text-anchor="middle">2001:0DB8:0000:0000:0000:0000:1428:57AB</text>
+<rect x="34" y="104" width="734" height="42" rx="9" fill="#deebec" stroke="#4d7579" stroke-width="1.4"/><text x="401" y="132" font-size="22" fill="#335254" font-weight="800" text-anchor="middle">2001:DB8::1428:57AB</text>
+<line x1="400" y1="94" x2="400" y2="100" stroke="#4d7579" stroke-width="2" marker-end="url(#aP)" stroke-linecap="round"/>
+<text x="34" y="172" font-size="15" fill="#2c3835" font-weight="600" text-anchor="start">① 每组前导 0 可省略；</text><text x="232" y="172" font-size="15" fill="#2c3835" font-weight="600" text-anchor="start">② 连续多组 0 用 :: 代替；</text><text x="474" y="172" font-size="15" fill="#77414a" font-weight="600" text-anchor="start">③ :: 在全地址中只能出现一次。</text>
+<circle cx="394" cy="120" r="40" fill="none" stroke="#a5745f" stroke-width="2"/>
+
+</svg>

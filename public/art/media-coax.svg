@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="440" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#a5745f" opacity=".82"/><text x="32" y="41" font-size="20" fill="#a5745f" font-weight="800" text-anchor="start">同轴电缆 · 由内到外四层</text>
+<text x="36" y="66" font-size="15" fill="#66736e" font-weight="500" text-anchor="start">外导体包住内导体，干扰被屏蔽层挡在外侧</text>
+<line x1="40" y1="118" x2="236" y2="118" stroke="#b87957" stroke-width="10" stroke-linecap="round"/>
+<line x1="236" y1="118" x2="348" y2="118" stroke="#f4eadf" stroke-width="34" stroke-linecap="round"/>
+<rect x="236" y="100" width="112" height="36" rx="4" fill="none" stroke="#a5884f" stroke-width="4" stroke-dasharray="3 3"/>
+<line x1="348" y1="118" x2="414" y2="118" stroke="#5c7f70" stroke-width="52" stroke-linecap="round"/>
+<line x1="348" y1="118" x2="414" y2="118" stroke="#3d594d" stroke-width="44" stroke-linecap="round"/>
+<line x1="404" y1="118" x2="430" y2="118" stroke="#2c3835" stroke-width="6" stroke-linecap="round"/>
+<text x="32" y="168" font-size="13" fill="#2c3835" font-weight="500" text-anchor="start">① 内导体</text><text x="120" y="168" font-size="13" fill="#2c3835" font-weight="500" text-anchor="start">② 绝缘</text><text x="214" y="168" font-size="13" fill="#2c3835" font-weight="500" text-anchor="start">③ 屏蔽层</text><text x="336" y="168" font-size="13" fill="#2c3835" font-weight="500" text-anchor="start">④ 护套</text>
+<line x1="60" y1="154" x2="60" y2="128" stroke="#66736e" stroke-width="1" marker-end="url(#aC)" stroke-linecap="round"/><line x1="150" y1="154" x2="220" y2="144" stroke="#66736e" stroke-width="1" marker-end="url(#aC)" stroke-linecap="round"/><line x1="258" y1="154" x2="330" y2="144" stroke="#66736e" stroke-width="1" marker-end="url(#aC)" stroke-linecap="round"/><line x1="376" y1="154" x2="416" y2="138" stroke="#66736e" stroke-width="1" marker-end="url(#aC)" stroke-linecap="round"/>
+<rect x="474" y="14" width="312" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="474" y="14" width="6" height="192" rx="3" fill="#617b94" opacity=".82"/><text x="492" y="41" font-size="20" fill="#617b94" font-weight="800" text-anchor="start">双绞线 · 两线互相绞合</text>
+<path d="M500,80 C520,54 540,106 560,80 S600,54 620,80 S660,106 680,80 S720,54 750,80" fill="none" stroke="#a5745f" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M500,128 C520,102 540,154 560,128 S600,102 620,128 S660,154 680,128 S720,102 750,128" fill="none" stroke="#617b94" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="500" y="178" font-size="15" fill="#66736e" font-weight="500" text-anchor="start">每两线一组，绞距抵消外部干扰</text>
+
+</svg>

@@ -1,0 +1,7 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">ICMP 差错报文——数据字段的内容</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>ICMP 差错报告报文的数据部分是==收到的 IP 数据报首部 + 该数据报数据部分的前 8 字节==；这样源主机才能知道是哪个数据报出错。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像退货时附上原包裹的面单和里面东西的一小角，寄件人一看就知道是哪件货出了问题。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>((8 字节))正好覆盖传输层首部（TCP/UDP 的==源端口、目的端口==与序号等前 8 字节），便于上层定位出错的连接或进程。</p>
+</section>

@@ -1,0 +1,12 @@
+<section class="figure four">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">IP 数据报分片——MTU 与分片字段</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-fragmentation.svg" alt="总长 3820 B 的 IP 数据报（20 B 首部 + 3800 B 数据）经长度不超过 1420 B 的分片限制分成 3 片：数据 1400、1400、1000 B，片偏移 0、175、350，MF 为 1、1、0"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>链路层帧的数据字段上限称为 ((MTU))，以太网 MTU 为 ==1500 B==；数据报超过 MTU 就要分片</span></li>
+    <li data-step="4" data-anim="right"><span>各分片有各自的 IP 首部，总长度、MF 与片偏移不同，但[[标识相同]]</span></li>
+    <li data-step="5" data-anim="right"><span>除最后一片外，每片数据长度必须是 ==8 B 的整数倍==，片偏移才能取整数</span></li>
+    <li data-step="6" data-anim="right"><span>MF=1 表示后面还有分片，MF=0 表示最后一片或未分片；DF=1 时禁止分片</span></li>
+  </ul>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗批注</b>像把超长行李拆成几个标准箱子：每箱都贴同一运单号（标识），再写明本箱在整车里的位置（片偏移）。</aside>
+</section>

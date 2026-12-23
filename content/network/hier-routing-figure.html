@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">层次路由——自治系统与网关协议</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-as.svg" alt="自治系统 AS1 与 AS2 内部运行 IGP（如 RIP 或 OSPF），边界路由器之间运行 EGP（BGP）交换跨 AS 的可达性信息"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>因特网规模大、各机构不愿公开内部路由，采用==分层次的路由选择==</span></li>
+    <li data-step="4" data-anim="right"><span>AS 内部用 [[IGP]]：RIP、OSPF；AS 之间用 ((EGP))：BGP</span></li>
+    <li data-step="5" data-anim="right"><span>边界路由器位于 AS 边缘，同时参与内部与外部的路由交换</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像各省高速各自管理内部路线（IGP），跨省长途才由全国性的协议（BGP）告诉彼此“从哪个省能到哪个省”。</aside>
+</section>

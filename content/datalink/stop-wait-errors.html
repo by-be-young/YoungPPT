@@ -11,4 +11,5 @@
     </tbody>
   </table>
   <p data-step="6" data-anim="spotlight">发送方每发一帧都启动__超时计时器__并保留副本；接收方对重复帧“丢弃并重发确认”。数据帧和 ACK 都必须[[编号]]，才能识别((重复帧))。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/stop-wait.svg" alt="停止等待协议的确认与超时重传时序"><figcaption>数据帧或确认帧丢失都靠超时重传；确认迟到要丢弃重复帧并重发确认</figcaption></figure>
 </section>

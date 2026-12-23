@@ -1,0 +1,15 @@
+<section class="comparison wide rows-4">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">分类 IPv4 地址——A、B、C 三类</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">A 类</th><th scope="col">B 类</th><th scope="col">C 类</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">首位前缀</th><td>0</td><td>10</td><td>110</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">首字节范围</th><td>1～126</td><td>128～191</td><td>192～223</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">网络号位数</th><td>8 位</td><td>16 位</td><td>24 位</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">每网可用主机数</th><td>\(2^{24}-2\)</td><td>\(2^{16}-2\)</td><td>\(2^{8}-2\)</td></tr>
+    </tbody>
+  </table>
+  <p data-step="6" data-anim="spotlight">A、B、C 的网络号位数依次为 ==8、16、24==；网络号越短，网络越少而每个网络的主机越多；((每网可用主机数))都要在主机位全 0、全 1 之外再减 2。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/ipv4-class.svg" alt="A 到 E 五类 IPv4 地址前缀与范围"><figcaption>看首字节前缀识别 A/B/C 类：默认前缀分别为 /8、/16、/24</figcaption></figure>
+</section>

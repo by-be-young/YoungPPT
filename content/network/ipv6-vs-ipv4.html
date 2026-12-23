@@ -1,0 +1,14 @@
+<section class="comparison rows-4">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">IPv6 与 IPv4——首部与机制对比</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">IPv4</th><th scope="col">IPv6</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">地址长度</th><td>32 位（4 B）</td><td>128 位（16 B）</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">首部与分片</th><td>固定 20 B，有首部检验和；路由器可分片</td><td>固定 40 B，无检验和；只能在源主机分片</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">首部字段</th><td>有协议、总长度、服务类型字段</td><td>改为下一个首部、有效载荷长度、通信量类</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">配置与延伸</th><td>常借助 DHCP 配置；超长报文靠分片或 DF 处理</td><td>支持即插即用；由 ICMPv6 分组过大报文通知源主机调整</td></tr>
+    </tbody>
+  </table>
+  <p data-step="6" data-anim="spotlight">IPv6 的核心变化：==地址 128 位==、((固定 40 B 首部))、__路由器不分片__；去掉首部检验和以加快每跳处理，用下一个首部字段替代协议字段。</p>
+</section>

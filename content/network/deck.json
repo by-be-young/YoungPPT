@@ -1,0 +1,732 @@
+{
+  "title": "计算机网络网络层",
+  "category": "计网",
+  "tags": [
+    "计算机网络",
+    "网络层",
+    "408",
+    "考研",
+    "IPv4",
+    "CIDR",
+    "路由协议"
+  ],
+  "date": "2026-12-23",
+  "description": "按 408 考研考纲整理网络层：从网络层功能、IPv4 数据报与地址、子网划分与 CIDR，到 ARP、DHCP、ICMP、IPv6、路由算法与 RIP/OSPF/BGP、组播、移动 IP 与路由器设备，配手绘图解、圈点勾画与随堂例题。",
+  "accent": "#416c5c",
+  "pages": [
+    {
+      "file": "cover.html",
+      "title": "计算机网络网络层",
+      "type": "cover",
+      "tone": "teal"
+    },
+    {
+      "file": "concept.html",
+      "title": "网络层——源主机到目的主机的分组交付",
+      "type": "concept",
+      "tone": "blue"
+    },
+    {
+      "file": "map.html",
+      "title": "网络层知识地图",
+      "type": "map6",
+      "tone": "sage"
+    },
+    {
+      "file": "chapter-01.html",
+      "title": "功能与数据报：本章思维导图",
+      "type": "map4",
+      "tone": "blue"
+    },
+    {
+      "file": "network-functions.html",
+      "title": "网络层功能——路由、互联与拥塞控制",
+      "type": "terms3",
+      "tone": "clay"
+    },
+    {
+      "file": "protocol-stack.html",
+      "title": "网络层协议——TCP/IP 协议栈定位",
+      "type": "figure",
+      "tone": "teal"
+    },
+    {
+      "file": "ipv4-header.html",
+      "title": "IPv4 首部——固定部分字段布局",
+      "type": "figure",
+      "tone": "mauve"
+    },
+    {
+      "file": "ipv4-fields-a.html",
+      "title": "IPv4 首部字段——版本长度与分片标识",
+      "type": "terms6",
+      "tone": "sage"
+    },
+    {
+      "file": "ipv4-fields-b.html",
+      "title": "IPv4 首部——片偏移、TTL与地址",
+      "type": "terms6",
+      "tone": "ochre"
+    },
+    {
+      "file": "ipv4-units.html",
+      "title": "IPv4 首部——长度与片偏移单位",
+      "type": "term",
+      "tone": "rose"
+    },
+    {
+      "file": "fragmentation.html",
+      "title": "IP 数据报分片——MTU 与分片字段",
+      "type": "figure4",
+      "tone": "blue"
+    },
+    {
+      "file": "fragmentation-example.html",
+      "title": "IP 数据报分片——1420 B 例题",
+      "type": "example",
+      "tone": "clay"
+    },
+    {
+      "file": "protocol-numbers.html",
+      "title": "IPv4 首部——协议字段常见取值",
+      "type": "terms6",
+      "tone": "teal"
+    },
+    {
+      "file": "chapter-02.html",
+      "title": "IPv4 地址：本章思维导图",
+      "type": "map4",
+      "tone": "mauve"
+    },
+    {
+      "file": "ipv4-address.html",
+      "title": "IPv4 地址——网络号与主机号",
+      "type": "term",
+      "tone": "sage"
+    },
+    {
+      "file": "classful-address.html",
+      "title": "分类 IPv4 地址——A、B、C 三类",
+      "type": "table3-4r",
+      "tone": "clay"
+    },
+    {
+      "file": "classful-de.html",
+      "title": "分类 IPv4 地址——D 类与 E 类",
+      "type": "terms2",
+      "tone": "ochre"
+    },
+    {
+      "file": "special-addresses.html",
+      "title": "特殊 IPv4 地址——六种用途与限制",
+      "type": "terms6",
+      "tone": "rose"
+    },
+    {
+      "file": "private-address.html",
+      "title": "私有 IPv4 地址——三段地址范围",
+      "type": "terms3",
+      "tone": "blue"
+    },
+    {
+      "file": "nat-figure.html",
+      "title": "网络地址转换——私有地址到全球地址",
+      "type": "figure",
+      "tone": "teal"
+    },
+    {
+      "file": "nat-example.html",
+      "title": "网络地址转换——NAT 转换表例题",
+      "type": "example",
+      "tone": "clay"
+    },
+    {
+      "file": "nat-limit.html",
+      "title": "网络地址转换——NAT 的作用与局限",
+      "type": "term",
+      "tone": "mauve"
+    },
+    {
+      "file": "chapter-03.html",
+      "title": "子网划分与 CIDR：本章思维导图",
+      "type": "map4",
+      "tone": "ochre"
+    },
+    {
+      "file": "subnet-need.html",
+      "title": "子网划分——三级 IPv4 地址结构",
+      "type": "term",
+      "tone": "rose"
+    },
+    {
+      "file": "subnet-mask.html",
+      "title": "子网掩码——按位与求网络地址",
+      "type": "figure",
+      "tone": "blue"
+    },
+    {
+      "file": "subnet-example1.html",
+      "title": "子网掩码——同一 IP 配不同掩码",
+      "type": "example",
+      "tone": "clay"
+    },
+    {
+      "file": "subnet-broadcast.html",
+      "title": "子网广播——直接广播地址的求法",
+      "type": "example",
+      "tone": "sage"
+    },
+    {
+      "file": "subnet-count.html",
+      "title": "子网划分——子网数与可用主机数",
+      "type": "formula3",
+      "tone": "mauve"
+    },
+    {
+      "file": "subnet-forward.html",
+      "title": "分组转发——使用子网时的转发步骤",
+      "type": "steps6",
+      "tone": "teal"
+    },
+    {
+      "file": "cidr-term.html",
+      "title": "无分类编址 CIDR——网络前缀与地址块",
+      "type": "term",
+      "tone": "ochre"
+    },
+    {
+      "file": "cidr-block.html",
+      "title": "CIDR 地址块——/20 地址块计算",
+      "type": "example",
+      "tone": "rose"
+    },
+    {
+      "file": "cidr-practice.html",
+      "title": "CIDR 地址块——/27 主机位计算",
+      "type": "practice",
+      "tone": "blue"
+    },
+    {
+      "file": "route-aggregation.html",
+      "title": "路由聚合——CIDR 构成超网",
+      "type": "figure",
+      "tone": "sage"
+    },
+    {
+      "file": "aggregation-example.html",
+      "title": "路由聚合——四条 /21 路由的合并计算",
+      "type": "example",
+      "tone": "clay"
+    },
+    {
+      "file": "longest-prefix.html",
+      "title": "最长前缀匹配——CIDR 路由选择规则",
+      "type": "term",
+      "tone": "mauve"
+    },
+    {
+      "file": "longest-prefix-example.html",
+      "title": "最长前缀匹配——下一跳路由选择例题",
+      "type": "example",
+      "tone": "ochre"
+    },
+    {
+      "file": "chapter-04.html",
+      "title": "地址解析与辅助协议：本章思维导图",
+      "type": "map4",
+      "tone": "teal"
+    },
+    {
+      "file": "arp-figure.html",
+      "title": "ARP 协议——广播请求与单播应答",
+      "type": "figure",
+      "tone": "blue"
+    },
+    {
+      "file": "arp-flow.html",
+      "title": "ARP 协议——地址解析的四个步骤",
+      "type": "flow",
+      "tone": "clay"
+    },
+    {
+      "file": "arp-cases.html",
+      "title": "ARP 协议——四种典型解析情形",
+      "type": "terms",
+      "tone": "sage"
+    },
+    {
+      "file": "arp-example.html",
+      "title": "ARP 解析次数——跨 5 个路由器",
+      "type": "example",
+      "tone": "mauve"
+    },
+    {
+      "file": "dhcp-term.html",
+      "title": "DHCP 协议——动态配置 IP 地址",
+      "type": "term",
+      "tone": "ochre"
+    },
+    {
+      "file": "dhcp-flow.html",
+      "title": "DHCP 协议——获取地址的四步交互",
+      "type": "flow",
+      "tone": "teal"
+    },
+    {
+      "file": "icmp-figure.html",
+      "title": "ICMP 协议——报文格式与封装",
+      "type": "figure",
+      "tone": "rose"
+    },
+    {
+      "file": "icmp-errors.html",
+      "title": "ICMP 差错报告报文——五种类型",
+      "type": "terms5",
+      "tone": "blue"
+    },
+    {
+      "file": "icmp-no-send.html",
+      "title": "ICMP 差错报告——不发送的四种情形",
+      "type": "terms",
+      "tone": "clay"
+    },
+    {
+      "file": "icmp-query.html",
+      "title": "ICMP 询问报文——四种查询类型",
+      "type": "terms",
+      "tone": "sage"
+    },
+    {
+      "file": "icmp-app.html",
+      "title": "ICMP 应用——PING 与路径跟踪",
+      "type": "terms2",
+      "tone": "ochre"
+    },
+    {
+      "file": "icmp-error-data.html",
+      "title": "ICMP 差错报文——数据字段的内容",
+      "type": "term",
+      "tone": "mauve"
+    },
+    {
+      "file": "protocol-compare.html",
+      "title": "辅助协议——ARP、DHCP、ICMP",
+      "type": "table3",
+      "tone": "teal"
+    },
+    {
+      "file": "chapter-05.html",
+      "title": "IPv6：本章思维导图",
+      "type": "map4",
+      "tone": "olive"
+    },
+    {
+      "file": "ipv6-need.html",
+      "title": "IPv6——IPv4 地址耗尽的应对",
+      "type": "terms2",
+      "tone": "blue"
+    },
+    {
+      "file": "ipv6-features.html",
+      "title": "IPv6 主要特点——地址、首部与分片",
+      "type": "terms6",
+      "tone": "clay"
+    },
+    {
+      "file": "ipv6-header.html",
+      "title": "IPv6 首部——40 B 与八个字段",
+      "type": "figure4",
+      "tone": "sage"
+    },
+    {
+      "file": "ipv6-vs-ipv4.html",
+      "title": "IPv6 与 IPv4——首部与机制对比",
+      "type": "table-4r",
+      "tone": "mauve"
+    },
+    {
+      "file": "ipv6-address.html",
+      "title": "IPv6 地址——冒号十六进制与零压缩",
+      "type": "term",
+      "tone": "ochre"
+    },
+    {
+      "file": "ipv6-address-example.html",
+      "title": "IPv6 地址——零压缩与展开的写法",
+      "type": "example",
+      "tone": "rose"
+    },
+    {
+      "file": "ipv6-types.html",
+      "title": "IPv6 地址类型——单播、多播与任播",
+      "type": "terms3",
+      "tone": "teal"
+    },
+    {
+      "file": "ipv6-transition.html",
+      "title": "IPv6 过渡——双栈协议与隧道技术",
+      "type": "terms2",
+      "tone": "blue"
+    },
+    {
+      "file": "chapter-06.html",
+      "title": "路由算法与层次路由：本章思维导图",
+      "type": "map4",
+      "tone": "teal"
+    },
+    {
+      "file": "routing-goal.html",
+      "title": "路由选择——最佳路由与度量",
+      "type": "term",
+      "tone": "clay"
+    },
+    {
+      "file": "routing-static-dynamic.html",
+      "title": "路由算法——静态路由与动态路由",
+      "type": "table",
+      "tone": "sage"
+    },
+    {
+      "file": "routing-dv-ls.html",
+      "title": "路由算法——距离向量与链路状态",
+      "type": "table-4r",
+      "tone": "mauve"
+    },
+    {
+      "file": "as-concept.html",
+      "title": "自治系统——内部网关与外部网关",
+      "type": "term",
+      "tone": "ochre"
+    },
+    {
+      "file": "hier-routing-figure.html",
+      "title": "层次路由——自治系统与网关协议",
+      "type": "figure",
+      "tone": "rose"
+    },
+    {
+      "file": "routing-table-basic.html",
+      "title": "路由表——表项字段与含义",
+      "type": "term",
+      "tone": "blue"
+    },
+    {
+      "file": "chapter-07.html",
+      "title": "RIP 协议：本章思维导图",
+      "type": "map4",
+      "tone": "olive"
+    },
+    {
+      "file": "rip-basics.html",
+      "title": "RIP 协议——距离向量路由选择协议",
+      "type": "term",
+      "tone": "teal"
+    },
+    {
+      "file": "rip-distance.html",
+      "title": "RIP 度量——跳数与不可达距离",
+      "type": "term",
+      "tone": "clay"
+    },
+    {
+      "file": "rip-questions.html",
+      "title": "RIP 协议——交换信息的三个问题",
+      "type": "terms3",
+      "tone": "sage"
+    },
+    {
+      "file": "dv-algorithm.html",
+      "title": "距离向量算法——RIP 路由表更新步骤",
+      "type": "flow",
+      "tone": "mauve"
+    },
+    {
+      "file": "rip-update-example.html",
+      "title": "RIP 路由更新——R6 与 R4 例题",
+      "type": "example",
+      "tone": "ochre"
+    },
+    {
+      "file": "dv-vector-example.html",
+      "title": "距离向量算法——C 到各结点的最短路径",
+      "type": "example",
+      "tone": "blue"
+    },
+    {
+      "file": "rip-packet.html",
+      "title": "RIP 报文——首部与路由项格式",
+      "type": "figure",
+      "tone": "teal"
+    },
+    {
+      "file": "rip-slow.html",
+      "title": "RIP 慢收敛——坏消息传得慢",
+      "type": "figure",
+      "tone": "rose"
+    },
+    {
+      "file": "rip-convergence.html",
+      "title": "RIP 协议——慢收敛的抑制措施",
+      "type": "term",
+      "tone": "ochre"
+    },
+    {
+      "file": "chapter-08.html",
+      "title": "OSPF 协议：本章思维导图",
+      "type": "map4",
+      "tone": "mauve"
+    },
+    {
+      "file": "ospf-basics.html",
+      "title": "OSPF 协议——链路状态路由协议",
+      "type": "term",
+      "tone": "blue"
+    },
+    {
+      "file": "ospf-questions.html",
+      "title": "OSPF 协议——交换信息的三个问题",
+      "type": "terms3",
+      "tone": "clay"
+    },
+    {
+      "file": "link-state-steps.html",
+      "title": "链路状态算法——OSPF 的六个步骤",
+      "type": "steps6",
+      "tone": "sage"
+    },
+    {
+      "file": "ospf-packet-types.html",
+      "title": "OSPF 协议——五种分组类型",
+      "type": "terms5",
+      "tone": "mauve"
+    },
+    {
+      "file": "ospf-encap.html",
+      "title": "OSPF 协议——IP 数据报直接封装",
+      "type": "term",
+      "tone": "ochre"
+    },
+    {
+      "file": "ospf-area-figure.html",
+      "title": "OSPF 区域——主干区域与区域划分",
+      "type": "figure4",
+      "tone": "rose"
+    },
+    {
+      "file": "ospf-router-roles.html",
+      "title": "OSPF 路由器——四类角色划分",
+      "type": "terms",
+      "tone": "teal"
+    },
+    {
+      "file": "ospf-other.html",
+      "title": "OSPF 协议——主要特点与适用场景",
+      "type": "terms3",
+      "tone": "blue"
+    },
+    {
+      "file": "chapter-09.html",
+      "title": "BGP 协议：本章思维导图",
+      "type": "map4",
+      "tone": "sage"
+    },
+    {
+      "file": "bgp-basics.html",
+      "title": "BGP 协议——外部网关与路径向量",
+      "type": "term",
+      "tone": "clay"
+    },
+    {
+      "file": "bgp-questions.html",
+      "title": "BGP 协议——交换信息的三个问题",
+      "type": "terms3",
+      "tone": "mauve"
+    },
+    {
+      "file": "bgp-speaker-figure.html",
+      "title": "BGP 发言人——跨自治系统的路由交换",
+      "type": "figure",
+      "tone": "ochre"
+    },
+    {
+      "file": "bgp-path.html",
+      "title": "BGP 路径向量——AS 路径的通告",
+      "type": "term",
+      "tone": "teal"
+    },
+    {
+      "file": "bgp-encap.html",
+      "title": "BGP 协议——TCP 连接与报文首部",
+      "type": "term",
+      "tone": "rose"
+    },
+    {
+      "file": "bgp-messages.html",
+      "title": "BGP 报文——四种报文类型",
+      "type": "terms",
+      "tone": "blue"
+    },
+    {
+      "file": "bgp-features.html",
+      "title": "BGP 协议——路径向量与策略特点",
+      "type": "terms3",
+      "tone": "mauve"
+    },
+    {
+      "file": "chapter-10.html",
+      "title": "路由协议比较：本章思维导图",
+      "type": "map4",
+      "tone": "teal"
+    },
+    {
+      "file": "routing-compare.html",
+      "title": "路由协议——RIP、OSPF 与 BGP",
+      "type": "table3-4r",
+      "tone": "clay"
+    },
+    {
+      "file": "routing-encap.html",
+      "title": "路由协议——传输层封装方式对比",
+      "type": "terms3",
+      "tone": "sage"
+    },
+    {
+      "file": "routing-metric.html",
+      "title": "路由协议——度量与交换范围对比",
+      "type": "table",
+      "tone": "blue"
+    },
+    {
+      "file": "routing-exam-points.html",
+      "title": "路由协议——常考判断与易错点",
+      "type": "term",
+      "tone": "ochre"
+    },
+    {
+      "file": "chapter-11.html",
+      "title": "IP 组播：本章思维导图",
+      "type": "map4",
+      "tone": "ochre"
+    },
+    {
+      "file": "transmission-modes.html",
+      "title": "IP 传输方式——单播、广播与组播",
+      "type": "table3",
+      "tone": "rose"
+    },
+    {
+      "file": "multicast-concept.html",
+      "title": "IP 组播——一对多的高效传输",
+      "type": "term",
+      "tone": "blue"
+    },
+    {
+      "file": "multicast-address.html",
+      "title": "IP 组播地址——D 类地址范围",
+      "type": "term",
+      "tone": "clay"
+    },
+    {
+      "file": "multicast-mac.html",
+      "title": "硬件组播——IP 组播到 MAC 映射",
+      "type": "figure",
+      "tone": "sage"
+    },
+    {
+      "file": "igmp-role.html",
+      "title": "IGMP 协议——本地组播成员管理",
+      "type": "term",
+      "tone": "mauve"
+    },
+    {
+      "file": "igmp-stages.html",
+      "title": "IGMP 工作——加入与探询两个阶段",
+      "type": "terms2",
+      "tone": "ochre"
+    },
+    {
+      "file": "multicast-routing-tree.html",
+      "title": "组播路由——组播转发树的构造",
+      "type": "term",
+      "tone": "teal"
+    },
+    {
+      "file": "multicast-routing-methods.html",
+      "title": "组播路由——三种常用路由选择方法",
+      "type": "terms3",
+      "tone": "blue"
+    },
+    {
+      "file": "igmp-vs-routing.html",
+      "title": "组播协议——IGMP 与组播路由协议",
+      "type": "table",
+      "tone": "clay"
+    },
+    {
+      "file": "chapter-12.html",
+      "title": "移动 IP 与网络设备：本章思维导图",
+      "type": "map4",
+      "tone": "teal"
+    },
+    {
+      "file": "mobile-concepts.html",
+      "title": "移动 IP——五个基本概念",
+      "type": "terms5",
+      "tone": "mauve"
+    },
+    {
+      "file": "mobile-figure.html",
+      "title": "移动 IP 通信——归属网络与外部网络",
+      "type": "figure",
+      "tone": "ochre"
+    },
+    {
+      "file": "mobile-flow.html",
+      "title": "移动 IP 通信——获取转交地址到交付",
+      "type": "flow",
+      "tone": "rose"
+    },
+    {
+      "file": "router-figure.html",
+      "title": "路由器——组成部件与分组转发路径",
+      "type": "figure4",
+      "tone": "blue"
+    },
+    {
+      "file": "router-ports.html",
+      "title": "路由器——输入端口、交换结构与输出端口",
+      "type": "terms3",
+      "tone": "sage"
+    },
+    {
+      "file": "routing-vs-forwarding.html",
+      "title": "路由选择与分组转发——两个过程的区别",
+      "type": "table",
+      "tone": "clay"
+    },
+    {
+      "file": "routing-table-term.html",
+      "title": "路由表与转发表——表项与关系",
+      "type": "terms2",
+      "tone": "mauve"
+    },
+    {
+      "file": "layer-devices.html",
+      "title": "网络层设备——集线器、网桥与路由器",
+      "type": "table3-4r",
+      "tone": "ochre"
+    },
+    {
+      "file": "forwarding-practice.html",
+      "title": "分组转发——直接交付与默认网关判断",
+      "type": "practice",
+      "tone": "teal"
+    },
+    {
+      "file": "end.html",
+      "title": "网络层综合自测",
+      "type": "end",
+      "tone": "sage"
+    }
+  ]
+}

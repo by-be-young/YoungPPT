@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">IPv4 首部——固定部分字段布局</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/ipv4-header.svg" alt="IPv4 首部 5 行 × 32 位字段布局：版本、首部长度、区分服务、总长度、标识、标志、片偏移、TTL、协议、首部检验和、源与目的 IP 地址"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>固定首部 ==20 B==，共 5 行 × 32 位；首部长度字段以 4 B 为单位，最小为 5</span></li>
+    <li data-step="4" data-anim="right"><span>总长度以 1 B 为单位（首部 + 数据）；((片偏移))以 8 B 为单位</span></li>
+    <li data-step="5" data-anim="right"><span>首部检验和只检验((首部))，每经过一个路由器都要重新计算；TTL 每跳减 1</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>首部像快递面单：写清版本、长度、去哪儿、还能中转几次；数据部分才是真正要送的包裹。</aside>
+</section>

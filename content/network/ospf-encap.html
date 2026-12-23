@@ -1,0 +1,7 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">OSPF 协议——IP 数据报直接封装</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>OSPF 不使用 TCP 或 UDP，而是把 OSPF 分组==直接封装在 IP 数据报==中传送，IP 首部协议字段值为 [[89]]。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>OSPF 报文不走传输层的“快递柜台”，直接装进 IP 信封寄出，省去一层封装开销。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>OSPF 分组首部之后是类型 1～5 的分组主体；OSPF 只关心自治系统内部的链路状态，与整个互联网规模无直接关系。</p>
+</section>

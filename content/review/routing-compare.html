@@ -11,4 +11,5 @@
     </tbody>
   </table>
   <p data-step="6" data-anim="spotlight">口诀：距离向量“只告诉邻居我多远”，链路状态“告诉所有人我连谁”。自治系统内用 IGP（RIP、OSPF），自治系统之间用 EGP，常用 **==BGP-4==**（封在 TCP 中，端口 179）。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/distance-link.svg" alt="距离向量与链路状态路由算法对比"><figcaption>距离向量只和邻居交换路由表；链路状态向全网洪泛后各自运行 Dijkstra</figcaption></figure>
 </section>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="376" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#617b94" opacity=".82"/><text x="32" y="41" font-size="20" fill="#617b94" font-weight="800" text-anchor="start">奈氏准则 · 理想低通</text>
+<text x="36" y="76" font-size="26" fill="#40566b" font-weight="800" text-anchor="start">C = 2W · log₂V</text>
+<text x="36" y="108" font-size="16" fill="#66736e" font-weight="500" text-anchor="start">W：带宽（Hz）    V：码元进制数</text>
+<text x="36" y="140" font-size="16" fill="#2c3835" font-weight="600" text-anchor="start">理想无噪声：码元速率最高 2W Baud</text>
+<text x="36" y="168" font-size="14" fill="#66736e" font-weight="500" text-anchor="start">限制码元速率，不限制每个码元带多少 bit</text>
+<rect x="410" y="14" width="376" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="410" y="14" width="6" height="192" rx="3" fill="#7f6e91" opacity=".82"/><text x="428" y="41" font-size="20" fill="#7f6e91" font-weight="800" text-anchor="start">香农定理 · 有噪信道</text>
+<text x="432" y="76" font-size="26" fill="#574867" font-weight="800" text-anchor="start">C = W · log₂(1 + S/N)</text>
+<text x="432" y="108" font-size="16" fill="#66736e" font-weight="500" text-anchor="start">W：带宽（Hz）    S/N：信噪比（比值）</text>
+<text x="432" y="140" font-size="16" fill="#2c3835" font-weight="600" text-anchor="start">有噪声：速率上限由带宽与信噪比共同决定</text>
+<text x="432" y="168" font-size="14" fill="#66736e" font-weight="500" text-anchor="start">信噪比用 dB 给出时，先换算 S/N = 10^(dB/10)</text>
+<rect x="274" y="184" width="252" height="28" rx="14" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.4"/>
+<text x="400" y="204" font-size="15" fill="#3d594d" font-weight="800" text-anchor="middle">两者同时约束时，取较小值</text>
+
+</svg>

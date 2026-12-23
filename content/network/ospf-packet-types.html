@@ -1,0 +1,12 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">OSPF 协议——五种分组类型</h1>
+  <div class="cards five">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>问候分组 Hello</h2><p>发现邻居、建立并维护邻居关系</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>数据库描述分组 DD</h2><p>向邻站给出自己链路状态数据库的摘要</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>链路状态请求分组 LSR</h2><p>请求自己没有的或比自己更新的链路状态</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>链路状态更新分组 LSU</h2><p>洪泛发送链路状态更新，是 OSPF 的核心分组</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>链路状态确认分组 LSAck</h2><p>对收到的 LSU 进行确认</p></article>
+  </div>
+  <p class="foot" data-step="7" data-anim="spotlight">OSPF 五种分组：==Hello、DD、LSR、LSU、LSAck==；((LSU))负责更新，((LSAck))负责确认，其余负责发现与请求。</p>
+</section>

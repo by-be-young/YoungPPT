@@ -1,0 +1,12 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">子网掩码——同一 IP 配不同掩码</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>已知 IP 地址 141.14.72.24，分别求子网掩码为 255.255.192.0 和 255.255.224.0 时的网络地址。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>网络地址 = IP 地址与子网掩码逐位相与；前两个字节 141.14 与 255.255 相与不变，只需把第三字节 72 与掩码第三字节相与。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>72 = 0100 1000；192 = 1100 0000 → 相与得 0100 0000 = 64；224 = 1110 0000 → 相与仍得 0100 0000 = 64。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>掩码 255.255.192.0（/18）时网络地址 [[141.14.64.0]]；掩码 255.255.224.0（/19）时网络地址仍为 [[141.14.64.0]]。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>/18 的第三字节范围 64～127，/19 的第三字节范围 64～95，72 都落在以 64 开头的块内，故网络地址都是 141.14.64.0。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/subnet-mask.svg" alt="同一 IP 与掩码按位与求网络地址"><figcaption>掩码 1 对应网络位，按位与保留网络前缀；同一 IP 配不同掩码网络地址不同</figcaption></figure>
+</section>

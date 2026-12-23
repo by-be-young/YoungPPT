@@ -1,0 +1,7 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">路由协议——常考判断与易错点</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>RIP、OSPF 是内部网关协议，BGP 是外部网关协议；RIP 和 BGP 属于应用层协议，OSPF 是网络层协议（直接封装在 IP 中）。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>虽然都在谈“网络层的路由”，但它们的报文不一定住在网络层：RIP 借 UDP、BGP 借 TCP，只有 OSPF 直接搭 IP 的便车。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>易错：RIP 最大距离 15 不是 16；OSPF 用((洪泛))而非广播整个路由表；BGP 不是“最短路径”协议而是((路径向量+策略))；OSPF 协议号 89、BGP 端口 179、RIP 端口 520。</p>
+</section>

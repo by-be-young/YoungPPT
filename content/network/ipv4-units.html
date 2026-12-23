@@ -1,0 +1,7 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">IPv4 首部——长度与片偏移单位</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>首部长度以 ==4 B== 为 1 个单位（值 5 表示 20 B）；总长度以 __1 B__ 为单位；片偏移以 [[8 B]] 为单位。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>把首部长度想成“按 4 字节一格量”，片偏移是“按 8 字节一格数”；单位记混，长度和偏移都会算错。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>首部长度字段 = 6 → 首部 6×4 = 24 B；片偏移 = 175 → 数据起点 175×8 = 1400 B；可选字段最长 40 B，首部最长 60 B。</p>
+</section>

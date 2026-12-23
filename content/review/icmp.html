@@ -8,4 +8,5 @@
     <article data-step="5" data-anim="flip"><span>04</span><h2>改变路由（重定向）</h2><p>告知主机存在更好的路由</p></article>
   </div>
   <p class="foot" data-step="6" data-anim="spotlight">ICMP 差错报告报文共这四类；**源点抑制**曾在拥塞时通知源点放慢发送，__现已不再使用__，但考试仍归为差错报文。[[TTL 每经一个路由器减 1]]，减到 0 就丢弃并回 **ICMP 超时报文**；traceroute 依次发 TTL=1、2、3… 的探测分组，((记录返回超时报文的源地址))。ping 用 ICMP 回送请求与应答。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/network-icmp.svg" alt="ICMP 报文格式与差错询问分类"><figcaption>ICMP 差错报告携带原 IP 首部与原数据前 8 B；TTL 减到 0 时发回时间超过</figcaption></figure>
 </section>

@@ -1,0 +1,12 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">IPv6 地址——零压缩与展开的写法</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>把 4BF5:0000:0000:0000:BA5F:039A:000A:2176 与 FF05:0:0:0:0:0:0:B3 写成最简形式，并说明 :: 的使用规则。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>每组 16 位，前导 0 可省略；连续多个全 0 组可用 :: 压缩，且整个地址只能出现一次 ::。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>第一组可省前导 0 得 4BF5:0:0:0:BA5F:39A:A:2176；再把连续 3 组 0 压成 ::，得 4BF5::BA5F:39A:A:2176。FF05 后连续 7 组 0 压成 ::，得 FF05::B3。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>两个最简地址为 [[4BF5::BA5F:39A:A:2176]] 和 [[FF05::B3]]。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>:: 分别代表 3 组 0 与 7 组 0，补齐后仍是 8 组；只有连续的全 0 组才能压缩，且 :: 在一个地址中只能出现一次。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/ipv6-compress.svg" alt="IPv6 地址展开与压缩对照"><figcaption>展开时把 :: 补回足够多的 0000 组，使总组数恢复为 8 组</figcaption></figure>
+</section>

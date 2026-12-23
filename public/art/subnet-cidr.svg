@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="772" height="192" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="192" rx="3" fill="#5c7f70" opacity=".82"/><text x="32" y="41" font-size="20" fill="#5c7f70" font-weight="800" text-anchor="start">子网划分 · 网络前缀与主机位</text>
+<rect x="36" y="58" width="466" height="46" rx="8" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.4"/><rect x="502" y="58" width="262" height="46" rx="8" fill="#f2e4dd" stroke="#a5745f" stroke-width="1.4"/>
+<text x="269" y="88" font-size="19" fill="#3d594d" font-weight="800" text-anchor="middle">网络前缀 p 位（固定）</text><text x="633" y="88" font-size="19" fill="#784f3e" font-weight="800" text-anchor="middle">主机位 32 − p 位</text>
+<line x1="502" y1="50" x2="502" y2="118" stroke="#2c3835" stroke-width="1.6" stroke-dasharray="4 3" stroke-linecap="round"/><text x="502" y="42" font-size="15" fill="#2c3835" font-weight="700" text-anchor="middle">/p 分界</text>
+<rect x="36" y="132" width="344" height="44" rx="9" fill="#fff" stroke="#5c7f70" stroke-width="1.4"/><text x="208" y="160" font-size="17" fill="#3d594d" font-weight="700" text-anchor="middle">子网数 = 2^(p − 原网络前缀)</text>
+<rect x="398" y="132" width="366" height="44" rx="9" fill="#fff" stroke="#a5745f" stroke-width="1.4"/><text x="581" y="160" font-size="16" fill="#784f3e" font-weight="700" text-anchor="middle">每个子网可用主机数 = 2^(32−p) − 2</text>
+<text x="36" y="202" font-size="14" fill="#66736e" font-weight="500" text-anchor="start">全 0 为主机号保留给网络地址，全 1 保留给直接广播地址</text>
+
+</svg>

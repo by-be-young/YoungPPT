@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">路由聚合——CIDR 构成超网</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/aggregation.svg" alt="四个 /21 网络 57.6.96.0/21、57.6.104.0/21、57.6.112.0/21、57.6.120.0/21 的第 3 字节前 3 位同为 011，共同前缀长度为 19，聚合为 57.6.96.0/19"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>把多个网络前缀合并成一个更短前缀，称==路由聚合==（构成超网）</span></li>
+    <li data-step="4" data-anim="right"><span>方法：把网络地址写成二进制，取((共同前缀))，前缀长度 = 固定前缀 + 共同位数</span></li>
+    <li data-step="5" data-anim="right"><span>聚合块大小为 \(2^{32-p}\)，起点必须是块大小的整数倍；__块内未分配的地址也会被一起覆盖__</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像把几户人家的门牌合并成一个小区名：前缀越短覆盖越广，前提是这几户连成一块，并且块起点对齐。</aside>
+</section>

@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">硬件组播——IP 组播到 MAC 映射</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-multicast-mac.svg" alt="D 类 IP 组播地址的低 23 位映射到以太网组播 MAC 地址的低 23 位，前缀固定为 01-00-5E；高 5 位不参与映射"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>组播 MAC 地址范围：==01-00-5E-00-00-00== 到 01-00-5E-7F-FF-FF</span></li>
+    <li data-step="4" data-anim="right"><span>IP 组播地址前 4 位 1110 加后面 28 位；((后 23 位))放入 MAC 地址，最高 5 位 ((被丢弃))</span></li>
+    <li data-step="5" data-anim="right"><span>因映射不唯一，收到帧的主机还要在 IP 层用软件过滤，丢弃不属于自己的数据报</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像把长房间号的后几位写进门牌：不同房间可能撞出同一门牌，门房先把东西收下，再由主人核对完整房间号决定要不要。</aside>
+</section>

@@ -1,0 +1,10 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">分组转发——直接交付与默认网关判断</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>主机 A 的 IP 地址为 192.168.1.130，子网掩码为 255.255.255.192。分别判断 A 向 192.168.1.190 与 192.168.1.200 发送数据时，是直接交付还是交给默认网关。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>/26 子网块大小为 64，网络地址分别为 .128 与 .192；比较目的地址是否与 A 在同一子网，同一子网直接交付，否则交给默认网关。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>A：130 与 192 相与得 128，A 属于 192.168.1.128/26；190 与 192 相与得 128，与 A 同子网，直接交付；200 与 192 相与得 192，属于 192.168.1.192/26，与 A 不同子网，交给默认网关。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>到 192.168.1.190 ((直接交付))；到 192.168.1.200 交给==默认网关==；默认网关应是 A 所在子网内的路由器接口地址（192.168.1.129～.190）。</span></li>
+  </ol>
+</section>

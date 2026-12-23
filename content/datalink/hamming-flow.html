@@ -5,4 +5,5 @@
     <b data-step="1" data-anim="flip">确定校验位数</b> <b data-step="2" data-anim="flip">排好校验位置</b> <b data-step="3" data-anim="flip">按组求校验值</b> <b data-step="4" data-anim="flip">校验定位纠错</b>
   </div>
   <p data-step="5" data-anim="spotlight">先用 \(2^r \ge m+r+1\) 定 r，再把校验位放在 1、2、4、8… 号位置；每组按==偶校验==取值，接收端把校验结果转成十进制即可定位((出错位))。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/hamming-code.svg" alt="海明码 7 位位置与三组偶校验"><figcaption>先由 2^r ≥ m+r+1 定校验位数，再把校验位放 1、2、4 位并分组取偶校验</figcaption></figure>
 </section>

@@ -5,4 +5,5 @@
     <b data-step="1" data-anim="flip">监听信道</b> <b data-step="2" data-anim="flip">预约信道</b> <b data-step="3" data-anim="flip">发送数据</b> <b data-step="4" data-anim="flip">等待确认</b>
   </div>
   <p data-step="5" data-anim="spotlight">信道空闲并等待 DIFS 后，发送方可先发 RTS；接收方回 CTS 后开始发送数据；收方校验正确回 ACK，发送方未收到 ACK 则==二进制指数退避==后重传；((ACK 确认))是无线可靠性的关键。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/csma-ca-band.svg" alt="CSMA/CA 发送确认流程时序"><figcaption>先听信道并退避，发 RTS/CTS 预约后传 DATA，最后等 ACK 确认</figcaption></figure>
 </section>

@@ -1,0 +1,13 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">组播协议——IGMP 与组播路由协议</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">IGMP</th><th scope="col">组播路由协议</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">作用范围</th><td>主机与本地组播路由器之间</td><td>组播路由器之间（跨网络）</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">主要任务</th><td>报告和探询组成员关系</td><td>构造组播转发树并转发组播数据</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">实现方式</th><td>封装在 IP 数据报中，协议号 2</td><td>由各自治系统内的组播路由协议实现</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">IGMP 只让本地路由器知道((本网有无成员))；跨网如何建树、在哪复制，由==组播路由协议==解决，两者分工不同。</p>
+</section>

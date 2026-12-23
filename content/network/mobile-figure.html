@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">移动 IP 通信——归属网络与外部网络</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-mobile-ip.svg" alt="归属网络 131.8.0.0/16 中的移动结点 A 永久地址 131.8.6.7 移入外部网络 15.0.0.0/8，获得转交地址 15.5.6.7；归属代理把发往永久地址的数据报封装成隧道发往转交地址，由外部代理解封交付"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>移动结点进入外部网络后，通过外部代理发送==注册报文==，把永久地址与转交地址绑定在归属代理</span></li>
+    <li data-step="4" data-anim="right"><span>归属代理收到发往永久地址的数据报后，用[[隧道]]把它封装成发往转交地址的数据报</span></li>
+    <li data-step="5" data-anim="right"><span>外部代理收到隧道数据报后((解封))，交付给移动结点；移动结点离开时注销</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像人搬到新住处后去邮局登记：老家邮局把寄到旧地址的信装进新信封转到新地址，新房子的代收点再拆出来交给本人。</aside>
+</section>

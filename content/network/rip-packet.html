@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">RIP 报文——首部与路由项格式</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-rip-packet.svg" alt="RIP 报文首部 4 B（命令 1 B、版本 1 B、必为 0 的 2 B），路由部分每项 20 B：地址族 2 B、路由标记 2 B、网络地址 4 B、子网掩码 4 B、下一跳 4 B、距离 4 B"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>RIP 是==应用层协议==，报文封装在 [[UDP]] 中，端口 520，再用 IP 数据报传送</span></li>
+    <li data-step="4" data-anim="right"><span>一个 RIP 报文最多携带 ((25 个路由项))，每项 ==20 B==；超过 25 条要用多个 RIP 报文</span></li>
+    <li data-step="5" data-anim="right"><span>距离字段取值 1～16；网络地址与子网掩码配合使用，下一跳指明下一跳路由器</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>RIP 报文像一页“价格表”：前面写公告编号，后面每行 20 字节写“去哪个网络、走哪条路、几跳”。</aside>
+</section>

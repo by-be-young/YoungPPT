@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">CIDR 地址块——/20 地址块计算</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>已知 IP 地址 128.14.35.7/20。写出它的二进制前缀、地址块的最小地址、最大地址、地址块记法与地址掩码。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>/20 表示前 20 位为网络前缀，后 12 位为主机位；将 128.14.35.7 后 12 位清零得最小地址，主机位全 1 得最大地址。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>128.14.35.7 = 10000000 00001110 00100011 00000111；前 20 位固定为 10000000 00001110 0010，后 12 位清零 → 128.14.32.0；后 12 位全 1 → 128.14.47.255。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>地址块 [[128.14.32.0/20]]，最小地址 128.14.32.0，最大地址 128.14.47.255；地址掩码 [[255.255.240.0]]；共 \(2^{12} = 4096\) 个地址。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>32 = 0010 0000，47 = 0010 1111，第三字节前 4 位同为 0010；/20 掩码第三字节 1111 0000 = 240，第四字节 0，故掩码 255.255.240.0。</span></footer>
+</section>

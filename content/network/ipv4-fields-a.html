@@ -1,0 +1,14 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">IPv4 首部字段——版本长度与分片标识</h1>
+  <div class="cards six">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>版本</h2><p>4 位，指出 IP 协议版本，IPv4 填 4，IPv6 填 6</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>首部长度</h2><p>4 位，以 4 B 为单位；最小 5（20 B），最大 15（60 B）</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>区分服务</h2><p>8 位，旧称服务类型，指示期望的服务质量，一般很少使用</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>总长度</h2><p>16 位，首部与数据部分的总字节数，最大 65535 B</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>标识</h2><p>16 位，同一数据报的各个分片使用相同标识，便于重组</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>标志</h2><p>3 位，最高位保留；DF=1 禁止分片，MF=1 表示后面还有分片</p></article>
+  </div>
+  <p class="foot" data-step="8" data-anim="spotlight">首部长度、总长度、片偏移的单位分别是 ==4 B、1 B、8 B==；((DF=1 禁止分片))，MF=1 表示后面还有分片。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/ipv4-header.svg" alt="IPv4 首部字段布局"><figcaption>固定首部 20 B：看版本、首部长度、总长度、标识、标志与片偏移的位置</figcaption></figure>
+</section>

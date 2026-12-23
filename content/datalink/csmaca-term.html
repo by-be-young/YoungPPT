@@ -4,4 +4,5 @@
   <p class="def" data-step="2" data-anim="left"><b>规范定义</b>CSMA/CA（载波监听多路访问/[[碰撞避免]]）用于 IEEE 802.11 无线局域网，发送前监听信道并配合预约、确认与退避，尽量避免冲突。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>无线网卡很难边发边听到远处的冲突，只好先预约、再发送、再等回执，躲着冲突走。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>三种机制：==RTS/CTS 预约信道==、接收方回 ((ACK 确认))、冲突后二进制指数退避；可选 RTS/CTS 会带来额外开销。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/csma-ca-band.svg" alt="CSMA/CA 帧间间隔与 RTS/CTS 时序"><figcaption>无线不能边发边听，靠 DIFS 等待、随机退避与 RTS/CTS 预约减少冲突</figcaption></figure>
 </section>

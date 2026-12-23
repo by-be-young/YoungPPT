@@ -1,0 +1,12 @@
+<section class="figure four">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">IPv6 首部——40 B 与八个字段</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-ipv6-header.svg" alt="IPv6 基本首部固定 40 B，共 8 个字段：版本、通信量类、流标签、有效载荷长度、下一个首部、跳数限制、源地址（128 位）、目的地址（128 位）"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>基本首部 ==40 B==，首部长度是 8 B 的整数倍；地址字段各占 128 位</span></li>
+    <li data-step="4" data-anim="right"><span>有效载荷长度指除基本首部外的字节数（含扩展首部与数据），最多 65535 B</span></li>
+    <li data-step="5" data-anim="right"><span>下一个首部替代 ((协议字段))，指出扩展首部或上层协议；跳数限制相当于 TTL</span></li>
+    <li data-step="6" data-anim="right"><span>流标签与通信量类用于区分服务的类型与优先级；IPv6 首部__没有检验和__</span></li>
+  </ul>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗批注</b>IPv6 首部像精简版快递单：栏位固定、去掉反复核对的检验和，把可选内容放进“附加页”（扩展首部），中转站扫一眼就能转走。</aside>
+</section>

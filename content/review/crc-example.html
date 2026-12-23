@@ -8,4 +8,5 @@
     <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>发送码字为 [[100101110010100]]（信息位 10010111001 + 余数 0100）。接收端用同一个 11001 去除收到的码字，余数为 0 判为无错。</span></li>
   </ol>
   <footer data-step="5" data-anim="up"><strong>易错点</strong><span>余数看末 4 列 0100，不是 00001；__不足 r 位高位补 0__。反算码字 ÷ 11001 余数为 0000；非 0 则出错丢帧。二进制写法：x⁴+x³+1→11001，x⁴+x²+x→10110，CRC-12→1100000001111（余数 12 位）。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/crc.svg" alt="CRC 模 2 除法与余数"><figcaption>被除数末尾补 r 个 0 后做模 2 除法，余数不足 r 位前补 0，附在数据后发送</figcaption></figure>
 </section>

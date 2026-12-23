@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+<marker id="aP" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#5c7f70"/></marker>
+<marker id="aB" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#617b94"/></marker>
+<marker id="aC" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5745f"/></marker>
+<marker id="aM" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#7f6e91"/></marker>
+<marker id="aO" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#a5884f"/></marker>
+</defs>
+<rect x="0" y="0" width="800" height="220" rx="16" fill="#fbf9f3"/>
+
+<rect x="14" y="14" width="772" height="86" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="14" width="6" height="86" rx="3" fill="#617b94" opacity=".82"/><text x="32" y="41" font-size="20" fill="#617b94" font-weight="800" text-anchor="start">发送时延：把整帧推上链路</text>
+<rect x="36" y="52" width="126" height="34" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><text x="99" y="75" font-size="16" fill="#40566b" font-weight="700" text-anchor="middle">发送端</text>
+<rect x="180" y="48" width="20" height="42" rx="4" fill="#617b94" stroke="#617b94" stroke-width="1.4"/><rect x="204" y="48" width="20" height="42" rx="4" fill="#617b94" stroke="#617b94" stroke-width="1.4"/><rect x="228" y="48" width="20" height="42" rx="4" fill="#617b94" stroke="#617b94" stroke-width="1.4"/><rect x="252" y="48" width="20" height="42" rx="4" fill="#617b94" stroke="#617b94" stroke-width="1.4"/><rect x="276" y="48" width="20" height="42" rx="4" fill="#617b94" stroke="#617b94" stroke-width="1.4"/><rect x="300" y="48" width="20" height="42" rx="4" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><rect x="324" y="48" width="20" height="42" rx="4" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/><rect x="348" y="48" width="20" height="42" rx="4" fill="#e2e9f0" stroke="#617b94" stroke-width="1.4"/>
+<line x1="388" y1="70" x2="470" y2="70" stroke="#66736e" stroke-width="2" marker-end="url(#aB)" stroke-linecap="round"/>
+<text x="506" y="68" font-size="20" fill="#40566b" font-weight="800" text-anchor="start">发送时延 = 帧长 / 发送速率</text>
+<text x="506" y="88" font-size="14" fill="#66736e" font-weight="500" text-anchor="start">整帧最后一比特离开发送端才结束</text>
+<rect x="14" y="108" width="772" height="96" rx="12" fill="#fff" stroke="#dcd8ce" stroke-width="1.4"/><rect x="14" y="108" width="6" height="96" rx="3" fill="#5c7f70" opacity=".82"/><text x="32" y="135" font-size="20" fill="#5c7f70" font-weight="800" text-anchor="start">传播时延：电磁波在链路上跑</text>
+<circle cx="58" cy="166" r="12" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2.4"/><text x="58" y="171" font-size="15" fill="#3d594d" font-weight="800" text-anchor="middle">A</text>
+<line x1="96" y1="166" x2="710" y2="166" stroke="#5c7f70" stroke-width="3" stroke-dasharray="7 5" stroke-linecap="round"/>
+<circle cx="710" cy="166" r="12" fill="#f2e4dd" stroke="#a5745f" stroke-width="2.4"/><text x="710" y="171" font-size="15" fill="#784f3e" font-weight="800" text-anchor="middle">B</text>
+<text x="400" y="193" font-size="16" fill="#3d594d" font-weight="700" text-anchor="middle">传播时延 = 距离 / 传播速率（与帧长、发送速率无关）</text>
+
+</svg>

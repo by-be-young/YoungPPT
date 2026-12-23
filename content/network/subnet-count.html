@@ -1,0 +1,13 @@
+<section class="formula">
+  <small data-step="1" data-anim="fade">核心公式 / FORMULA</small>
+  <h1 data-step="1" data-anim="title">子网划分——子网数与可用主机数</h1>
+  <div class="eq" data-step="2" data-anim="zoom">\[N_{\text{子网}} = 2^k,\qquad N_{\text{主机}} = 2^n - 2\]</div>
+  <ul class="vars">
+    <li data-step="3" data-anim="pop"><b>\(k\)</b><span>子网号借用的位数</span></li>
+    <li data-step="4" data-anim="pop"><b>\(n\)</b><span>剩余主机位的位数</span></li>
+    <li data-step="5" data-anim="pop"><b>\(2^n - 2\)</b><span>每个子网可用主机数，去掉网络地址与广播地址</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗解释</b>借几位给子网号，就分出 \(2^k\) 个子网；剩下 \(n\) 位作主机号，能编 \(2^n\) 个地址，去掉首尾((全 0 全 1))两个，可用 \(2^n-2\) 台。</aside>
+  <footer data-step="7" data-anim="spotlight"><b>口诀</b><span>借 k 位 → ==2^k 个子网==；剩 n 位 → __2^n − 2 台主机__；主机位全 0、全 1 一定不能用；((子网号全 0/全 1))是否可用看设备与约定。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/subnet-cidr.svg" alt="子网数与可用主机数计算公式"><figcaption>子网数看借了几位：2^(p−原前缀)；可用主机数 = 2^(32−p) − 2</figcaption></figure>
+</section>

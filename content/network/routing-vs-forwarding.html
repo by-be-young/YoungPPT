@@ -1,0 +1,14 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">路由选择与分组转发——两个过程的区别</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">路由选择</th><th scope="col">分组转发</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">依据</th><td>路由选择协议与算法</td><td>转发表（由路由表导出）</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">工作内容</th><td>构造并更新路由表</td><td>按目的地址查表，把分组送到输出端口</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">实现方式</th><td>通常由软件实现</td><td>可用软件或专用硬件实现</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">路由选择负责((怎么走))、更新路由表；分组转发负责((实际送))、查转发表；二者一个控制、一个执行。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/router-forward.svg" alt="路由选择与分组转发流程"><figcaption>路由选择构造路由表是控制层面；分组转发按转发表逐跳执行，TTL 每跳减 1</figcaption></figure>
+</section>

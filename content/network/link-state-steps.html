@@ -1,0 +1,8 @@
+<section class="process six">
+  <small data-step="1" data-anim="fade">六步流程 / STEPS</small>
+  <h1 data-step="1" data-anim="title">链路状态算法——OSPF 的六个步骤</h1>
+  <div class="flow">
+    <b data-step="1" data-anim="flip">发现邻居</b> <b data-step="2" data-anim="flip">设置链路度量</b> <b data-step="3" data-anim="flip">构造 DD 摘要</b> <b data-step="4" data-anim="flip">按需发送 LSR</b> <b data-step="5" data-anim="flip">用 LSU 更新</b> <b data-step="6" data-anim="flip">回 LSAck 确认</b>
+  </div>
+  <p data-step="7" data-anim="spotlight">先靠 ==Hello== 发现邻居并测出链路代价；邻站间交换 ((DD)) 摘要，缺什么就用 LSR 请求、LSU 更新、LSAck 确认；链路变化时直接洪泛 LSU；最后运行 SPF 算最短路径。</p>
+</section>

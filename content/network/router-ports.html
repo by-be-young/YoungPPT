@@ -1,0 +1,11 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">路由器——输入端口、交换结构与输出端口</h1>
+  <div class="cards three">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>输入端口</h2><p>物理层接收比特、链路层解帧，网络层查表决定输出端口；排队过量会丢包</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>交换结构</h2><p>在输入端口与输出端口之间传送分组，交换速率决定路由器吞吐量</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>输出端口</h2><p>从交换结构接收分组，缓存排队后经链路层封装、物理层发送；队列溢出导致丢包</p></article>
+  </div>
+  <p class="foot" data-step="5" data-anim="spotlight">输入或输出队列都有((排队时延))；路由器处理速率赶不上分组进入速率时，队列溢出是==分组丢失==的主要原因。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/network-router.svg" alt="路由器输入端口、交换结构与输出端口"><figcaption>输入端口拆帧查表，交换结构把分组送到输出端口，输出端口重新封装并排队</figcaption></figure>
+</section>

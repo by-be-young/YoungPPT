@@ -7,4 +7,5 @@
     <li data-step="3" data-anim="left"><strong>解答</strong><span>同一时刻两段链路在传不同分组；最后一个分组在第 4 ms 开始第二跳，再过 1 ms 完成。代入得 5 ms。</span></li>
     <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>5 ms；不分组的报文交换需 \(2\times4000/10^6=8\) ms，分组流水线省了 3 ms。</span></li>
   </ol>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/pipeline.svg" alt="4 个分组经 3 段链路的流水线时延"><figcaption>分组流水线总时延 = (n + k − 1)T，算出每段发送时延即可代入</figcaption></figure>
 </section>

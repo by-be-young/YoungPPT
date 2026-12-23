@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">ARP 解析次数——跨 5 个路由器</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>主机 A 向主机 B 发送 IP 数据报，途中经过 5 个路由器，假设各设备的 ARP 缓存均为空。整个过程中共使用几次 ARP？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>数据报每经过一段链路都要封装成帧，需要下一跳的 MAC 地址；路径共有 ==6 段链路==（源主机→R1→…→R5→目的主机）。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>A 解析 R1 接口 MAC（1 次）；R1 解析 R2（2）；R2 解析 R3（3）；R3 解析 R4（4）；R4 解析 R5（5）；R5 解析 B（6）。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>共 [[6 次]] ARP 解析。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>每一段链路都要做一次新的下一跳解析，段数 = 路由器数 + 1 = 6；若某段缓存已有映射可省去，但题设缓存为空。</span></footer>
+</section>

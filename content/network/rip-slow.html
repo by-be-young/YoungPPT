@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">RIP 慢收敛——坏消息传得慢</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-rip-slow.svg" alt="网 1 故障后，R1 把到网 1 的距离置 16；R2 仍发来“到网 1 距离 2、经 R1”，R1 误以为可经 R2 到达而更新为 3；此后 R1 与 R2 相互抬高距离，直到 16 才都认为不可达"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>RIP 的特点是==好消息传得快，坏消息传得慢==；网络故障后要经过较长时间才能把信息传到所有路由器</span></li>
+    <li data-step="4" data-anim="right"><span>原因是路由器会((相信邻居的旧路由))：R1 从 R2 听来到网 1 的路由，却没意识到 R2 说的正是经自己</span></li>
+    <li data-step="5" data-anim="right"><span>距离逐次 +1 循环上升：2→3→4→…→16；直到((距离 16)) 才判定网 1 不可达</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像两个人互相问路：甲明明知道路断了，听乙说“我经甲能到”，又把路线改成经乙，于是两个人把距离一圈圈越报越大，最后到 16 才死心。</aside>
+</section>

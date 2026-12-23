@@ -1,0 +1,8 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">子网划分——三级 IPv4 地址结构</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>在两级 IP 地址的网络号与主机号之间插入==子网号==，形成 {网络号, 子网号, 主机号} 三级结构；((子网划分))由单位内部完成，对外仍表现为一个网络。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像一栋楼只有楼号还不够，再分单元号：外面快递只要写到大楼（单位网络），楼内自己按单元号把包裹分到各层。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>分类地址的弱点：地址空间利用率低、两级地址不够灵活；子网号占主机号的高位，主机位留在低位；__主机位不能全 0 或全 1__；子网号全 0/全 1 的可用性看设备与约定，现代 CIDR 中前缀可取任意值。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/subnet-cidr.svg" alt="32 位地址划分为网络前缀与主机位"><figcaption>从两级地址到三级地址：借出主机位作子网号，网络前缀变长、主机位变短</figcaption></figure>
+</section>

@@ -4,4 +4,5 @@
   <p class="def" data-step="2" data-anim="left"><b>规范定义</b>网桥工作在数据链路层，根据 MAC 帧的目的地址决定[[转发或过滤]]：==目的站在同一网段就丢弃该帧==，不在同一网段就转发到对应端口。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像楼道里的分拣员：看到寄给本楼的信就不往隔壁楼送，寄给隔壁楼的才转过去。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>网桥可过滤通信量、((增大吞吐量))、扩大物理范围、提高可靠性，还能互连不同物理层或不同 MAC 子层的网络。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/switch.svg" alt="交换机 MAC 表自学习与转发示意"><figcaption>网桥收到帧先学习源 MAC，再查表转发；表项不存在则向其他端口泛洪</figcaption></figure>
 </section>
