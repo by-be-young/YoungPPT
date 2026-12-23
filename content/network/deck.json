@@ -33,6 +33,12 @@
       "tone": "sage"
     },
     {
+      "file": "chapter-cover-01.html",
+      "title": "功能与数据报",
+      "type": "divider",
+      "tone": "blue"
+    },
+    {
       "file": "chapter-01.html",
       "title": "功能与数据报：本章思维导图",
       "type": "map4",
@@ -93,6 +99,12 @@
       "tone": "teal"
     },
     {
+      "file": "chapter-cover-02.html",
+      "title": "IPv4 地址",
+      "type": "divider",
+      "tone": "clay"
+    },
+    {
       "file": "chapter-02.html",
       "title": "IPv4 地址：本章思维导图",
       "type": "map4",
@@ -145,6 +157,12 @@
       "title": "网络地址转换——NAT 的作用与局限",
       "type": "term",
       "tone": "mauve"
+    },
+    {
+      "file": "chapter-cover-03.html",
+      "title": "子网划分与 CIDR",
+      "type": "divider",
+      "tone": "ochre"
     },
     {
       "file": "chapter-03.html",
@@ -231,6 +249,12 @@
       "tone": "ochre"
     },
     {
+      "file": "chapter-cover-04.html",
+      "title": "地址解析与辅助协议",
+      "type": "divider",
+      "tone": "sage"
+    },
+    {
       "file": "chapter-04.html",
       "title": "地址解析与辅助协议：本章思维导图",
       "type": "map4",
@@ -315,6 +339,12 @@
       "tone": "teal"
     },
     {
+      "file": "chapter-cover-05.html",
+      "title": "IPv6",
+      "type": "divider",
+      "tone": "mauve"
+    },
+    {
       "file": "chapter-05.html",
       "title": "IPv6：本章思维导图",
       "type": "map4",
@@ -369,6 +399,12 @@
       "tone": "blue"
     },
     {
+      "file": "chapter-cover-06.html",
+      "title": "路由算法与层次路由",
+      "type": "divider",
+      "tone": "teal"
+    },
+    {
       "file": "chapter-06.html",
       "title": "路由算法与层次路由：本章思维导图",
       "type": "map4",
@@ -409,6 +445,12 @@
       "title": "路由表——表项字段与含义",
       "type": "term",
       "tone": "blue"
+    },
+    {
+      "file": "chapter-cover-07.html",
+      "title": "RIP 协议",
+      "type": "divider",
+      "tone": "rose"
     },
     {
       "file": "chapter-07.html",
@@ -471,6 +513,12 @@
       "tone": "ochre"
     },
     {
+      "file": "chapter-cover-08.html",
+      "title": "OSPF 协议",
+      "type": "divider",
+      "tone": "olive"
+    },
+    {
       "file": "chapter-08.html",
       "title": "OSPF 协议：本章思维导图",
       "type": "map4",
@@ -525,6 +573,12 @@
       "tone": "blue"
     },
     {
+      "file": "chapter-cover-09.html",
+      "title": "BGP 协议",
+      "type": "divider",
+      "tone": "blue"
+    },
+    {
       "file": "chapter-09.html",
       "title": "BGP 协议：本章思维导图",
       "type": "map4",
@@ -573,6 +627,12 @@
       "tone": "mauve"
     },
     {
+      "file": "chapter-cover-10.html",
+      "title": "路由协议比较",
+      "type": "divider",
+      "tone": "clay"
+    },
+    {
       "file": "chapter-10.html",
       "title": "路由协议比较：本章思维导图",
       "type": "map4",
@@ -600,6 +660,12 @@
       "file": "routing-exam-points.html",
       "title": "路由协议——常考判断与易错点",
       "type": "term",
+      "tone": "ochre"
+    },
+    {
+      "file": "chapter-cover-11.html",
+      "title": "IP 组播",
+      "type": "divider",
       "tone": "ochre"
     },
     {
@@ -661,6 +727,12 @@
       "title": "组播协议——IGMP 与组播路由协议",
       "type": "table",
       "tone": "clay"
+    },
+    {
+      "file": "chapter-cover-12.html",
+      "title": "移动 IP 与网络设备",
+      "type": "divider",
+      "tone": "sage"
     },
     {
       "file": "chapter-12.html",

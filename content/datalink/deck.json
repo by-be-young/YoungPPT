@@ -32,6 +32,12 @@
       "tone": "sage"
     },
     {
+      "file": "chapter-cover-01.html",
+      "title": "功能与组帧",
+      "type": "divider",
+      "tone": "blue"
+    },
+    {
       "file": "chapter-01.html",
       "title": "功能与组帧：本章思维导图",
       "type": "map5",
@@ -96,6 +102,12 @@
       "title": "组帧方法——四种方法对比",
       "type": "table4",
       "tone": "teal"
+    },
+    {
+      "file": "chapter-cover-02.html",
+      "title": "差错控制",
+      "type": "divider",
+      "tone": "clay"
     },
     {
       "file": "chapter-02.html",
@@ -164,6 +176,12 @@
       "tone": "mauve"
     },
     {
+      "file": "chapter-cover-03.html",
+      "title": "纠错编码",
+      "type": "divider",
+      "tone": "ochre"
+    },
+    {
       "file": "chapter-03.html",
       "title": "纠错编码：本章思维导图",
       "type": "map4",
@@ -200,6 +218,12 @@
       "tone": "mauve"
     },
     {
+      "file": "chapter-cover-04.html",
+      "title": "流量控制",
+      "type": "divider",
+      "tone": "sage"
+    },
+    {
       "file": "chapter-04.html",
       "title": "流量控制：本章思维导图",
       "type": "map4",
@@ -234,6 +258,12 @@
       "title": "停止-等待协议——最短帧长计算",
       "type": "example",
       "tone": "blue"
+    },
+    {
+      "file": "chapter-cover-05.html",
+      "title": "滑动窗口协议",
+      "type": "divider",
+      "tone": "mauve"
     },
     {
       "file": "chapter-05.html",
@@ -320,6 +350,12 @@
       "tone": "rose"
     },
     {
+      "file": "chapter-cover-06.html",
+      "title": "信道划分与轮询",
+      "type": "divider",
+      "tone": "teal"
+    },
+    {
       "file": "chapter-06.html",
       "title": "信道划分与轮询：本章思维导图",
       "type": "map5",
@@ -372,6 +408,12 @@
       "title": "介质访问控制——三类方式对比",
       "type": "table3-4r",
       "tone": "teal"
+    },
+    {
+      "file": "chapter-cover-07.html",
+      "title": "随机访问",
+      "type": "divider",
+      "tone": "rose"
     },
     {
       "file": "chapter-07.html",
@@ -450,6 +492,12 @@
       "title": "随机访问——四种协议对比",
       "type": "table4",
       "tone": "ochre"
+    },
+    {
+      "file": "chapter-cover-08.html",
+      "title": "局域网",
+      "type": "divider",
+      "tone": "olive"
     },
     {
       "file": "chapter-08.html",
@@ -536,6 +584,12 @@
       "tone": "ochre"
     },
     {
+      "file": "chapter-cover-09.html",
+      "title": "广域网",
+      "type": "divider",
+      "tone": "blue"
+    },
+    {
       "file": "chapter-09.html",
       "title": "广域网：本章思维导图",
       "type": "map5",
@@ -593,6 +647,12 @@
       "file": "ppp-vs-hdlc.html",
       "title": "广域网协议——PPP 与 HDLC 对比",
       "type": "table-4r",
+      "tone": "clay"
+    },
+    {
+      "file": "chapter-cover-10.html",
+      "title": "数据链路层设备",
+      "type": "divider",
       "tone": "clay"
     },
     {

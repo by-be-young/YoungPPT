@@ -9,6 +9,8 @@
 | [cover](../templates/cover.html) | `插图路径`、`插图说明`、`分类`（须等于 deck.category）、`文稿标题`（须等于 deck.title，10 字内）、`英文副标题`（28 字符内） | 1 | [封面](../content/template-guide/cover.html) |
 | [concept](../templates/concept.html) | `插图路径`、`插图说明`、`标题`、`场景与解释`（约 100–150 字）、`通俗批注`（必填） | 3 | [情境导入页](../content/template-guide/concept.html) |
 | [divider](../templates/divider.html) | `章节序号`（两位数字）、`章节标题`、`引导问题`（一句问句） | 3 | [章节页](../content/template-guide/divider.html) |
+
+`divider` 是每一章的必备封面：正式文稿每章开头必须先有一页 `divider`，再放本章思维导图与正文；章节序号按 `01`、`02`……连续递增，章节标题不超过 12 字，引导问题为一句以问号结尾的问句。章节思维导图（`map*`，标题以“本章思维导图”结尾）不得替代章封面，正式文稿每章缺少 `divider` 或顺序颠倒都会被 `npm run check` 拦截。
 | [term](../templates/term.html) | `术语`、`规范定义`、`通俗解释`、`例子与要点` | 4 | [术语注解页](../content/template-guide/term.html) |
 | [terms](../templates/terms.html) | `标题`、`术语一`、`解释一`、`术语二`、`解释二`、`术语三`、`解释三`、`术语四`、`解释四`、`一句话总结` | 6 | [概念卡片 · 四卡](../content/template-guide/terms-4.html) |
 | [map](../templates/map.html) | `标题`、`中心主题`（≤ 6 字）、`分支一`、`解释一`、`分支二`、`解释二`、`分支三`、`解释三` | 4 | [思维导图 · 三分支](../content/template-guide/map-3.html) |

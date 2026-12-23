@@ -32,6 +32,12 @@
       "tone": "sage"
     },
     {
+      "file": "chapter-cover-01.html",
+      "title": "概述与体系结构",
+      "type": "divider",
+      "tone": "blue"
+    },
+    {
       "file": "divider-01.html",
       "title": "概述与体系结构：本章思维导图",
       "type": "map4",
@@ -146,6 +152,12 @@
       "tone": "olive"
     },
     {
+      "file": "chapter-cover-02.html",
+      "title": "物理层",
+      "type": "divider",
+      "tone": "clay"
+    },
+    {
       "file": "divider-02.html",
       "title": "物理层：本章思维导图",
       "type": "map6",
@@ -204,6 +216,12 @@
       "title": "通信方式——单工、半双工与全双工",
       "type": "figure",
       "tone": "clay"
+    },
+    {
+      "file": "chapter-cover-03.html",
+      "title": "数据链路层",
+      "type": "divider",
+      "tone": "ochre"
     },
     {
       "file": "divider-03.html",
@@ -312,6 +330,12 @@
       "title": "PPP 协议——六个工作阶段",
       "type": "steps6",
       "tone": "blue"
+    },
+    {
+      "file": "chapter-cover-04.html",
+      "title": "网络层",
+      "type": "divider",
+      "tone": "sage"
     },
     {
       "file": "divider-04.html",
@@ -440,6 +464,12 @@
       "tone": "blue"
     },
     {
+      "file": "chapter-cover-05.html",
+      "title": "传输层",
+      "type": "divider",
+      "tone": "mauve"
+    },
+    {
       "file": "divider-05.html",
       "title": "传输层：本章思维导图",
       "type": "map5",
@@ -536,6 +566,12 @@
       "tone": "blue"
     },
     {
+      "file": "chapter-cover-06.html",
+      "title": "应用层",
+      "type": "divider",
+      "tone": "teal"
+    },
+    {
       "file": "divider-06.html",
       "title": "应用层：本章思维导图",
       "type": "map6",
@@ -606,6 +642,12 @@
       "title": "浏览器访问校园网主页的协议链",
       "type": "example",
       "tone": "olive"
+    },
+    {
+      "file": "chapter-cover-07.html",
+      "title": "解题方法与易错点",
+      "type": "divider",
+      "tone": "rose"
     },
     {
       "file": "divider-07.html",
