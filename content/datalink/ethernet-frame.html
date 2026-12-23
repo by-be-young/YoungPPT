@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">以太网帧——MAC 帧结构</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/ethernet-frame.svg" alt="以太网帧各字段长度、MTU 与逐层解析起算偏移示意图"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>[[首部 14 B]]：目的 MAC 6 B + 源 MAC 6 B + 类型 2 B（0x0800 表示 IPv4）</span></li>
+    <li data-step="4" data-anim="right"><span>数据部分 ((46～1500 B))（MTU = 1500 B），帧尾 FCS 4 B 用 CRC 检错</span></li>
+    <li data-step="5" data-anim="right"><span>帧长 **64～1518 B（不含前导码）**；数据不足 46 B 要填充，出错帧直接丢弃</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像快递箱：正面写收件人、寄件人和“里面是啥”，中间最多装 1500 B 货物，封口贴 4 B 的 CRC 封条；前导码 7 B 与 SFD 1 B 由物理层插入，不计入帧长；箱子太小凑不够 46 B 要垫泡沫，否则 CSMA/CD 来不及发现冲突。</aside>
+</section>

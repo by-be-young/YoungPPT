@@ -1,0 +1,14 @@
+<section class="comparison wide rows-4">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">差错控制——三种编码对比</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">奇偶校验码</th><th scope="col">循环冗余码 CRC</th><th scope="col">海明码</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">编码类型</th><td>检错编码</td><td>检错编码</td><td>纠错编码</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">冗余位</th><td>1 位校验位</td><td>r 位 FCS（r 为 G(x) 最高次）</td><td>r 位校验位（满足海明不等式）</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">检错纠错能力</th><td>检出奇数个位错，不能纠错</td><td>检错能力强，不能纠错</td><td>纠正 1 位错，也能检出 2 位错</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">典型应用</th><td>简单的字符校验</td><td>以太网帧 FCS、HDLC 与 PPP</td><td>ECC 存储器、高可靠短码字</td></tr>
+    </tbody>
+  </table>
+  <p data-step="6" data-anim="spotlight">三种编码都靠增加冗余位；==奇偶校验==最省但只能检奇数位错，[[CRC]] 检错最强且硬件易实现，((海明码))能在纠错的同时定位错误位置。</p>
+</section>

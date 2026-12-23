@@ -1,0 +1,13 @@
+<section class="formula">
+  <small data-step="1" data-anim="fade">核心公式 / FORMULA</small>
+  <h1 data-step="1" data-anim="title">停止-等待协议——信道利用率</h1>
+  <div class="eq" data-step="2" data-anim="zoom">\[U = \frac{T_D}{T_D + RTT + T_A}\]</div>
+  <ul class="vars">
+    <li data-step="3" data-anim="pop"><b>\(U\)</b><span>信道利用率：有效发送时间占整个周期的比例</span></li>
+    <li data-step="4" data-anim="pop"><b>\(T_D\)</b><span>发送一个数据帧的发送时延 = 帧长 ÷ 数据速率</span></li>
+    <li data-step="5" data-anim="pop"><b>\(RTT\)</b><span>往返时延，约等于两倍单程传播时延</span></li>
+    <li data-step="6" data-anim="pop"><b>\(T_A\)</b><span>确认帧的发送时延（常可忽略）</span></li>
+  </ul>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗解释</b>发送一帧后要等一个来回才能发下一帧，真正在发数据的时间只占整个周期的==一小部分==，链路大多数时候在((空等))。</aside>
+  <footer data-step="8" data-anim="spotlight"><b>口诀</b><span>一个周期 = 发数据 + 来回传播 + 发确认；利用率 = **发数据时间 ÷ 周期**；忽略确认时 \(U = T_D \div (T_D + RTT)\)。</span></footer>
+</section>

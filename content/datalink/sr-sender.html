@@ -1,0 +1,10 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">SR 协议——发送方的三种事件</h1>
+  <div class="cards three">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>上层调用</h2><p>窗口内有空位就发送新帧，每帧单独启动超时计时器</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>收到确认</h2><p>ACK n 只标记 n 号帧已收到；窗口下界确认后才向前滑动</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>超时事件</h2><p>只重传超时的那个帧，其他已发帧不动</p></article>
+  </div>
+  <p class="foot" data-step="5" data-anim="spotlight">SR 的确认是**逐帧**的；每帧独立计时，超时后((只重传一帧))，窗口按__最小未确认序号__滑动。</p>
+</section>

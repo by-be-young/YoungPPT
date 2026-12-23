@@ -1,0 +1,14 @@
+<section class="comparison rows-4">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">随机访问——两类 CSMA 协议对比</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">CSMA/CD</th><th scope="col">CSMA/CA</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">适用网络</th><td>有线共享总线以太网（半双工）</td><td>无线局域网 802.11</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">冲突检测方式</th><td>边发边听，检测电压变化</td><td>监听能量与载波，发送前预约信道</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">冲突处理</th><td>停止发送并强化冲突，退避后重传</td><td>尽量避免冲突，退避后重传</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">确认机制</th><td>不需要 ACK，出错帧直接丢弃</td><td>接收方回 ACK 确认</td></tr>
+    </tbody>
+  </table>
+  <p data-step="6" data-anim="spotlight">二者都是“先听后发”；==有线==能边发边检测冲突，所以用 CD；__无线__难以检测冲突，只能靠预约、确认与退避来((避免冲突))。</p>
+</section>

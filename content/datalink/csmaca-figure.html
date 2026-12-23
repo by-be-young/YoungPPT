@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">CSMA/CA——隐藏站与信道预约</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/datalink-csmaca.svg" alt="隐藏站示意图：A、C 都能与 B 通信但彼此听不到；下方为 A 发 RTS、B 回 CTS 的预约过程"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>隐藏站：A、C 都能与 B 通信，但彼此听不到，同时发送会在 B 处((冲突))</span></li>
+    <li data-step="4" data-anim="right"><span>预约：A 先发 [[RTS]]，B 回 CTS 通告周围站点；听到的站点在预约期内__暂不发送__</span></li>
+    <li data-step="5" data-anim="right"><span>确认：B 校验正确后回 ACK；A 未收到 ACK 就退避后重传</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>先举手预约再发言：RTS 是“我想说话”，CTS 是“大家安静，让他说”，这样躲开听不见彼此的隐藏站。</aside>
+</section>

@@ -1,0 +1,13 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">链路层设备——集线器与网桥</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">集线器</th><th scope="col">网桥</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">工作层次</th><td>物理层</td><td>数据链路层</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">转发依据</th><td>不看地址，把信号向所有端口转发</td><td>按 MAC 地址转发或过滤</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">冲突域与带宽</th><td>所有端口同一冲突域，共享带宽</td><td>每个端口隔离冲突域，带宽更高</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">集线器只是放大转发信号，不解冲突；网桥能识别 MAC 地址，只把帧送到需要的端口，因此==隔离冲突域==，((扩大物理范围))。</p>
+</section>

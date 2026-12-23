@@ -1,0 +1,13 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">ALOHA——纯方式与时隙方式</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">纯 ALOHA</th><th scope="col">时隙 ALOHA</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">发送时机</th><td>想发就发，不监听信道</td><td>时间分槽，只能在时隙开始发送</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">冲突处理</th><td>随机等待一段时间重发</td><td>等到下一个时隙开始再随机重发</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">最大吞吐量</th><td>约 18.4%</td><td>约 36.8%</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">ALOHA 是最早的随机访问协议，站点==不监听==直接发送；时隙 ALOHA 把时间分槽，冲突窗口减半，吞吐量==约翻倍==。</p>
+</section>

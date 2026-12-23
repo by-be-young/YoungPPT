@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">链路层设备——冲突域与广播域计数</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>两台集线器各连接 4 台主机，两台集线器分别接入同一台交换机的两个端口。问该网络有几个冲突域、几个广播域？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>集线器所有端口在同一冲突域；交换机每个端口单独隔离冲突域；交换机不隔离广播域。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>左侧集线器 + 4 台主机 = 冲突域 ①；右侧集线器 + 4 台主机 = 冲突域 ②；交换机两个端口各自成域。共 2 个冲突域。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>冲突域 [[2 个]]，广播域 [[1 个]]。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>若把集线器换成交换机，则每台主机一个冲突域，共 8 个冲突域；广播域仍为 1 个。</span></footer>
+</section>

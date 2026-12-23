@@ -1,0 +1,12 @@
+<section class="formula">
+  <small data-step="1" data-anim="fade">核心公式 / FORMULA</small>
+  <h1 data-step="1" data-anim="title">SR 协议——滑动窗口上限</h1>
+  <div class="eq" data-step="2" data-anim="zoom">\[W_{T,\max} = W_{R,\max} = 2^{n-1}\]</div>
+  <ul class="vars">
+    <li data-step="3" data-anim="pop"><b>\(W_{T,\max}\)</b><span>最大发送窗口</span></li>
+    <li data-step="4" data-anim="pop"><b>\(W_{R,\max}\)</b><span>最大接收窗口，通常取 \(W_T = W_R\)</span></li>
+    <li data-step="5" data-anim="pop"><b>\(n\)</b><span>帧序号位数，编号范围 0～\(2^n-1\)</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗解释</b>窗口太大时，新一圈的序号会和上一圈==混淆==：发送方((以为收到的是新帧))，其实可能是重传的旧帧。</aside>
+  <footer data-step="7" data-anim="spotlight"><b>口诀</b><span>SR 收发窗口取同值，最大 \(2^{n-1}\)；序号空间**一半给新帧**，一半留给旧帧。</span></footer>
+</section>

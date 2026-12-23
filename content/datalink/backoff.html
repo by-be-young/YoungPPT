@@ -1,0 +1,8 @@
+<section class="process">
+  <small data-step="1" data-anim="fade">行动步骤 / PROCESS</small>
+  <h1 data-step="1" data-anim="title">CSMA/CD——截断二进制指数退避</h1>
+  <div class="flow">
+    <b data-step="1" data-anim="flip">累计重传次数</b> <b data-step="2" data-anim="flip">确定退避上限</b> <b data-step="3" data-anim="flip">随机取退避值</b> <b data-step="4" data-anim="flip">等待后重试</b>
+  </div>
+  <p data-step="5" data-anim="spotlight">基本退避时间取 \(2\tau\)；第 k 次重传令 \(k = \min(k, 10)\)，从 \(0 \sim 2^k-1\) 中随机取 r，退避 \(r \times 2\tau\)；==重传 16 次仍失败就丢弃该帧==并((向高层报告))。</p>
+</section>

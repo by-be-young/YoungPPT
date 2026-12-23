@@ -1,0 +1,13 @@
+<section class="comparison wide four">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">组帧方法——四种方法对比</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">字符计数法</th><th scope="col">字符填充法</th><th scope="col">零比特填充法</th><th scope="col">违规编码法</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">帧定界依据</th><td>帧首部计数字段</td><td>SOH、EOT 控制字符</td><td>标志 01111110</td><td>违规码元（高高、低低）</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">透明传输方式</th><td>无需填充</td><td>特殊字符前插 ESC</td><td>每 5 个连续 1 插 0</td><td>无需填充</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">主要特点</th><td>简单，计数出错会连带失步</td><td>面向字节，处理控制字符</td><td>面向比特，与数据内容无关</td><td>依赖物理层编码冗余</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">四种方法都为从比特流中识别帧边界；考试最常考==零比特填充==（见 5 个 1 插 0）与__字符填充__（特殊字符加 ESC），((违规编码法))只在部分线路编码中可用（利用数据中不会出现的码型定界）。</p>
+</section>

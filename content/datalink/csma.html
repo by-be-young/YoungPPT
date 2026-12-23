@@ -1,0 +1,10 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">CSMA 协议——三种坚持策略</h1>
+  <div class="cards three">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>1-坚持</h2><p>忙则持续监听，信道变空闲立即发送；多站同时等待时必冲突</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>非坚持</h2><p>忙则放弃监听，等待随机时间后再听；减少冲突但空闲有浪费</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>p-坚持</h2><p>空闲时以概率 p 发送、1−p 等到下一时隙；忙则继续监听</p></article>
+  </div>
+  <p class="foot" data-step="5" data-anim="spotlight">CSMA 的核心是((先听后发))；坚持策略决定“监听到忙时怎么办”，__冲突仍可能发生__。</p>
+</section>

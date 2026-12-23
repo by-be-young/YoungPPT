@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">CSMA/CD——最小帧长计算</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>一条 1 km 长的总线型局域网，数据速率 1 Gbit/s，信号传播速度 \(2\times10^5\) km/s。求端到端传播时延 τ、争用期 2τ 和最短帧长。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>d = 1 km，R = \(10^9\) bit/s，v = \(2\times10^5\) km/s；目标：τ = d ÷ v，争用期 2τ，\(L_{\min} = R \times 2\tau\)。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>\(\tau = 1 \div (2\times10^5) = 5\times10^{-6}\) s = 5 μs；\(2\tau = 10\) μs = \(10^{-5}\) s；\(L_{\min} = 10^9 \times 10^{-5}\) bit = \(10^4\) bit。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>τ = 5 μs，争用期 2τ = 10 μs，[[最短帧长 10000 bit = 1250 B]]。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>反算：1250 B = 10000 bit，以 1 Gbit/s 发送恰好 10 μs，等于 2τ；注意 1 G = \(10^9\)，__字节换比特除以 8__。</span></footer>
+</section>

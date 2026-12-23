@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">组帧方法——零比特填充例题</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>待发送比特串为 110111111011111010，采用零比特填充法组帧，==帧定界标志==为 01111110。写出填充后的比特串（不含首尾标志）和最终发送的帧。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>发送端维护连续 1 计数器：每凑满 5 个连续 1 就插入一个 0；目标：20 位填充串与含首尾标志的 36 位帧。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>原串先出现 6 个连续 1：前 5 个 1 后插一个 0，第 6 个 1 成为下一段开头；后面又出现 5 个连续 1，再插一个 0，得到 11011111010111110010。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>填充后：[[11011111010111110010]]（20 位）；最终帧：01111110 11011111010111110010 01111110（36 位）。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>接收方每见 5 个连续 1 就删掉紧跟的 0，可还原为 110111111011111010；__数据中不再出现 6 个连续 1__，不会误现帧定界符。</span></footer>
+</section>

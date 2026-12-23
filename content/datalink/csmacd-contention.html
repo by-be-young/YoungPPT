@@ -1,0 +1,7 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">CSMA/CD——争用期与冲突检测</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>从发送第一比特到最远端冲突信号传回发送方所需的最长时间为 \(2\tau\)，称为[[争用期]]；==帧的发送时延必须不小于 \(2\tau\)==，否则发送方会漏检冲突。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像两个人隔一段路同时喊话：声音最晚要在一个来回内传回来，喊得太短就会以为没人应答。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>以太网取 \(2\tau = 51.2\,\mu s\)，在 10 Mbit/s 下对应((最小帧长 64 B))；小于 64 B 的帧在发送中就可能因冲突异常终止。</p>
+</section>

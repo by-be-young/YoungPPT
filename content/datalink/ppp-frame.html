@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">PPP 协议——帧格式与透明传输</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/datalink-ppp-frame.svg" alt="PPP 帧格式：标志 7E、地址 FF、控制 03、协议 2 B、信息、FCS 2 B，以及异步字节填充规则"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>[[首部 5 B]]：标志 0x7E、地址 0xFF、控制 0x03、协议 2 B；协议 0x0021 为 IP、0xC021 为 LCP、0x8021 为 NCP</span></li>
+    <li data-step="4" data-anim="right"><span>信息字段长度不超过 1500 B，((FCS 2 B))；首尾各一个 0x7E 作为帧定界标志</span></li>
+    <li data-step="5" data-anim="right"><span>异步链路用字节填充（7E→7D 5E，7D→7D 5D，小于 0x20 的字符→7D 后加 0x20）；同步链路用__零比特填充__</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>PPP 帧像一封带“起止封条”的信：两位 7E 是封条，协议字段说明里面装的是 IP 还是控制协议，FCS 负责查错；遇到封条字节就转义。</aside>
+</section>

@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">以太网交换机——自学习与转发</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/switch.svg" alt="交换机 MAC 地址表自学习与转发示意图，四个主机、四个端口、MAC 表三行"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>收到帧先学“((源 MAC → 入口端口))”，写进 MAC 表</span></li>
+    <li data-step="4" data-anim="right"><span>查目的 MAC：表中有就只从对应端口单播转发</span></li>
+    <li data-step="5" data-anim="right"><span>表中查不到就向[[除入口外的所有端口]]泛洪</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>交换机像宿舍楼管：记住谁住哪个房间，找人直接送到门口；不认识的才挨个寝室问。它只记自己亲眼见过的寄件人，而且**所有端口仍属同一广播域**；VLAN 可把一个广播域划成多个逻辑广播域。</aside>
+</section>

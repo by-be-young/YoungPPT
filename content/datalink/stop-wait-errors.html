@@ -1,0 +1,14 @@
+<section class="comparison wide rows-4">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">停止-等待协议——三种差错情形</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">数据帧丢失或出错</th><th scope="col">确认帧丢失</th><th scope="col">确认帧迟到</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">现象</th><td>到超时仍未收到确认</td><td>数据已收到，但确认没回来</td><td>确认滞留，超时重传后它才到达</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">发送方动作</th><td>超时重传该帧</td><td>超时重传该帧</td><td>收下迟到确认并发下一帧，忽略重复确认</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">接收方动作</th><td>未收到完整帧，不动作</td><td>收到重复帧，丢弃并重发确认</td><td>收到重复帧，丢弃并重发确认</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">结果</th><td>重传后正常收到</td><td>最终收到确认</td><td>双方状态保持一致</td></tr>
+    </tbody>
+  </table>
+  <p data-step="6" data-anim="spotlight">发送方每发一帧都启动__超时计时器__并保留副本；接收方对重复帧“丢弃并重发确认”。数据帧和 ACK 都必须[[编号]]，才能识别((重复帧))。</p>
+</section>

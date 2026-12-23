@@ -1,0 +1,10 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">差错控制——三种常用编码</h1>
+  <div class="cards three">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>奇偶校验码</h2><p>信息位后加 1 位校验位，使 1 的总数为奇数或偶数；只能检出奇数个位错</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>循环冗余码</h2><p>用生成多项式做模 2 除法求余数，把余数作为 FCS 附在帧尾；检错能力强</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>海明码</h2><p>按 2 的幂设置校验位，用校验结果指出出错位置；可纠正一位错</p></article>
+  </div>
+  <p class="foot" data-step="5" data-anim="spotlight">**奇偶校验**最简单但只能检出奇数位错；==CRC== 检错能力强，以太网帧尾 FCS 就是 32 位 CRC；((海明码))能纠一位错。</p>
+</section>

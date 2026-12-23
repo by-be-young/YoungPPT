@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">GBN 协议——超时重传帧数</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>发送方已连续发送 0～7 号帧，发送窗口为 8。此后只收到 0、2、3 号确认帧。若此时超时，发送方需要重传哪些帧？共几帧？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>GBN 采用**累积确认**：ACK n 表示 n 号及以前的帧都已确认。收到的最大确认号决定窗口起点。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>ACK 3 表示 3 号及之前全部收到；0、2 号确认被 3 号覆盖，无需再管。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>重传 [[4、5、6、7 号帧]]，共 4 帧。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>3 号确认是==累积确认==，表示 3 号及以前都已收到；GBN 接收方不缓存失序帧，超时后 4～7 全部重发。</span></footer>
+</section>

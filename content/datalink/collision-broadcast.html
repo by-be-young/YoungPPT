@@ -1,0 +1,14 @@
+<section class="comparison wide rows-4">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">链路层设备——冲突域与广播域</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">集线器</th><th scope="col">交换机</th><th scope="col">路由器</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">工作层次</th><td>物理层</td><td>数据链路层</td><td>网络层</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">冲突域</th><td>所有端口同一冲突域</td><td>每个端口一个冲突域</td><td>每个端口一个冲突域</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">广播域</th><td>不隔离广播域</td><td>不隔离广播域（VLAN 可划分）</td><td>隔离广播域</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">转发依据</th><td>不看地址，向所有端口转发</td><td>按 MAC 地址转发</td><td>按 IP 地址路由</td></tr>
+    </tbody>
+  </table>
+  <p data-step="6" data-anim="spotlight">冲突域看“会不会同时抢信道”，广播域看“广播帧能传到哪”；==交换机隔离冲突域但不隔离广播域==，VLAN 可在交换机上((划分广播域))。</p>
+</section>

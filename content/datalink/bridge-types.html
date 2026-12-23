@@ -1,0 +1,13 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">网桥——透明网桥与源路由网桥</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">透明网桥</th><th scope="col">源路由网桥</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">转发表</th><td>各网桥自学习建立转发表（源 MAC → 端口）</td><td>由源站发现并记录到目的站的路由</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">选路方式</th><td>网桥逐帧查表决定转发端口</td><td>源站把路由信息写在帧首部，沿途网桥照做</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">特点</th><td>即插即用，站点无感知</td><td>源站参与选路，可找到最佳路径</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">透明网桥靠**自学习**建立转发表；源路由网桥由源站((发现路由))并写入帧首部；两者都属于==数据链路层==设备。</p>
+</section>

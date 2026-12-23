@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">组帧方法——字符填充例题</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>待发送数据字节序列为 41 53 01 48 04 45 1B 70（十六进制），帧开始符 SOH = 01、结束符 EOT = 04、((转义字符 ESC)) = 1B。写出字符填充后的序列。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>数据中若出现 SOH、EOT 或 ESC，就在它前面插入一个 ESC；目标：把三个特殊字节转义后的字节序列。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>01 → 1B 01，04 → 1B 04，1B → 1B 1B；其余字节原样保留，得到 41 53 1B 01 48 1B 04 45 1B 1B 70。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>填充后序列：[[41 53 1B 01 48 1B 04 45 1B 1B 70]]；接收端遇到 ESC 就删去它并还原后一个字节。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>帧首尾仍用 01 与 04 定界；__数据中的 04 已被转义__，不会被误判为帧结束。PPP 异步链路用 0x7E 做标志、0x7D 做转义，原理相同。</span></footer>
+</section>

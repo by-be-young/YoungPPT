@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">GBN 协议——平均数据率计算</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>主机甲向乙发送数据，帧长 1000 B，数据速率 100 Mbit/s，单程传播时延 50 ms，确认帧忽略不计。采用 GBN 协议，发送窗口为 1000，求甲能达到的最大平均数据率。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>一个帧的发送时延 \(T_D = 8000 \div 10^8 = 80\,\mu\mathrm{s}\)；窗口 1000 帧发完需 80 ms，小于往返时延 100 ms，因此每轮都要等确认。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>周期 ≈ RTT + \(T_D\) = 100 ms + 0.08 ms；平均数据率 = 1000 × 8000 bit ÷ 0.10008 s ≈ 79.94 Mbit/s。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>最大平均数据率约为 [[80 Mbit/s]]。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>若窗口发完时间大于等于 RTT，链路可一直满载；本题 80 ms 小于 100 ms，受限，__利用率 ≈ 80 ÷ 100.08__。</span></footer>
+</section>

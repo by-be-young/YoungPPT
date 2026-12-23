@@ -1,0 +1,14 @@
+<section class="comparison rows-4">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">广域网协议——PPP 与 HDLC 对比</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">PPP 协议</th><th scope="col">HDLC 协议</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">面向</th><td>面向字节</td><td>面向比特</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">协议字段</th><td>有 2 B 协议字段，标识网络层协议</td><td>没有协议字段，由控制字段区分</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">序号与确认</th><td>无序号和确认机制</td><td>有序号和确认机制</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">可靠性</th><td>不可靠，只检错，出错帧丢弃</td><td>可靠传输，可重传恢复</td></tr>
+    </tbody>
+  </table>
+  <p data-step="6" data-anim="spotlight">两者都能实现透明传输与差错检测；==PPP 简单但不可靠==，且只支持((全双工点对点链路))；HDLC 有编号与确认，可可靠传输。</p>
+</section>

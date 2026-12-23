@@ -1,0 +1,13 @@
+<section class="comparison wide">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">滑动窗口协议——三种协议概览</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">停止-等待</th><th scope="col">GBN</th><th scope="col">SR</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">发送窗口 \(W_T\)</th><td>1</td><td>大于 1</td><td>大于 1</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">接收窗口 \(W_R\)</th><td>1</td><td>1</td><td>大于 1</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">重传内容</th><td>超时重传当前帧</td><td>超时重传所有未确认帧</td><td>只重传超时的帧</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">三者都用[[滑动窗口]]描述：窗口越大，允许在途的帧越多，信道利用率越高；代价是接收方缓存与协议复杂度增加，发送窗口上限受__序号位数__约束。</p>
+</section>

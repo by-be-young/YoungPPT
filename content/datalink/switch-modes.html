@@ -1,0 +1,13 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">以太网交换机——两种交换方式</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">直通式交换机</th><th scope="col">存储转发式交换机</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">转发时机</th><td>收到目的 MAC 就立即转发</td><td>完整收下并校验 FCS 正确后转发</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">时延与可靠性</th><td>延迟小、可靠性低，**可能转发坏帧**</td><td>延迟大、可靠性高，__坏帧丢弃__</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">速率匹配</th><td>难以支持不同速率端口</td><td>可连接不同速率的端口</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">直通式快但可能把坏帧也转出去；存储转发式先缓存校验再转发，是现代交换机的==主流方式==。</p>
+</section>

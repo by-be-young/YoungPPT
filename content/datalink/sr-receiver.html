@@ -1,0 +1,7 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">SR 协议——接收方的缓存与交付</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>接收方对窗口内到达的帧[[一律接收并逐帧确认]]；失序帧((先缓存))，等待缺失帧到齐后==按序批量交付==上层，窗口随之前滑。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>像拼图：先到的块不丢，放在盒子里，等缺的那块补上再一整片交给上层。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>收到窗口外（小于下界）的帧要重发 ACK；接收窗口与发送窗口配合，只重传真正出错的帧。</p>
+</section>

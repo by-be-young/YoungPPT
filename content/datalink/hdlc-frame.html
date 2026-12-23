@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">HDLC 协议——帧格式与帧类型</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/datalink-hdlc-frame.svg" alt="HDLC 帧格式：首尾标志 01111110，地址、控制、信息、FCS 字段，以及透明传输区间与 FCS 检验区间"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>标志 8 bit（01111110）+ 地址 8 bit + 控制 8 bit + 信息可变 + FCS 16 bit + 标志 8 bit</span></li>
+    <li data-step="4" data-anim="right"><span>透明传输区间（地址～FCS）用 __0 比特填充__；FCS 检验区间为 ((地址、控制、信息))</span></li>
+    <li data-step="5" data-anim="right"><span>控制字段首位区分帧类型：0 为信息帧 I、10 为监督帧 S、11 为无编号帧 U</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>HDLC 的两端标志像一对括号，把整帧包在中间；括号里每 5 个连续 1 就插 0，保证括号不会在数据里提前出现。</aside>
+</section>

@@ -1,0 +1,12 @@
+<section class="formula">
+  <small data-step="1" data-anim="fade">核心公式 / FORMULA</small>
+  <h1 data-step="1" data-anim="title">海明码——海明不等式</h1>
+  <div class="eq" data-step="2" data-anim="zoom">\[2^r \ge m + r + 1\]</div>
+  <ul class="vars">
+    <li data-step="3" data-anim="pop"><b>\(r\)</b><span>校验位位数</span></li>
+    <li data-step="4" data-anim="pop"><b>\(m\)</b><span>信息位（数据位）位数</span></li>
+    <li data-step="5" data-anim="pop"><b>\(m+r+1\)</b><span>需区分的状态数：无错 1 种 + 任一位出错 \(m+r\) 种</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗解释</b>==校验位==共有 \(2^r\) 种组合，要能指出“哪一位错了”或“没有错”，所以至少要 \(m+r+1\) 种组合才够分；((无错))也要占一种状态。</aside>
+  <footer data-step="7" data-anim="spotlight"><b>口诀</b><span>r 位校验管 m 位数据：\(2^r\) 装得下 \(m+r+1\) 种情况；m = 4 时 r = 3，恰好得到 7 位海明码。</span></footer>
+</section>

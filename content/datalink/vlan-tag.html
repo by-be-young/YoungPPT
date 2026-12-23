@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">虚拟局域网——802.1Q 帧标签</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/datalink-vlan.svg" alt="以太网帧插入 4 B 802.1Q 标签的位置与字段：TPID 0x8100、PRI 3 位、CFI（现称 DEI）1 位、VID 12 位"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>802.1Q 在源 MAC 后插入 [[4 B 标签]]：TPID 0x8100 + TCI（PRI 3 位、CFI/DEI 1 位、((VID 12 位))）</span></li>
+    <li data-step="4" data-anim="right"><span>VID 取 1～4094 标识 VLAN；带标签帧最长 1522 B，FCS 需重新计算</span></li>
+    <li data-step="5" data-anim="right"><span>Access 端口只属于一个 VLAN 且收发不带标签；==Trunk 端口==可承载多个 VLAN，用标签区分</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>标签像给信封贴一张“部门条”：交换机一看就知道这帧属于哪个 VLAN，只有同部门的房间才收得到。</aside>
+</section>

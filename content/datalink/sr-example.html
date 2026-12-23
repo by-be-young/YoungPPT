@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">SR 协议——超时重传帧数</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>发送方已发送 0、1、2、3 号帧，此后收到 1 号帧的确认；0 号和 2 号帧的计时器超时。若采用==选择重传协议==，需要重传哪些帧？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>SR **逐一确认、独立计时**；只重传超时未确认的帧，已确认的 1 号帧不重传。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>0 号未确认 → 重传；1 号已确认 → 不重传；2 号未确认 → 重传；3 号未超时 → 暂不重传。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>重传 [[0 号和 2 号帧]]，共 2 帧。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>SR 接收方会((缓存失序的 3 号帧))，待 2 号到达后按序交付；不必像 GBN 那样把 2、3 全部重发。</span></footer>
+</section>

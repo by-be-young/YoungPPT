@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">停止-等待协议——最短帧长计算</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>两台主机之间的单程传播时延为 30 ms，采用停止-等待协议，数据速率 4 kbit/s，忽略确认帧发送时延。若要求信道利用率达到 80%，数据帧长至少应为多少？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>RTT = 2×30 ms = 60 ms；\(U = T_D \div (T_D + RTT) \ge 80\%\)，先反解 \(T_D\)，再乘数据速率得帧长。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>由 \(T_D = \frac{U}{1-U} \times RTT = 4 \times 60 = 240\) ms；帧长 = 4 kbit/s × 0.24 s = 960 bit。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>数据帧长至少 [[960 bit]]（120 B）。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>960 bit ÷ 4 kbit/s = 240 ms；240 ÷ (240+60) = 80%，恰好达标；注意 RTT 是单程时延的((两倍))。</span></footer>
+</section>

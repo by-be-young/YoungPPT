@@ -1,0 +1,7 @@
+<section class="term">
+  <small data-step="1" data-anim="fade">术语注解 / TERM</small>
+  <h1 data-step="1" data-anim="title">循环冗余码——CRC 校验原理</h1>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>收发双方约定[[生成多项式 G(x)]]。发送端把数据左移 r 位后==模 2 除以 G(x)==，余数作为 FCS 附在帧尾；接收端用同一 G(x) 检验余数是否为 0。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>CRC 就是一套公开的“除法规则”：发方算好余数贴在队尾，收方再除一遍，除得尽就认为路上没出错。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>G(x) 最高次 r 决定 FCS 位数与冗余度；CRC 用硬件即可快速实现，检错能力很强，但((只能检错、不能纠错))。</p>
+</section>

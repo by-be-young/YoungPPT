@@ -1,0 +1,10 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">差错检测——CRC 随堂练习</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>要发送的数据为 1101011011，生成多项式为 G(x) = \(x^4+x+1\)。求 4 位 FCS 和发送码字；若接收端收到 11010110111100，应接受还是丢弃？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>G(x) = 10011，最高次 r = 4；数据后补 4 个 0 做模 2 除法求余数，再用同一除数检验接收码字。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>11010110110000 ÷ 10011 得余数 1110，故发送码字为 1101011011 1110；对收到的 11010110111100 做除法，余数为 0110。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>FCS = [[1110]]，码字 = [[11010110111110]]；接收余数 0110 ≠ 0，故__丢弃__该帧。验算：11010110111110 ÷ 10011 余数为 0000。</span></li>
+  </ol>
+</section>

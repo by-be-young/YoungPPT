@@ -1,6 +1,6 @@
 # 教学示意图
 
-以下 SVG 由仓库脚本 `.local/make-diagrams.mjs` 与 `.local/make-review-diagrams.mjs` 按统一莫兰迪色板绘制，随仓库公开，供图解母版使用。
+以下 SVG 由仓库脚本 `.local/make-diagrams.mjs`、`.local/make-review-diagrams.mjs` 与 `.local/make-datalink-diagrams.mjs` 按统一莫兰迪色板绘制，随仓库公开，供图解母版使用。
 
 | 文件 | 内容 | 绘制依据 |
 | --- | --- | --- |
@@ -28,3 +28,8 @@
 | art/email.svg | 电子邮件三段旅程：发件人 → 发送方服务器 → 接收方服务器 → 收件人 | 同上；前两段 SMTP 推送，最后一段 POP3/IMAP 拉取 |
 | art/crc.svg | CRC 模 2 除法：被除数 10010111001 补 4 个 0，与 11001 做 7 次列对齐异或；拉下末尾两个 0 后取末 4 列 0100 为余数，码字 100101110010100 | 《计网理论总复习》第 3 章；逐位异或、不借位，余数不足 r 位前补 0 |
 | art/ethernet-frame.svg | 以太网帧结构：首部 14 B、数据 46～1500 B、FCS 4 B，帧长 64～1518 B，并标注帧解析偏移 | 同上；IP 首部从偏移 14 起，IHL×4 得首部长度 |
+| art/datalink-window.svg | GBN 与 SR 在 2 号帧丢失时的重传对比：GBN 丢弃 3 号并重传 2、3；SR 缓存 3 号且只重传 2 号 | 王道考研《计算机网络》第 3 章数据链路层；ACK n 为累积确认，SR 逐帧确认并可缓存失序帧 |
+| art/datalink-csmaca.svg | 隐藏站示意（A、C 均能与 B 通信但彼此听不到）与 RTS/CTS 预约四步 | 同上；IEEE 802.11 使用 CSMA/CA，RTS/CTS 为可选预约机制 |
+| art/datalink-vlan.svg | 普通以太网帧与 802.1Q 带标签帧对比：源 MAC 后插入 4 B 标签，TPID 0x8100，TCI 含 PRI 3 位、CFI（现称 DEI）1 位、VID 12 位 | IEEE 802.1Q；VID 有效范围 1～4094，带标签帧最长 1522 B，FCS 需重新计算 |
+| art/datalink-ppp-frame.svg | PPP 帧格式（标志 7E、地址 FF、控制 03、协议 2 B、信息 ≤1500 B、FCS 2 B）与异步字节填充规则 | 王道考研《计算机网络》第 3 章 PPP 协议；协议字段 0x0021 为 IP、0xC021 为 LCP、0x8021 为 NCP |
+| art/datalink-hdlc-frame.svg | HDLC 帧格式、FCS 检验区间、透明传输区间（地址～FCS）与控制字段帧类型（I/S/U） | 同上；控制字段首位 0 为 I 帧、10 为 S 帧、11 为 U 帧，所有帧用 0 比特填充与 CRC 检验 |

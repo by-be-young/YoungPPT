@@ -1,0 +1,11 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">海明码——接收端检错纠错</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>发送的海明码 1100001 经传输后收到 1110001（偶校验）。指出出错位置并还原原始数据。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>接收端按偶校验对三组分别检验：满足记 0，不满足记 1，得到 3 位校验结果（x4 x2 x1），其值即出错位置。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>4 号组 4,5,6,7：0,1,1,1 → 3 个 1，不满足 → 1；2 号组 2,3,6,7：0,0,1,1 → 2 个 1，满足 → 0；1 号组 1,3,5,7：1,0,1,1 → 3 个 1，不满足 → 1。结果 \(101_2 = 5\)，==第 5 位出错==。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>第 5 位取反后得 [[1100001]]，原始数据为 1100（数据位在 7、6、5、3 号位置）。</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>校验结果 101 的十进制是 5；__只错 1 位时可直接定位纠正__，若校验结果为 0 则无错。</span></footer>
+</section>

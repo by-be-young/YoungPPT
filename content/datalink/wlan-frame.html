@@ -1,0 +1,13 @@
+<section class="comparison wide four">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">无线局域网——MAC 帧地址字段</h1>
+  <table>
+    <thead><tr><th scope="col">地址字段</th><th scope="col">自组织 IBSS</th><th scope="col">到 AP</th><th scope="col">从 AP</th><th scope="col">WDS 两 AP 间</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">地址 1</th><td>目的地址 DA</td><td>BSSID（AP 地址）</td><td>目的地址 DA</td><td>接收端地址 RA</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">地址 2</th><td>源地址 SA</td><td>源地址 SA</td><td>BSSID（AP 地址）</td><td>发送端地址 TA</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">地址 3</th><td>BSSID</td><td>目的地址 DA</td><td>源地址 SA</td><td>目的地址 DA</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">地址 1 总是==接收端==、地址 2 总是==发送端==；To DS / From DS 两位取 00 为自组织、10 为到 AP、01 为从 AP、11 为 WDS，只有 WDS 使用((地址 4))（源地址 SA）。</p>
+</section>

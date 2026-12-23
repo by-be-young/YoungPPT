@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">组帧方法——零比特填充过程</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/framing.svg" alt="原始比特流 01111100111111010 经零比特填充并在首尾加上 01111110 帧标志的示意图，每 5 个连续 1 后插入一个 0"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>==帧定界标志==为 01111110；发送方扫描数据，每见 [[5 个连续 1]] 就插入一个 0</span></li>
+    <li data-step="4" data-anim="right"><span>接收方每见 5 个连续 1，就删掉紧跟其后的 0，__还原原始比特流__</span></li>
+    <li data-step="5" data-anim="right"><span>填充后数据里不再出现 6 个连续 1，因而不会误现((帧定界符))，实现透明传输</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>像文章里要引用“句号”，先加个转义符，读者就不会误以为句子结束；插入的 0 不携带信息，只是防误判。</aside>
+</section>

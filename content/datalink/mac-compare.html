@@ -1,0 +1,14 @@
+<section class="comparison wide rows-4">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">介质访问控制——三类方式对比</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">信道划分</th><th scope="col">随机访问</th><th scope="col">轮询访问</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">是否冲突</th><td>不会冲突</td><td>可能冲突</td><td>不会冲突</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">典型协议</th><td>FDM、TDM、WDM、CDMA</td><td>ALOHA、CSMA、CSMA/CD、CSMA/CA</td><td>轮询协议、令牌传递</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">轻负载表现</th><td>资源可能闲置</td><td>时延小、效率高</td><td>轮询或令牌开销大</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">重负载表现</th><td>效率高、公平</td><td>冲突增多、效率下降</td><td>效率较高、顺序公平</td></tr>
+    </tbody>
+  </table>
+  <p data-step="6" data-anim="spotlight">轻负载用[[随机访问]]，重负载用==信道划分==或((轮询访问))；局域网以太网用 CSMA/CD，无线局域网用 CSMA/CA。</p>
+</section>

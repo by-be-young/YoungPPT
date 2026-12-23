@@ -1,0 +1,13 @@
+<section class="comparison wide four">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">随机访问——四种协议对比</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">ALOHA</th><th scope="col">CSMA</th><th scope="col">CSMA/CD</th><th scope="col">CSMA/CA</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">是否监听信道</th><td>不监听，想发就发</td><td>先听后发</td><td>先听后发，边发边听</td><td>先听后发，预约避免</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">冲突处理</th><td>随机等待后重发</td><td>退避后重发</td><td>停发、强化冲突、指数退避</td><td>RTS/CTS 预约、ACK、退避</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">适用场景</th><td>早期无线分组网</td><td>有线或无线共享信道</td><td>总线型以太网（半双工）</td><td>无线局域网 802.11</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">从 ALOHA → CSMA → CSMA/CD → CSMA/CA，核心都是处理==共享信道的争用==；有线用检测冲突，无线用((避免冲突))。</p>
+</section>
