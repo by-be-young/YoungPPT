@@ -114,5 +114,5 @@
 
 - 所有步骤预留最终布局；同一 `data-step` 一起出现；最后一组推进后翻页。`data-anim` 取值见视觉规范第 5 节；重要总结、口诀、结论、答案与检查标准统一使用 `data-anim="spotlight"`（回弹放大 + 旋转 + 光晕呼吸），比普通入场更醒目。
 - 自动播放每 1.25 秒推进一组；关闭动画或切换连续阅读时直接显示全部元素。
-- SVG 图片在 `figure*` 与 `.page-art` 的 `zoom` 入场之外，统一叠加 `svg-draw` 从左到右擦出并恢复饱和度的动画；所有 SVG 必须位于带 `data-anim` 的 `figure` 容器内，禁止静态裸插 `<img src="art/xxx.svg">`。
+- SVG 图片在 `figure*` 与 `.page-art` 的 `zoom` 入场之外，单页动画时由共享运行时内联并按结构分步出现（页末宽幅按卡片列、详图按纵向层次逐块 `svg-part-in`，不是整图擦除）；所有 SVG 必须位于带 `data-anim` 的 `figure` 容器内，整块背景 `rect` 与各逻辑元素保持为顶层节点，禁止把整张图解包进单个 `<g>`，禁止静态裸插 `<img src="art/xxx.svg">`。
 - 照片与知识点相关、可公开使用并存放在 `public/art/`；新增照片或图示必须在 `docs/sources/` 登记后再运行 `npm run check`。画布缩小时仍需复核可读性。

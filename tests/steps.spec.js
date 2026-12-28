@@ -46,6 +46,31 @@ test('按母版分组推进，完成后翻页，动画模式与连续阅读可�
  await page.keyboard.press('End')
  await expect(num).toHaveValue('63')
 })
+test('SVG 图解按结构分步出现，不是整图擦除',async({page})=>{
+ await page.goto('/#/focus/10')
+ await page.getByLabel('动画模式').selectOption('click')
+ const svg=page.locator('.stage .slide .svg-box svg').first()
+ await expect(svg).toBeVisible()
+ const parts=svg.locator('.svg-part')
+ const info=await svg.evaluate(el=>{
+   const ps=[...el.querySelectorAll('.svg-part')]
+   const cs=getComputedStyle(ps[0])
+   return {
+     count:ps.length,
+     delays:new Set(ps.map(p=>p.style.getPropertyValue('--svg-delay'))).size,
+     anim:cs.animationName,
+     clip:cs.clipPath,
+   }
+ })
+ expect(info.count).toBeGreaterThan(8)
+ expect(info.delays).toBeGreaterThan(3)
+ expect(info.anim).toBe('svg-part-in')
+ expect(info.clip).toBe('none')
+ await expect(parts.last()).toHaveCSS('opacity','1',{timeout:3000})
+ await page.getByTitle('切换连续阅读').click()
+ await expect(page.locator('.stage .svg-box')).toHaveCount(0)
+ await expect(page.locator('.stage img[src$=".svg"]').first()).toBeVisible()
+})
 test('底部上一页按钮跳过动画并完整显示上一页',async({page})=>{
  await page.goto('/#/focus/13')
  await page.getByLabel('动画模式').selectOption('click')

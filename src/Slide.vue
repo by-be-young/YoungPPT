@@ -1,7 +1,8 @@
 <script setup>
-import {ref,onMounted,onUnmounted,watchPostEffect} from 'vue'
+import {ref,onMounted,onUnmounted,watch,watchPostEffect} from 'vue'
 import renderMathInElement from 'katex/contrib/auto-render'
 import {toneStyle} from './palette.js'
+import {loadSvg,parseSvg,decorateSvg} from './svg-flow.js'
 const props=defineProps(['page','accent','animated','step'])
 const canvas=ref()
 const renderMath=()=>{
@@ -25,11 +26,46 @@ watchPostEffect(()=>{
     el.classList.toggle('pending',Number(el.dataset.step)>step)
   })
 })
+let svgRun=0
+function restoreSvgs(){
+  canvas.value?.querySelectorAll('.svg-box[data-svg-src]').forEach(box=>{
+    const img=document.createElement('img')
+    img.setAttribute('src',box.dataset.svgSrc)
+    img.setAttribute('alt',box.dataset.svgAlt||'')
+    box.replaceWith(img)
+  })
+}
+watch([()=>props.page.html,()=>props.animated,()=>canvas.value],()=>{
+  const run=++svgRun
+  if(!props.animated||!canvas.value){
+    if(!props.animated)restoreSvgs()
+    return
+  }
+  restoreSvgs()
+  const imgs=[...canvas.value.querySelectorAll('figure img[src$=".svg"]')]
+  for(const img of imgs){
+    const src=img.getAttribute('src')
+    if(!src)continue
+    loadSvg(src).then(text=>{
+      if(run!==svgRun||!img.isConnected)return
+      const svg=parseSvg(text)
+      const box=document.createElement('span')
+      box.className='svg-box'
+      box.dataset.svgSrc=src
+      box.dataset.svgAlt=img.getAttribute('alt')||''
+      box.setAttribute('role','img')
+      box.setAttribute('aria-label',img.getAttribute('alt')||'')
+      box.appendChild(svg)
+      img.replaceWith(box)
+      decorateSvg(svg)
+    }).catch(()=>{})
+  }
+},{flush:'post',immediate:true})
 const container=ref()
 const scale=ref(0)
 const observer=new ResizeObserver(([entry])=>scale.value=entry.contentRect.width/1280)
 onMounted(()=>observer.observe(container.value))
-onUnmounted(()=>observer.disconnect())
+onUnmounted(()=>{svgRun++;observer.disconnect()})
 </script>
 <template>
   <div class="slide" ref="container" :data-tone="page.tone||'sage'">
