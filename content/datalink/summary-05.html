@@ -1,0 +1,15 @@
+<section class="mind six">
+  <small data-step="1" data-anim="fade">思维导图 / MAP</small>
+  <h1 data-step="1" data-anim="title">滑动窗口协议——考点梳理</h1>
+  <div class="tree">
+    <strong data-step="1" data-anim="zoom">滑动窗口</strong>
+    <div>
+      <p data-step="2" data-anim="right">滑动窗口 · 发送窗口限制未确认帧数；接收窗口限制可接收的序号范围</p>
+      <p data-step="3" data-anim="right">GBN 发送方 · 窗口未满连续发；累积确认窗口前滑；超时重传全部未确认帧</p>
+      <p data-step="4" data-anim="right">GBN 接收方 · 只按序接收；失序帧丢弃，并重发最近按序帧的确认</p>
+      <p data-step="5" data-anim="right">SR 发送方 · 每帧独立计时与确认；只重传超时未确认的那一帧</p>
+      <p data-step="6" data-anim="right">SR 接收方 · 缓存失序帧，收齐连续帧后按序批量交付上层</p>
+      <p data-step="7" data-anim="right">窗口上限 · n 位序号：GBN 发送窗口 \(2^n-1\)；SR 发送 + 接收窗口 \(2^n\)</p>
+    </div>
+  </div>
+</section>

@@ -10,7 +10,7 @@
     "传输介质",
     "数据交换"
   ],
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "description": "把比特流送过网线与光纤：从编码调制、奈氏与香农定理，到传输介质、时延与数据交换。",
   "accent": "#416c5c",
   "pages": [
@@ -117,6 +117,12 @@
       "tone": "ochre"
     },
     {
+      "file": "summary-01.html",
+      "title": "数据通信基础——考点梳理",
+      "type": "map5",
+      "tone": "blue"
+    },
+    {
       "file": "divider-02.html",
       "title": "编码与调制",
       "type": "divider",
@@ -189,6 +195,12 @@
       "tone": "olive"
     },
     {
+      "file": "summary-02.html",
+      "title": "编码与调制——考点梳理",
+      "type": "map5",
+      "tone": "clay"
+    },
+    {
       "file": "divider-03.html",
       "title": "奈氏准则与香农定理",
       "type": "divider",
@@ -243,6 +255,12 @@
       "tone": "clay"
     },
     {
+      "file": "summary-03.html",
+      "title": "奈氏准则与香农定理——考点梳理",
+      "type": "map5",
+      "tone": "ochre"
+    },
+    {
       "file": "divider-04.html",
       "title": "传输介质与设备",
       "type": "divider",
@@ -289,6 +307,12 @@
       "title": "5-4-3 规则",
       "type": "term",
       "tone": "rose"
+    },
+    {
+      "file": "summary-04.html",
+      "title": "传输介质与设备——考点梳理",
+      "type": "map5",
+      "tone": "sage"
     },
     {
       "file": "divider-05.html",
@@ -355,6 +379,12 @@
       "title": "分组交换的存储转发时延",
       "type": "practice",
       "tone": "clay"
+    },
+    {
+      "file": "summary-05.html",
+      "title": "传输时延与数据交换——考点梳理",
+      "type": "map5",
+      "tone": "mauve"
     },
     {
       "file": "end.html",

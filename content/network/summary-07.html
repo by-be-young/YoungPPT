@@ -1,0 +1,15 @@
+<section class="mind six">
+  <small data-step="1" data-anim="fade">思维导图 / MAP</small>
+  <h1 data-step="1" data-anim="title">RIP 协议——考点梳理</h1>
+  <div class="tree">
+    <strong data-step="1" data-anim="zoom">RIP</strong>
+    <div>
+      <p data-step="2" data-anim="right">RIP 定位 · 内部网关协议，距离向量算法，仅与相邻路由器交换信息</p>
+      <p data-step="3" data-anim="right">度量与周期 · 跳数度量，最大 15，16 表示不可达；每 30 s 广播一次路由表</p>
+      <p data-step="4" data-anim="right">更新规则 · 收到表项距离加 1；下一跳相同则替换；新目的网加入；更短距离才更新</p>
+      <p data-step="5" data-anim="right">报文封装 · 封装在 UDP 中，端口 520；每报文最多 25 个路由项，每项 20 B</p>
+      <p data-step="6" data-anim="right">慢收敛 · 坏消息传得慢，距离可能逐跳加到 16；用水平分割等缓解</p>
+      <p data-step="7" data-anim="right">特点 · 实现简单、适合小型网络；不知道全网拓扑，收敛较慢</p>
+    </div>
+  </div>
+</section>

@@ -42,9 +42,9 @@ test('按母版分组推进，完成后翻页，动画模式与连续阅读可�
  await expect(num).toHaveValue('3')
  await page.getByTitle('切换连续阅读').click()
  await expect(page.locator('.stage .pending')).toHaveCount(0)
- await expect(page.locator('.stage .slide')).toHaveCount(58)
+ await expect(page.locator('.stage .slide')).toHaveCount(63)
  await page.keyboard.press('End')
- await expect(num).toHaveValue('58')
+ await expect(num).toHaveValue('63')
 })
 test('底部上一页按钮跳过动画并完整显示上一页',async({page})=>{
  await page.goto('/#/focus/13')

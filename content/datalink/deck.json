@@ -9,7 +9,7 @@
     "帧",
     "局域网"
   ],
-  "date": "2026-12-23",
+  "date": "2026-12-28",
   "description": "按 408 考研考纲整理数据链路层：从组帧、差错控制、流量控制到介质访问控制、局域网、广域网与链路层设备，配手绘图解、圈点勾画与随堂例题。",
   "accent": "#416c5c",
   "pages": [
@@ -104,6 +104,12 @@
       "tone": "teal"
     },
     {
+      "file": "summary-01.html",
+      "title": "功能与组帧——考点梳理",
+      "type": "map5",
+      "tone": "blue"
+    },
+    {
       "file": "chapter-cover-02.html",
       "title": "差错控制",
       "type": "divider",
@@ -176,6 +182,12 @@
       "tone": "mauve"
     },
     {
+      "file": "summary-02.html",
+      "title": "差错控制——考点梳理",
+      "type": "map5",
+      "tone": "clay"
+    },
+    {
       "file": "chapter-cover-03.html",
       "title": "纠错编码",
       "type": "divider",
@@ -218,6 +230,12 @@
       "tone": "mauve"
     },
     {
+      "file": "summary-03.html",
+      "title": "纠错编码——考点梳理",
+      "type": "map5",
+      "tone": "ochre"
+    },
+    {
       "file": "chapter-cover-04.html",
       "title": "流量控制",
       "type": "divider",
@@ -258,6 +276,12 @@
       "title": "停止-等待协议——最短帧长计算",
       "type": "example",
       "tone": "blue"
+    },
+    {
+      "file": "summary-04.html",
+      "title": "流量控制——考点梳理",
+      "type": "map5",
+      "tone": "sage"
     },
     {
       "file": "chapter-cover-05.html",
@@ -350,6 +374,12 @@
       "tone": "rose"
     },
     {
+      "file": "summary-05.html",
+      "title": "滑动窗口协议——考点梳理",
+      "type": "map6",
+      "tone": "mauve"
+    },
+    {
       "file": "chapter-cover-06.html",
       "title": "信道划分与轮询",
       "type": "divider",
@@ -407,6 +437,12 @@
       "file": "mac-compare.html",
       "title": "介质访问控制——三类方式对比",
       "type": "table3-4r",
+      "tone": "teal"
+    },
+    {
+      "file": "summary-06.html",
+      "title": "信道划分与轮询——考点梳理",
+      "type": "map5",
       "tone": "teal"
     },
     {
@@ -492,6 +528,12 @@
       "title": "随机访问——四种协议对比",
       "type": "table4",
       "tone": "ochre"
+    },
+    {
+      "file": "summary-07.html",
+      "title": "随机访问——考点梳理",
+      "type": "map6",
+      "tone": "rose"
     },
     {
       "file": "chapter-cover-08.html",
@@ -584,6 +626,12 @@
       "tone": "ochre"
     },
     {
+      "file": "summary-08.html",
+      "title": "局域网——考点梳理",
+      "type": "map6",
+      "tone": "olive"
+    },
+    {
       "file": "chapter-cover-09.html",
       "title": "广域网",
       "type": "divider",
@@ -650,6 +698,12 @@
       "tone": "clay"
     },
     {
+      "file": "summary-09.html",
+      "title": "广域网——考点梳理",
+      "type": "map5",
+      "tone": "blue"
+    },
+    {
       "file": "chapter-cover-10.html",
       "title": "数据链路层设备",
       "type": "divider",
@@ -702,6 +756,12 @@
       "title": "链路层设备——冲突域与广播域计数",
       "type": "example",
       "tone": "blue"
+    },
+    {
+      "file": "summary-10.html",
+      "title": "数据链路层设备——考点梳理",
+      "type": "map5",
+      "tone": "clay"
     },
     {
       "file": "end.html",

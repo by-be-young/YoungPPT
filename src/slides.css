@@ -559,6 +559,7 @@
 .animated [data-anim="left"]:not(.pending){animation:slide-left .56s cubic-bezier(.16,1,.3,1) both}
 .animated [data-anim="right"]:not(.pending){animation:slide-right .62s cubic-bezier(.16,1,.3,1) both}
 .animated [data-anim="zoom"]:not(.pending){animation:zoom-in .62s cubic-bezier(.16,1,.3,1) both}
+.animated figure:not(.pending) img[src$=".svg"]{animation:svg-draw .86s .1s cubic-bezier(.16,1,.3,1) both}
 .animated [data-anim="pop"]:not(.pending){animation:pop .54s cubic-bezier(.34,1.56,.64,1) both}
 .animated [data-anim="flip"]:not(.pending){animation:flip-in .68s cubic-bezier(.16,1,.3,1) both;transform-origin:left center}
 .animated [data-anim="wipe"]:not(.pending){animation:wipe .66s cubic-bezier(.65,0,.35,1) both}
@@ -587,6 +588,7 @@
 @keyframes slide-left{from{opacity:0;transform:translateX(-38px)}to{opacity:1;transform:none}}
 @keyframes slide-right{from{opacity:0;transform:translateX(42px)}to{opacity:1;transform:none}}
 @keyframes zoom-in{from{opacity:0;transform:scale(.82)}to{opacity:1;transform:scale(1)}}
+@keyframes svg-draw{from{opacity:.25;clip-path:inset(0 100% 0 0);filter:saturate(.65)}55%{opacity:1}to{opacity:1;clip-path:inset(0 0 0 0);filter:none}}
 @keyframes pop{0%{opacity:0;transform:scale(.4)}70%{opacity:1;transform:scale(1.09)}100%{opacity:1;transform:scale(1)}}
 @keyframes flip-in{from{opacity:0;transform:perspective(1000px) rotateY(-72deg) translateY(10px)}to{opacity:1;transform:perspective(1000px) rotateY(0) translateY(0)}}
 @keyframes wipe{from{opacity:.25;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}

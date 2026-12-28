@@ -9,7 +9,7 @@
     "TCP",
     "期末复习"
   ],
-  "date": "2026-12-22",
+  "date": "2026-12-28",
   "description": "把六章内容串成一条线：用快递、打电话、寄信等生活例子讲清五层协议，配 19 张手绘图解、圈点勾画标注和 17 道代表性例题，考前快速过一遍。",
   "accent": "#416c5c",
   "pages": [
@@ -152,6 +152,12 @@
       "tone": "olive"
     },
     {
+      "file": "summary-01.html",
+      "title": "概述与体系结构——考点梳理",
+      "type": "map5",
+      "tone": "blue"
+    },
+    {
       "file": "chapter-cover-02.html",
       "title": "物理层",
       "type": "divider",
@@ -215,6 +221,12 @@
       "file": "duplex.html",
       "title": "通信方式——单工、半双工与全双工",
       "type": "figure",
+      "tone": "clay"
+    },
+    {
+      "file": "summary-02.html",
+      "title": "物理层——考点梳理",
+      "type": "map6",
       "tone": "clay"
     },
     {
@@ -330,6 +342,12 @@
       "title": "PPP 协议——六个工作阶段",
       "type": "steps6",
       "tone": "blue"
+    },
+    {
+      "file": "summary-03.html",
+      "title": "数据链路层——考点梳理",
+      "type": "map6",
+      "tone": "ochre"
     },
     {
       "file": "chapter-cover-04.html",
@@ -464,6 +482,12 @@
       "tone": "blue"
     },
     {
+      "file": "summary-04.html",
+      "title": "网络层——考点梳理",
+      "type": "map6",
+      "tone": "sage"
+    },
+    {
       "file": "chapter-cover-05.html",
       "title": "传输层",
       "type": "divider",
@@ -566,6 +590,12 @@
       "tone": "blue"
     },
     {
+      "file": "summary-05.html",
+      "title": "传输层——考点梳理",
+      "type": "map6",
+      "tone": "mauve"
+    },
+    {
       "file": "chapter-cover-06.html",
       "title": "应用层",
       "type": "divider",
@@ -644,6 +674,12 @@
       "tone": "olive"
     },
     {
+      "file": "summary-06.html",
+      "title": "应用层——考点梳理",
+      "type": "map6",
+      "tone": "teal"
+    },
+    {
       "file": "chapter-cover-07.html",
       "title": "解题方法与易错点",
       "type": "divider",
@@ -672,6 +708,12 @@
       "title": "易错点（二）——路由、TCP 与应用",
       "type": "terms6",
       "tone": "ochre"
+    },
+    {
+      "file": "summary-07.html",
+      "title": "解题方法与易错点——考点梳理",
+      "type": "map5",
+      "tone": "rose"
     },
     {
       "file": "end.html",

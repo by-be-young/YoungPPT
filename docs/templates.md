@@ -10,7 +10,7 @@
 | [concept](../templates/concept.html) | `插图路径`、`插图说明`、`标题`、`场景与解释`（约 100–150 字）、`通俗批注`（必填） | 3 | [情境导入页](../content/template-guide/concept.html) |
 | [divider](../templates/divider.html) | `章节序号`（两位数字）、`章节标题`、`引导问题`（一句问句） | 3 | [章节页](../content/template-guide/divider.html) |
 
-`divider` 是每一章的必备封面：正式文稿每章开头必须先有一页 `divider`，再放本章思维导图与正文；章节序号按 `01`、`02`……连续递增，章节标题不超过 12 字，引导问题为一句以问号结尾的问句。章节思维导图（`map*`，标题以“本章思维导图”结尾）不得替代章封面，正式文稿每章缺少 `divider` 或顺序颠倒都会被 `npm run check` 拦截。
+`divider` 是每一章的必备封面：正式文稿每章开头必须先有一页 `divider`，再放本章思维导图与正文；章节序号按 `01`、`02`……连续递增，章节标题不超过 12 字，引导问题为一句以问号结尾的问句。章节思维导图（`map*`，标题以“本章思维导图”结尾）不得替代章封面，正式文稿每章缺少 `divider` 或顺序颠倒都会被 `npm run check` 拦截。每章正文结束后、下一章 `divider` 或 `end` 之前还必须有一页章末总结：优先用 `map4` / `map5` / `map6` 再画一遍本章思维导图，也可用 `terms*` / `table*` 归纳，标题统一为「章节标题——考点梳理」，与章封面使用同一 `tone`；章末总结缺失、标题不匹配或位置不在章末都会被 `npm run check` 拦截。
 | [term](../templates/term.html) | `术语`、`规范定义`、`通俗解释`、`例子与要点` | 4 | [术语注解页](../content/template-guide/term.html) |
 | [terms](../templates/terms.html) | `标题`、`术语一`、`解释一`、`术语二`、`解释二`、`术语三`、`解释三`、`术语四`、`解释四`、`一句话总结` | 6 | [概念卡片 · 四卡](../content/template-guide/terms-4.html) |
 | [map](../templates/map.html) | `标题`、`中心主题`（≤ 6 字）、`分支一`、`解释一`、`分支二`、`解释二`、`分支三`、`解释三` | 4 | [思维导图 · 三分支](../content/template-guide/map-3.html) |
@@ -114,4 +114,5 @@
 
 - 所有步骤预留最终布局；同一 `data-step` 一起出现；最后一组推进后翻页。`data-anim` 取值见视觉规范第 5 节；重要总结、口诀、结论、答案与检查标准统一使用 `data-anim="spotlight"`（回弹放大 + 旋转 + 光晕呼吸），比普通入场更醒目。
 - 自动播放每 1.25 秒推进一组；关闭动画或切换连续阅读时直接显示全部元素。
+- SVG 图片在 `figure*` 与 `.page-art` 的 `zoom` 入场之外，统一叠加 `svg-draw` 从左到右擦出并恢复饱和度的动画；所有 SVG 必须位于带 `data-anim` 的 `figure` 容器内，禁止静态裸插 `<img src="art/xxx.svg">`。
 - 照片与知识点相关、可公开使用并存放在 `public/art/`；新增照片或图示必须在 `docs/sources/` 登记后再运行 `npm run check`。画布缩小时仍需复核可读性。

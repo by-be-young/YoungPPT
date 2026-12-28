@@ -50,6 +50,23 @@ for(const id of ids){
        assert(p.title===d.pages[i-1].title+'：本章思维导图',dir+p.file+' 本章思维导图标题须与前面的章封面章节标题一致')
      }
    })
+   const summaryPage=(p,div)=>p.title===div.title+'——考点梳理'
+   d.pages.forEach((div,di)=>{
+     if(div.type!=='divider')return
+     const next=d.pages.findIndex((p,i)=>i>di&&p.type==='divider')
+     const end=next===-1?d.pages.length-1:next
+     const chapter=d.pages.slice(di+1,end)
+     assert(chapter.length>0,dir+div.file+' 章内至少有一页内容')
+     const last=chapter.at(-1)
+     assert(summaryPage(last,div),dir+div.file+' 章末须有总结页「'+div.title+'——考点梳理」，且放在下一章章封面或结束页之前')
+     assert(chapter.filter(p=>summaryPage(p,div)).length===1,dir+div.file+' 章末总结「'+div.title+'——考点梳理」只能有一页')
+   })
+   d.pages.forEach((p,i)=>{
+     if(p.title.endsWith('——考点梳理')){
+       assert(i>0&&d.pages.slice(0,i).some(x=>x.type==='divider'&&x.title+'——考点梳理'===p.title),dir+p.file+' 章末总结标题须对应前面某一章章封面')
+       if(p.type.startsWith('map')) assert(i>0,dir+p.file+' 章末总结不能放在封面')
+     }
+   })
  }
 }
 assert(pages&&existsSync('public/art/hills.webp'))
