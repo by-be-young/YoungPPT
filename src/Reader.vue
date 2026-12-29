@@ -281,7 +281,7 @@ onUnmounted(()=>{
    </nav>
   </aside>
   <div class="stage" ref="stage" :class="{continuous:scrolling}" @scroll.passive="track" @pointerdown="start" @pointermove="move" @pointerup="end" @pointercancel="cancel" @click="backgroundClick">
-    <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="playing" :step="step" :data-page="p.n">
+    <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="playing" :step="step" :deck-id="deck.id" :data-page="p.n">
       <Ink :strokes="strokes[p.file]||[]" :armed="armed" :erase="erase" :width="width" :color="color" :scrolling="scrolling" @change="update(p.file,$event)" @activate="swipe=null;page=p.n"/>
     </Slide>
   </div>

@@ -3,7 +3,8 @@ import {ref,onMounted,onUnmounted,watch,watchPostEffect} from 'vue'
 import renderMathInElement from 'katex/contrib/auto-render'
 import {toneStyle} from './palette.js'
 import {loadSvg,parseSvg,decorateSvg} from './svg-flow.js'
-const props=defineProps(['page','accent','animated','step'])
+import {REVIEW_SVG_ORDER} from './review-svg-order.js'
+const props=defineProps(['page','accent','animated','step','deckId'])
 const canvas=ref()
 const renderMath=()=>{
   if(!canvas.value)return
@@ -57,7 +58,9 @@ watch([()=>props.page.html,()=>props.animated,()=>canvas.value],()=>{
       box.setAttribute('aria-label',img.getAttribute('alt')||'')
       box.appendChild(svg)
       img.replaceWith(box)
-      decorateSvg(svg)
+      const file=src.split('/').pop()
+      const order=props.deckId==='review'?REVIEW_SVG_ORDER[file]:null
+      decorateSvg(svg,order)
     }).catch(()=>{})
   }
 },{flush:'post',immediate:true})

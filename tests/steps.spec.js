@@ -71,6 +71,39 @@ test('SVG 图解按结构分步出现，不是整图擦除',async({page})=>{
  await expect(page.locator('.stage .svg-box')).toHaveCount(0)
  await expect(page.locator('.stage img[src$=".svg"]').first()).toBeVisible()
 })
+test('计网理论总复习的 SVG 按知识点讲解顺序播放',async({page})=>{
+ await page.goto('/#/review/91')
+ await page.getByLabel('动画模式').selectOption('click')
+ await page.keyboard.press('Space')
+ const svg=page.locator('.stage .slide .svg-box svg').first()
+ await expect(svg).toBeVisible()
+ const info=await svg.evaluate(el=>{
+   const parts=[...el.querySelectorAll('.svg-part')].map(p=>({
+     step:Number(p.getAttribute('data-svg-step')),
+     delay:parseFloat(p.style.getPropertyValue('--svg-delay')),
+   }))
+   const steps=[...new Set(parts.map(p=>p.step))].sort((a,b)=>a-b)
+   const ranges=steps.map(step=>{
+     const ds=parts.filter(p=>p.step===step).map(p=>p.delay)
+     return {step,count:ds.length,min:Math.min(...ds),max:Math.max(...ds)}
+   })
+   return {
+     total:parts.length,
+     steps,
+     counts:Object.fromEntries(ranges.map(r=>[r.step,r.count])),
+     monotonic:ranges.every((r,i)=>i===0||ranges[i-1].max<r.min),
+     anim:getComputedStyle(el.querySelector('.svg-part')).animationName,
+   }
+ })
+ expect(info.total).toBe(56)
+ expect(info.steps).toEqual([1,2,3,4,5,6,7,8,9,10])
+ expect(info.counts[1]).toBe(6)
+ expect(info.counts[3]).toBe(2)
+ expect(info.counts[5]).toBe(3)
+ expect(info.monotonic).toBe(true)
+ expect(info.anim).toBe('svg-part-in')
+ await expect(page.locator('.stage .svg-box svg .svg-part').last()).toHaveCSS('opacity','1',{timeout:4000})
+})
 test('底部上一页按钮跳过动画并完整显示上一页',async({page})=>{
  await page.goto('/#/focus/13')
  await page.getByLabel('动画模式').selectOption('click')

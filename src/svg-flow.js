@@ -34,9 +34,61 @@ export function parseSvg(text) {
   return svg
 }
 
+// 《计网理论总复习》等文稿可按显式规格指定 SVG 的分步讲解顺序：
+// spec = { static: [索引...], steps: [[索引...], ...] }，索引对应 SVG 顶层非 defs 元素。
+function decorateBySpec(svg, spec) {
+  const top = []
+  for (const el of [...svg.children]) {
+    if (SKIP.has(el.tagName.toLowerCase())) continue
+    top.push(el)
+  }
+  const total = top.length
+  if (!total) return
+
+  const seen = new Set()
+  for (const i of spec.static || []) {
+    if (!Number.isInteger(i) || i < 0 || i >= total || seen.has(i)) continue
+    seen.add(i)
+    top[i].classList.add('svg-bg')
+  }
+
+  const steps = []
+  for (const group of spec.steps || []) {
+    const els = []
+    for (const i of group) {
+      if (!Number.isInteger(i) || i < 0 || i >= total || seen.has(i)) continue
+      seen.add(i)
+      els.push(top[i])
+    }
+    if (els.length) steps.push(els)
+  }
+  // 素材更新后若出现未列出的元素，放到最后补出，避免永远不可见。
+  const leftover = []
+  for (let i = 0; i < total; i++) if (!seen.has(i)) leftover.push(top[i])
+  if (leftover.length) steps.push(leftover)
+  if (!steps.length) return
+
+  const n = steps.length
+  const gap = n >= 12 ? 100 : n >= 8 ? 160 : n >= 5 ? 210 : 240
+  let start = 0
+  steps.forEach((els, si) => {
+    const inner = els.length > 1 ? Math.min(22, 120 / els.length) : 0
+    els.forEach((el, j) => {
+      el.classList.add('svg-part')
+      el.setAttribute('data-svg-step', String(si + 1))
+      el.style.setProperty('--svg-delay', String(Math.round(start + j * inner)))
+    })
+    start += inner * (els.length - 1) + gap
+  })
+}
+
 // 把 SVG 顶层元素按图解结构分成若干步：页末宽幅按卡片列、详图按纵向层次。
 // 运行时给每个元素写入 --svg-delay（毫秒），由 slides.css 的 svg-part-in 依次播放。
-export function decorateSvg(svg) {
+export function decorateSvg(svg, spec) {
+  if (spec && Array.isArray(spec.steps)) {
+    decorateBySpec(svg, spec)
+    return
+  }
   const vb = (svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number)
   let vbX = 0, vbY = 0, W = svg.clientWidth || 800, H = svg.clientHeight || 400
   if (vb.length === 4 && vb[2] > 0 && vb[3] > 0) {
