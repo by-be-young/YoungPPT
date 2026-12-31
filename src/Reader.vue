@@ -31,9 +31,14 @@ function editInterval(){
  editingInterval.value=true
  intervalDialog.value.showModal()
 }
+function closeInterval(){
+ // 原生 close 事件会延后派发，当前步骤应从关闭操作开始重新计时。
+ intervalDialog.value.close()
+ editingInterval.value=false
+}
 function applyInterval(){
  stepSeconds.value=draftSeconds.value===''?null:draftSeconds.value
- intervalDialog.value.close()
+ closeInterval()
 }
 const settled=ref(false)
 const readyTotals=reactive({})
@@ -298,11 +303,11 @@ onUnmounted(()=>{
   </button>
   <button class="icon" :title="full?'退出全屏':'全屏演示'" @click="fullscreen"><Minimize v-if="full"/><Maximize v-else/></button>
  </header>
- <dialog ref="intervalDialog" class="interval-dialog" aria-labelledby="interval-title" @click.self="intervalDialog.close()" @close="editingInterval=false">
+ <dialog ref="intervalDialog" class="interval-dialog" aria-labelledby="interval-title" @click.self="closeInterval" @cancel.prevent="closeInterval">
   <form @submit.prevent="applyInterval">
    <header>
     <Timer/><h3 id="interval-title">自动播放间隔</h3>
-    <button type="button" class="icon" aria-label="关闭间隔设置" @click="intervalDialog.close()"><X/></button>
+    <button type="button" class="icon" aria-label="关闭间隔设置" @click="closeInterval"><X/></button>
    </header>
    <div class="interval-presets">
     <button type="button" :aria-pressed="draftSeconds===''" @click="draftSeconds=''">跟随文稿</button>
@@ -314,7 +319,7 @@ onUnmounted(()=>{
    </label>
    <p>{{draftSeconds===''?'保留文稿原有的读题和讲解时间。':'固定间隔适用于所有文稿，包括图解和答题停顿。'}}播完一页后，请手动翻页。</p>
    <footer>
-    <button type="button" class="tool" @click="intervalDialog.close()">取消</button>
+    <button type="button" class="tool" @click="closeInterval">取消</button>
     <button type="submit" class="primary">应用</button>
    </footer>
   </form>
