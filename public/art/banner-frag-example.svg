@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+<text x="24" y="27" font-size="14" font-weight="800" fill="#2c3835">320 B 数据报（首部 20 B + 数据 300 B）→ MTU 120 B：每片数据 ≤ 100 B，按 8 B 取整为 96 B</text>
+<rect x="18" y="48" width="182" height="104" rx="10" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/>
+<text x="109" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#40566b">分片 1</text>
+<text x="109" y="103" text-anchor="middle" font-size="12.5" font-weight="600" fill="#40566b">数据 96 B · 总长 116 B</text>
+<text x="109" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#40566b">偏移 0 · MF=1</text>
+<rect x="212" y="48" width="182" height="104" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/>
+<text x="303" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#3d594d">分片 2</text>
+<text x="303" y="103" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3d594d">数据 96 B · 总长 116 B</text>
+<text x="303" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#3d594d">偏移 12 · MF=1</text>
+<rect x="406" y="48" width="182" height="104" rx="10" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/>
+<text x="497" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#755f37">分片 3</text>
+<text x="497" y="103" text-anchor="middle" font-size="12.5" font-weight="600" fill="#755f37">数据 96 B · 总长 116 B</text>
+<text x="497" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#755f37">偏移 24 · MF=1</text>
+<rect x="600" y="48" width="182" height="104" rx="10" fill="#f3e2e4" stroke="#a8616b" stroke-width="1.5"/>
+<text x="691" y="75" text-anchor="middle" font-size="15" font-weight="800" fill="#77414a">分片 4（最后一片）</text>
+<text x="691" y="103" text-anchor="middle" font-size="12.5" font-weight="600" fill="#77414a">数据 12 B · 总长 32 B</text>
+<text x="691" y="129" text-anchor="middle" font-size="12.5" font-weight="700" fill="#77414a">偏移 36 · MF=0</text>
+</svg>

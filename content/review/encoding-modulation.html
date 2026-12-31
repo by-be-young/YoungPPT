@@ -1,0 +1,14 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">数据通信基础——编码与调制</h1>
+  <div class="cards six">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>不归零码 NRZ</h2><p>用正、负两种电平表示 1 和 0，((整个码元周期电平不变))；简单，但连续同电平缺少同步信息</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>归零码 RZ</h2><p>正、负电平表示 1 和 0，码元中间回到零电平；可提取同步信号，但占用带宽较大</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>曼彻斯特编码</h2><p>每个码元中间必跳变：[[高→低为 1、低→高为 0]]；自同步，频带加倍，10BASE-T 使用</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>差分曼彻斯特</h2><p>每位中间必跳变；码元开始边界((有跳变表示 0，无跳变表示 1))；抗干扰较强，令牌环网使用</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>调幅 / 调频 / 调相</h2><p>AM 改载波振幅、FM 改频率、PM 改相位，用模拟载波表示数字数据</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>正交振幅调制 QAM</h2><p>同时改变振幅与相位组合码元状态；状态数为 M 时每码元携带 \(\log_2 M\) bit</p></article>
+  </div>
+  <p class="foot" data-step="8" data-anim="spotlight">把数字数据表示为数字信号叫编码，调制为模拟信号叫调制；状态数 M 为 2 的幂时每码元带 \(\log_2 M\) bit，例如 4 相位 × 4 振幅的 QAM 共 16 状态、每码元 4 bit。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-encoding.svg" alt="NRZ、RZ、曼彻斯特与差分曼彻斯特编码波形对比"><figcaption>同一比特序列在四种基带编码下的波形：曼彻斯特类编码每位中间必有跳变</figcaption></figure>
+</section>

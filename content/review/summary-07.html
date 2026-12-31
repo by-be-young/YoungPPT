@@ -2,13 +2,13 @@
   <small data-step="1" data-anim="fade">思维导图 / MAP</small>
   <h1 data-step="1" data-anim="title">解题方法与易错点——考点梳理</h1>
   <div class="tree">
-    <strong data-step="1" data-anim="zoom">解题易错</strong>
+    <strong data-step="1" data-anim="zoom">怎样验算？</strong>
     <div>
-      <p data-step="2" data-anim="right">计算题主线 · 时延与流水线、奈氏与香农、子网聚合、TCP 窗口与利用率</p>
-      <p data-step="3" data-anim="right">时延与链路易错 · 分清发送时延与传播时延；流水线总时延与最小帧公式勿混</p>
-      <p data-step="4" data-anim="right">地址与路由易错 · 掩码按位与；可用主机减 2；聚合块对齐；最长前缀匹配</p>
-      <p data-step="5" data-anim="right">传输层易错 · 序号按字节；确认号=下一期望字节；窗口取 min；超时减半</p>
-      <p data-step="6" data-anim="right">协议归层 · DNS/SMTP/POP3/FTP/HTTP 属应用层；TCP/UDP 属传输层；ICMP/IGMP/ARP 属网络层；PPP 属链路层</p>
+      <p data-step="2" data-anim="right">计算主线 · 提速只缩短==发送时延==，传播时延不变、流水线 \((n+k-1)T\)；奈氏与香农取小；CRC 余数高位补 0</p>
+      <p data-step="3" data-anim="right">链路计算 · CSMA/CD \(L_{\min}=R\cdot 2\tau\)；GBN \(W_T\le 2^n-1\)；SR \(W_T+W_R\le 2^n\)</p>
+      <p data-step="4" data-anim="right">地址与路由 · 网络地址 = IP AND 掩码；广播地址主机位全 1；聚合块对齐；最长前缀匹配；RIP 距离加 1 更新</p>
+      <p data-step="5" data-anim="right">TCP 与 NAT · 发送窗口 = min(cwnd,rwnd)；超时门限取原 cwnd 一半（至少 2 MSS），cwnd 回到 1 MSS。NAPT 出站改__源地址与端口__，更新校验和</p>
+      <p data-step="6" data-anim="right">协议与端口 · DNS UDP 53；HTTP 80；HTTPS 443；FTP 21/20；SMTP 25；POP3 110；IMAP 143；DHCP UDP 67/68；Telnet 23/SSH 22；SNMP UDP 161/162</p>
     </div>
   </div>
 </section>

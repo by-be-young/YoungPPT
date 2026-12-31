@@ -1,14 +1,16 @@
-# 文稿模板（template-guide，39 页）
+# 文稿模板（template-guide，43 页）
 
-示例文稿，分类 `示例文稿`。全部页面使用 `【占位文本】` 或填写说明，不包含真实学科知识，用来展示 16 类母版共 37 种结构及点数差分。素材复用已登记的 `art/hills.webp`、`art/focus.jpg` 与 `art/model.svg`；无新增外部素材。
+示例文稿，分类 `示例文稿`。全部页面使用 `【占位文本】` 或填写说明，用来展示 18 类母版共 41 种结构。复用已登记的山水底图、照片和图解。第 31 页使用本次新增的原创占位图 [guide-chain.svg](../../public/art/guide-chain.svg)，登记见[图示清单](diagrams.md)。
+
+面向课程作者与 Agent，可直接按任务查阅，无需按目录依次讲完。第 4、5、31、39–42 页展示 [teaching 配置](../../content/template-guide/deck.json)。预演时分别检查直观解释是否先出现、需要比较的内容能否同时看见、推断结果是否在依据之后、反馈是否给学习者留出先作答的时间。
 
 | # | 文件 | 母版 | 标题 | 覆盖内容 |
 | --- | --- | --- | --- | --- |
 | 1 | cover.html | cover | 文稿模板 | 封面字段、分类、英文副标题与照片占位 |
 | 2 | concept.html | concept | 情境导入页 | 照片 + 场景解释 + 通俗批注 |
 | 3 | divider.html | divider | 章节页 | 章节序号、标题、引导问题 |
-| 4 | term.html | term | 术语注解页 | 规范定义、通俗解释、例子与要点 |
-| 5 | terms2.html | terms2 | 概念卡片 · 双卡 | 2 张卡片，2 列 |
+| 4 | term.html | term | 术语注解页 | 先建立直觉，再核对定义，最后举例 |
+| 5 | terms2.html | terms2 | 概念卡片 · 双卡 | 两卡同时出现，比较后再看结论 |
 | 6 | terms3.html | terms3 | 概念卡片 · 三卡 | 3 张卡片，3 列 |
 | 7 | terms-4.html | terms | 概念卡片 · 四卡 | 4 张卡片，2 × 2 |
 | 8 | terms5.html | terms5 | 概念卡片 · 五卡 | 5 张卡片，上 3 下 2 |
@@ -34,7 +36,7 @@
 | 28 | table4-4r.html | table4-4r | 对比表 · 四对象四行 | 4 对象 × 4 行 |
 | 29 | example.html | example | 例题精讲页 | 题目、分析、推导、答案、易错点 |
 | 30 | practice.html | practice | 随堂练习页 | 题目、提示、解答、答案核对 |
-| 31 | figure2.html | figure2 | 图解页 · 两点 | 2 条要点 |
+| 31 | figure2.html | figure2 | 图解页 · 两点 | 先指出已知条件，再读第一条提示，随后揭示依据和推断 |
 | 32 | figure.html | figure | 图解页 · 三点 | 3 条要点 |
 | 33 | figure4.html | figure4 | 图解页 · 四点 | 4 条要点 |
 | 34 | chart2.html | chart2 | 图表页 · 两条 | 2 条量表 |
@@ -42,6 +44,10 @@
 | 36 | chart4.html | chart4 | 图表页 · 四条 | 4 条量表 |
 | 37 | table-diff.html | concept | 表格差分处理 | 2–4 对象 × 3–4 行选型与超出时的拆页规则 |
 | 38 | list-diff.html | concept | 列表差分处理 | 卡片 / 导图 / 流程 / 公式 / 图解 / 图表点数规则 |
-| 39 | end.html | end | 结束页 | 任务与验收标准 |
+| 39 | inquiry1.html | inquiry1 | 问题探究——单一依据 | 找出决定性条件后再判断 |
+| 40 | inquiry.html | inquiry | 问题探究——证据与解释 | 提问后留出预测时间，再分开呈现观察与解释 |
+| 41 | inquiry3.html | inquiry3 | 问题探究——反例与修正 | 对比猜想和反例，修正适用条件 |
+| 42 | recall.html | recall | 复习设计——回忆与迁移 | 隔两页回访第 39 页，先回答，再核对和迁移 |
+| 43 | end.html | end | 结束页 | 任务与验收标准 |
 
 校验：`npm run check` 要求每页与模板逐节点一致；`npm test` 逐页检测文字边界、KaTeX 与交互。

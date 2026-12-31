@@ -1,13 +1,15 @@
-<section class="comparison">
+<section class="comparison rows-4">
   <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
-  <h1 data-step="1" data-anim="title">传输层协议——UDP 与 TCP</h1>
+  <h1 data-step="1" data-anim="title">传输层——面向连接与无连接服务</h1>
   <table>
-    <thead><tr><th scope="col">比较维度</th><th scope="col">UDP</th><th scope="col">TCP</th></tr></thead>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">UDP（无连接）</th><th scope="col">TCP（面向连接）</th></tr></thead>
     <tbody>
-      <tr data-step="2" data-anim="wipe"><th scope="row">连接与可靠性</th><td>无连接，尽最大努力交付，不可靠</td><td>面向连接，((可靠、按序、不丢不重))</td></tr>
-      <tr data-step="3" data-anim="wipe"><th scope="row">首部与开销</th><td>[[首部仅 8 B]]，开销小</td><td>首部 20～60 B，有确认、重传与窗口</td></tr>
-      <tr data-step="4" data-anim="wipe"><th scope="row">典型应用</th><td>DNS、DHCP、TFTP、音视频、SNMP</td><td>HTTP、HTTPS、FTP、SMTP、POP3、IMAP、TELNET</td></tr>
+      <tr data-step="2" data-anim="wipe"><th scope="row">连接建立</th><td>不建立连接，直接发送数据</td><td>通信前建立连接，通信后释放连接</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">状态维护</th><td>无连接状态</td><td>双方维护序号、窗口等连接状态</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">可靠性</th><td>不可靠，尽最大努力交付</td><td>可靠、按序、不重复、不丢失</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">首部与场景</th><td>首部 8 B；DNS、DHCP、TFTP、实时音视频、SNMP</td><td>首部 20～60 B；HTTP、HTTPS、FTP、SMTP、POP3、IMAP</td></tr>
     </tbody>
   </table>
-  <p data-step="5" data-anim="spotlight">生活类比：UDP 像寄明信片，写了就投，不保送到；TCP 像挂号信，**有编号、有回执，丢了重寄**。</p>
+  <p data-step="6" data-anim="spotlight">面向连接服务在通信前建立连接并维护状态，**TCP 提供可靠按序交付**；无连接服务直接发送，==UDP 尽最大努力交付==。((TCP 的可靠性由序号确认、超时重传与校验和共同保证))，UDP 把可靠性留给应用层按需实现。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-osi-tcpip.svg" alt="OSI 七层与 TCP/IP 协议栈及传输层 TCP、UDP 的位置"><figcaption>TCP 与 UDP 位于传输层，向上为应用进程提供端到端通信</figcaption></figure>
 </section>

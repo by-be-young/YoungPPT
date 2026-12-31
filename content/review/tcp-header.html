@@ -1,0 +1,12 @@
+<section class="figure four">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">TCP——报文段首部字段</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/tcp-header.svg" alt="TCP 首部固定 20 B、最长 60 B：源与目的端口、序号、确认号、数据偏移、标志、窗口、校验和、紧急指针与选项布局"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>源/目的端口各 16 位，与 IP 地址一起构成((套接字))；序号是本报文段数据首字节编号，确认号是期望收到的下一字节序号，[[仅 ACK=1 时有效]]</span></li>
+    <li data-step="4" data-anim="right"><span>数据偏移 4 位以 4 B 为单位，最小 5（20 B）、最大 15（60 B）；保留 6 位；标志 6 位：URG、ACK、PSH、RST、SYN、FIN</span></li>
+    <li data-step="5" data-anim="right"><span>窗口 16 位即接收窗口 rwnd；校验和 16 位需加 12 B 伪首部，校验首部与数据；紧急指针 16 位在 URG=1 时有效</span></li>
+    <li data-step="6" data-anim="right"><span>选项可变：**MSS、窗口扩大、时间戳、选择确认 SACK**；首部 20～60 B，[[SYN 与 FIN 各占一个序号]]</span></li>
+  </ul>
+  <aside class="plain" data-step="7" data-anim="up"><b>通俗批注</b>首部像快递面单：端口写清收发应用，序号与确认号给字节编号，窗口告诉对方还能收多少，六个标志控制连接状态。URG 紧急数据有效，ACK 确认号有效，PSH 尽快交付，RST 异常复位，SYN 同步序号，FIN 请求释放该方向连接。</aside>
+</section>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+<text x="24" y="28" font-size="15.5" font-weight="800" fill="#2c3835">TCP 缓存与全双工字节流：发送缓存保留未确认数据，接收缓存暂存失序数据</text>
+<rect x="18" y="46" width="306" height="106" rx="10" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/>
+<text x="171" y="72" text-anchor="middle" font-size="14.5" font-weight="800" fill="#40566b">发送缓存</text>
+<text x="171" y="99" text-anchor="middle" font-size="12.5" font-weight="600" fill="#40566b">应用传送给 TCP 的待发数据</text>
+<text x="171" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#40566b">已发送未确认（收到确认才能删）</text>
+<rect x="340" y="46" width="120" height="106" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/>
+<text x="400" y="72" text-anchor="middle" font-size="14" font-weight="800" fill="#3d594d">TCP 字节流</text>
+<text x="400" y="99" text-anchor="middle" font-size="12" font-weight="600" fill="#3d594d">按字节编号</text>
+<text x="400" y="124" text-anchor="middle" font-size="12" font-weight="600" fill="#3d594d">全双工双向</text>
+<rect x="476" y="46" width="306" height="106" rx="10" fill="#f3e2e4" stroke="#a8616b" stroke-width="1.5"/>
+<text x="629" y="72" text-anchor="middle" font-size="14.5" font-weight="800" fill="#77414a">接收缓存</text>
+<text x="629" y="99" text-anchor="middle" font-size="12.5" font-weight="600" fill="#77414a">按序到达、尚未被应用读取的数据</text>
+<text x="629" y="124" text-anchor="middle" font-size="12.5" font-weight="700" fill="#77414a">不按序到达的数据（先暂存）</text>
+</svg>

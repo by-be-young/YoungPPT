@@ -1,0 +1,9 @@
+<section class="recall">
+  <small data-step="1" data-anim="fade">回忆核对 / RECALL</small>
+  <h1 data-step="1" data-anim="title">拥塞控制——超时后的窗口</h1>
+  <div class="reasoning">
+    <article data-step="1" data-anim="left"><b>独立回忆</b><p>按本课的简化模型，TCP 发送方在 cwnd 为 12 MSS 时发生超时。请分别写出新的慢开始门限和拥塞窗口。下一轮从哪个阶段开始？</p></article>
+    <article data-step="2" data-anim="spotlight"><b>核对判据</b><p>门限 ssthresh 取原窗口的一半，即 ==6 MSS==。拥塞窗口回到 [[1 MSS]]，重新慢开始。只有门限取半，别把两个量写成相同的值。</p></article>
+  </div>
+  <footer data-step="3" data-anim="note"><b>再试一次</b><span>若超时前只有 2 MSS，减半后低于门限下限。新门限取 2 MSS，拥塞窗口仍回到 1 MSS。</span></footer>
+</section>

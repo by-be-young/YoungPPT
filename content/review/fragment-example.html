@@ -1,0 +1,12 @@
+<section class="example">
+  <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
+  <h1 data-step="1" data-anim="title">IPv4——分片计算与片偏移</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>一个总长 320 B 的 IP 数据报（首部 20 B，数据 300 B）要转发到 MTU = 120 B 的链路上，允许分片。求各分片的数据长度、总长度与片偏移。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>首部 20 B；每片数据最多 MTU − 20 = 100 B，且**除最后一片外须为 8 B 的整数倍**；目标：分片数、各片数据长、总长、片偏移。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>① 100 B 向下取 8 的倍数得 96 B；② 300 B = 96 + 96 + 96 + 12，共 4 片；③ 各片加 20 B 首部，总长为 [[116、116、116、32 B]]；④ 片偏移 = 数据起点 ÷ 8，得 0、12、24、36；⑤ 前三片 MF=1，最后一片 **MF=0**，各片标识相同。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>共 4 片：数据 96、96、96、12 B；总长 116、116、116、32 B；片偏移 0、12、24、36（单位 8 B）</span></li>
+  </ol>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>验算：96+96+96+12=300 B；片偏移 36×8=288 B 是末片起点，末片不足 8 B 倍数也合法。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-frag-example.svg" alt="320 B IP 数据报按 MTU 120 B 分为 4 片的长度与片偏移"><figcaption>分片数据按 8 B 对齐：96+96+96+12 = 300 B，片偏移依次为 0、12、24、36</figcaption></figure>
+</section>

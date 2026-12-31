@@ -1,15 +1,15 @@
 <section class="comparison wide rows-4">
   <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
-  <h1 data-step="1" data-anim="title">局域网设备——集线器、交换机与路由器</h1>
+  <h1 data-step="1" data-anim="title">数据链路层设备——网桥、交换机与集线器</h1>
   <table>
-    <thead><tr><th scope="col">比较维度</th><th scope="col">集线器</th><th scope="col">交换机</th><th scope="col">路由器</th></tr></thead>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">网桥</th><th scope="col">以太网交换机</th><th scope="col">集线器（中继器）</th></tr></thead>
     <tbody>
-      <tr data-step="2" data-anim="wipe"><th scope="row">工作层次</th><td>物理层</td><td>数据链路层</td><td>网络层</td></tr>
-      <tr data-step="3" data-anim="wipe"><th scope="row">转发依据</th><td>放大后广播，不做判断</td><td>目的 MAC 地址（MAC 表）</td><td>目的 IP 地址（路由表）</td></tr>
-      <tr data-step="4" data-anim="wipe"><th scope="row">隔离与共享</th><td>所有端口同一冲突域，共享带宽</td><td>__每端口独立冲突域__，带宽独享</td><td>隔离广播域，连接不同网络</td></tr>
-      <tr data-step="5" data-anim="wipe"><th scope="row">典型用途</th><td>早期 10BASE-T 扩展端口</td><td>局域网内连接多台主机</td><td>连接局域网与互联网</td></tr>
+      <tr data-step="2" data-anim="wipe"><th scope="row">工作层次</th><td>MAC 子层（数据链路层）</td><td>MAC 子层（数据链路层）</td><td>物理层</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">隔离冲突域</th><td>能，每个端口是一个冲突域</td><td>能，((每个端口独立冲突域))</td><td>不能，所有端口同一冲突域</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">隔离广播域</th><td>不能</td><td>不能，可用 [[VLAN]] 划分</td><td>不能</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">说明</th><td>连接多个网段，按目的 MAC 查表转发：同端口丢弃，找到单播，未知泛洪</td><td>多端口网桥，按“源 MAC—端口”自学习，按目的 MAC 转发</td><td>本质多端口中继器，共享介质、==半双工==，所有站点竞争信道</td></tr>
     </tbody>
   </table>
-  <p data-step="6" data-anim="spotlight">口诀：[[集线器看“电”，交换机看“MAC”，路由器看“IP”]]；==交换机隔离冲突域但不隔离广播域==，可用 VLAN 划分。802 把局域网链路层分为 LLC 与 MAC 两个子层。</p>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/switch-ports.jpg" alt="交换机端口与网线"><figcaption>照片为交换机端口：交换机按 MAC 转发并隔离冲突域，集线器不隔离，路由器隔离广播域</figcaption></figure>
+  <p data-step="6" data-anim="spotlight">网桥和交换机隔离冲突域但不隔离广播域；VLAN 可把一个物理交换机划成多个逻辑广播域，不同 VLAN 间通信需经过路由器（网络层）。网络中存在环路时，广播帧会反复循环形成**广播风暴**，可用生成树协议阻塞冗余端口。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/switch-ports.jpg" alt="交换机端口与网线实拍"><figcaption>照片为交换机端口：交换机按 MAC 转发并隔离冲突域，集线器不隔离，网桥同样按目的 MAC 转发</figcaption></figure>
 </section>

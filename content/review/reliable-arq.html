@@ -1,0 +1,12 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">可靠传输——确认、重传与 ARQ</h1>
+  <div class="cards">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>确认</h2><p>接收方正确收到数据后回送 ACK，让发送方((知道哪些帧已正确到达))</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>超时重传</h2><p>发送方每发一帧就启动计时器；超时仍未收到确认就重传，超时时间应大于[[往返时延]]</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>序号</h2><p>给每帧编号，接收方据此判断重复帧、失序帧并按序交付</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>自动重传请求 ARQ</h2><p>接收方检错后请求重传，发送方用确认与超时重传恢复错帧或丢帧；停止-等待、GBN、SR 都属于 ARQ</p></article>
+  </div>
+  <p class="foot" data-step="6" data-anim="spotlight">数据链路层流量控制是**相邻结点**之间的局部控制，传输层流量控制是端到端的全局控制；停止-等待、GBN、SR 既是流量控制协议，也是**可靠传输协议**。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/stop-wait.svg" alt="停止-等待协议的确认与超时重传时序"><figcaption>确认让发送方知道帧已到达，超时计时器负责在帧或确认丢失时触发重传</figcaption></figure>
+</section>

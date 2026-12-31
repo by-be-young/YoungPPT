@@ -1,0 +1,14 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">路由协议——IGP 与 EGP 分类</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">内部网关协议 IGP</th><th scope="col">外部网关协议 EGP</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">含义</th><td>一个[[自治系统 AS]]内部使用的路由协议</td><td>不同自治系统之间交换路由信息</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">典型协议</th><td>RIP、OSPF</td><td>BGP-4（边界网关协议）</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">承载方式</th><td>RIP 封装在 ((UDP 520))；OSPF 直接封装在 IP 中，协议号 89</td><td>封装在 **TCP 179** 中</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">自治系统 AS 是在单一技术管理下的一组路由器：对内使用统一的 IGP，对外由边界路由器用 EGP 交换可达性与路径信息。RIP、OSPF 只负责 AS 内部路由，BGP 负责 AS 之间路由。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-routing-compare.svg" alt="AS 内部运行 RIP、OSPF，AS 之间运行 BGP 及各自承载协议"><figcaption>内部网关协议负责 AS 内部路由，外部网关协议 BGP 负责跨 AS 的可达性</figcaption></figure>
+</section>

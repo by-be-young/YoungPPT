@@ -1,0 +1,14 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">TCP——特点、缓存与字节流</h1>
+  <div class="cards six">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>面向连接</h2><p>通信前建立连接、结束后释放；每条连接是**点对点**的逻辑连接、端到端连接</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>可靠交付</h2><p>通过序号、确认、超时重传、校验和保证无差错、不丢失、不重复、按序到达</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>面向字节流</h2><p>把应用层数据看成连续无结构字节流，((按字节编号))，TCP 报文段长度不由应用一次写入长度决定</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>全双工通信</h2><p>双方可同时发送和接收数据，连接两端都设有发送缓存和接收缓存</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>首部开销</h2><p>固定首部 20 B，加选项最长 60 B；选项含 MSS、窗口扩大、时间戳、SACK</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>缓存内容</h2><p>发送缓存存应用待发数据与**已发送未确认**数据；接收缓存存((按序到达未读数据与失序数据))</p></article>
+  </div>
+  <p class="foot" data-step="8" data-anim="spotlight">发送缓存中已发送未确认的数据必须在收到确认后才能删除，以便超时重传；接收缓存中的失序数据先暂存，缺失序号补齐后再按序交付。TCP 报文段长度由发送窗口与网络拥塞程度决定。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-tcp-cache.svg" alt="TCP 发送缓存、接收缓存与全双工字节流示意"><figcaption>发送缓存保留已发未确认数据以便重传，接收缓存暂存失序数据待补齐后按序交付</figcaption></figure>
+</section>

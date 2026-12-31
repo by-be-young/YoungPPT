@@ -2,7 +2,25 @@ import {readFileSync,readdirSync,mkdirSync,writeFileSync,existsSync} from 'node:
 import assert from 'node:assert/strict'
 import {TONES} from '../src/palette.js'
 
-const [action,id,arg,name,title,tone='sage']=process.argv.slice(2)
+const args=process.argv.slice(2)
+const bare=args.at(-1)==='--bare'
+if(bare)args.pop()
+function option(flag){
+  const index=args.indexOf(flag)
+  if(index<0)return
+  const value=args.splice(index,2)[1]
+  assert(args[0]==='page'&&value&&!value.startsWith('--'),flag+' 后需指定已有文件名')
+  return value
+}
+const before=option('--before')
+const teaching={}
+for(const key of ['needs','revisit']){
+  const value=option('--'+key)
+  if(value)teaching[key]=value.split(',')
+}
+const [action,id,arg,name,title,tone='sage']=args
+assert(!bare||action==='new','--bare 仅用于新建文稿')
+assert(args.length<=(action==='page'?6:4),'多余的命令参数')
 assert.match(id||'',/^[a-z0-9][a-z0-9-]*$/,'需要英文目录名')
 const dir='content/'+id+'/'
 const path=dir+'deck.json'
@@ -19,6 +37,7 @@ if(action==='new'){
   mkdirSync(dir)
   deck={title:arg,category:name,tags:[],date:new Date().toLocaleDateString('sv-SE'),description:'{{文稿简介}}',accent:'#416c5c',pages:[]}
   for(const [type,label] of [['cover','封面'],['concept','情境导入'],['end','课后练习']]){
+    if(bare&&type==='concept')continue
     const file=type+'.html'
     copy(type,file,{文稿标题:arg,分类:name})
     deck.pages.push({type,file,title:type==='cover'?arg:label,tone})
@@ -28,8 +47,17 @@ if(action==='new'){
   assert(Object.hasOwn(TONES,tone),'未知配色 '+tone)
   deck=JSON.parse(readFileSync(path,'utf8'))
   const file=name+'.html'
-  copy(arg,file)
-  deck.pages.splice(-1,0,{type:arg,file,title,tone})
+  const index=before?deck.pages.findIndex(p=>p.file===before):deck.pages.length-1
+  assert(index>0,'插页目标不存在或位于封面之前')
+  const earlier=new Set(deck.pages.slice(0,index).filter(p=>!['cover','divider'].includes(p.type)).map(p=>p.file))
+  for(const refs of Object.values(teaching)){
+    assert(new Set(refs).size===refs.length&&refs.every(f=>earlier.has(f)),'先修与回访须引用插入位置之前的正文页，不可重复')
+  }
+  assert(!/[<>&]/.test(title),'请使用纯文本标题')
+  copy(arg,file,{标题:title,章节标题:title,考点:title,术语:title})
+  const page={type:arg,file,title,tone}
+  if(Object.keys(teaching).length)page.teaching=teaching
+  deck.pages.splice(index,0,page)
   deck.date=new Date().toLocaleDateString('sv-SE')
 }
 writeFileSync(path,JSON.stringify(deck,null,2)+'\n')

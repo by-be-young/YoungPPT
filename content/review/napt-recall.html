@@ -1,0 +1,9 @@
+<section class="recall">
+  <small data-step="1" data-anim="fade">回忆核对 / RECALL</small>
+  <h1 data-step="1" data-anim="title">地址转换——出站字段改写</h1>
+  <div class="reasoning">
+    <article data-step="1" data-anim="left"><b>独立回忆</b><p>内网主机 172.16.5.10:3345 经 NAPT 映射成 203.0.113.8:40001，访问 Web 服务器。报文离开网关时，哪两个字段改写？哪一端保持不变？</p></article>
+    <article data-step="2" data-anim="spotlight"><b>核对判据</b><p>出站改写==源 IP 与源端口==，变为 203.0.113.8:40001。目的 IP 和端口保持不变。同步更新 IPv4 首部校验和及 TCP 校验和。</p></article>
+  </div>
+  <footer data-step="3" data-anim="note"><b>再试一次</b><span>调换方向。回包目的为 203.0.113.8:40001，查表后将__目的地址与端口__还原为 172.16.5.10:3345。</span></footer>
+</section>

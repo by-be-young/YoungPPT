@@ -2,14 +2,14 @@
   <small data-step="1" data-anim="fade">思维导图 / MAP</small>
   <h1 data-step="1" data-anim="title">网络层——考点梳理</h1>
   <div class="tree">
-    <strong data-step="1" data-anim="zoom">网络层</strong>
+    <strong data-step="1" data-anim="zoom">首帧给谁？</strong>
     <div>
-      <p data-step="2" data-anim="right">数据报与虚电路 · 数据报无连接、独立路由；虚电路先建链、按序传输</p>
-      <p data-step="3" data-anim="right">IPv4 地址 · 首部固定 20 B；A/B/C/D/E 分类；特殊地址与三段私有地址</p>
-      <p data-step="4" data-anim="right">子网与 CIDR · 掩码按位与求网络地址；可用主机 \(2^h-2\)；/x 前缀与地址块</p>
-      <p data-step="5" data-anim="right">转发与聚合 · 最长前缀匹配；聚合块为 2 的幂且对齐；默认路由 0.0.0.0/0</p>
-      <p data-step="6" data-anim="right">辅助协议 · ARP 广播请求单播应答；DHCP 四步；ICMP 差错与询问；NAT 端口映射</p>
-      <p data-step="7" data-anim="right">路由协议 · RIP 距离向量 UDP 520；OSPF 链路状态 IP 89；BGP 路径向量 TCP 179</p>
+      <p data-step="2" data-anim="right">网络层功能 · 异构互联、路由选择与分组转发；IP 无连接、不可靠</p>
+      <p data-step="3" data-anim="right">IPv4 首部 · 固定 20 B、最长 60 B；TTL 每跳减 1；片偏移单位 8 B</p>
+      <p data-step="4" data-anim="right">地址分类 · A/B/C/D/E 五类；特殊地址 0.0.0.0、127/8、255.255.255.255</p>
+      <p data-step="5" data-anim="right">子网与 CIDR · 用__本机掩码__分别与源、目的 IP 按位与，比较网络号；可用主机 \(2^h-2\)；VLSM；最长前缀匹配</p>
+      <p data-step="6" data-anim="right">NAT 与 ARP · 三段私有地址；NAPT 改 IP/端口；ARP 广播请求、单播应答。跨网经默认路由时，首帧发给==网关 MAC==</p>
+      <p data-step="7" data-anim="right">路由与 ICMP · RIP/UDP 520、OSPF/IP 89、BGP/TCP 179；ICMP 五类差错</p>
     </div>
   </div>
 </section>

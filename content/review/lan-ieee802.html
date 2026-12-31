@@ -1,0 +1,14 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">局域网——IEEE 802 标准与子层</h1>
+  <div class="cards six">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>局域网特点</h2><p>覆盖范围有限、属于单一组织；速率高、误码率低；站点地位平等，支持((单播、广播、多播))</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>LLC 子层</h2><p>逻辑链路控制子层，与传输媒体无关，负责逻辑链路的建立、寻址、流量与差错控制</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>MAC 子层</h2><p>介质访问控制子层，与传输媒体有关，负责共享介质争用、[[帧封装与冲突检测]]</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>IEEE 802.3</h2><p>以太网标准：共享总线以太网使用 CSMA/CD，交换式以太网支持全双工</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>IEEE 802.11</h2><p>无线局域网标准，使用 CSMA/CA，用 RTS/CTS 预约信道并[[用 ACK 确认]]</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>IEEE 802.1Q</h2><p>虚拟局域网 VLAN 标准，用 4 B 标签在交换式局域网中划分((广播域))</p></article>
+  </div>
+  <p class="foot" data-step="8" data-anim="spotlight">共享介质局域网中所有站点处于同一广播域；广域网跨越不同组织，采用点对点链路由路由器逐跳转发，一般不具备广播能力。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/lan-ieee802.svg" alt="局域网 LLC 与 MAC 子层及 IEEE 802.3、802.11、802.1Q 标准"><figcaption>LLC 与传输媒体无关，MAC 负责介质访问；802.3、802.11、802.1Q 分别对应以太网、无线局域网与 VLAN</figcaption></figure>
+</section>

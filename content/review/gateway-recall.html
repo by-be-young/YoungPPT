@@ -1,0 +1,9 @@
+<section class="recall">
+  <small data-step="1" data-anim="fade">回忆核对 / RECALL</small>
+  <h1 data-step="1" data-anim="title">跨网访问——首帧的目的地址</h1>
+  <div class="reasoning">
+    <article data-step="1" data-anim="left"><b>独立回忆</b><p>主机 202.168.12.72/26 访问 219.141.136.10，经默认网关转发。ARP 缓存为空。封装发往网站的 IP 数据报时，目的 IP 和帧的目的 MAC 分别属于谁？</p></article>
+    <article data-step="2" data-anim="spotlight"><b>核对判据</b><p>目的 IP 仍是==网站服务器==。两端网络号不同，主机先用 ARP 查网关，帧的目的 MAC 填[[默认网关的 MAC]]。</p></article>
+  </div>
+  <footer data-step="3" data-anim="note"><b>再试一次</b><span>若目标改为 202.168.12.90，它也在 .64～.127 内。此时直接解析目标主机的 MAC。</span></footer>
+</section>

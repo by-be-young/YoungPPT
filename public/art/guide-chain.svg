@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" text-anchor="middle" fill="#3d594d">
+  <rect width="800" height="400" rx="22" fill="#f8f5ee"/>
+  <g><rect x="56" y="64" width="290" height="158" rx="20" fill="#e2e9f0"/><text x="201" y="133" font-size="29">【已知条件】</text><text x="201" y="176" font-size="22">标出观察的起点</text></g>
+  <g><rect x="454" y="64" width="290" height="158" rx="20" fill="#e1ebe5"/><text x="599" y="133" font-size="29">【推断结果】</text><text x="599" y="176" font-size="22">对应第二条解释</text></g>
+  <g stroke="#a5745f" stroke-width="5" fill="none"><path d="M356 143H441m-22-17 22 17-22 17"/><path d="M400 158V278" stroke-dasharray="7 7"/><rect x="214" y="278" width="372" height="64" rx="16" fill="#f2e4dd" stroke-width="2"/><text x="400" y="319" stroke="none" fill="#784f3e" font-size="24">【成立条件或推理依据】</text></g>
+</svg>

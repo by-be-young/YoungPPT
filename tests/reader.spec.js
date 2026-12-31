@@ -69,12 +69,29 @@ test('逐页验证画布、文字边界、公式与图片',async({page})=>{
      const cs=getComputedStyle(n),ps=getComputedStyle(n.parentElement)
      if(cs.fontSize!==ps.fontSize||cs.fontFamily!==ps.fontFamily)out.push('ink-font')
     }
+    for(const n of el.querySelectorAll('.tree p')){
+     if(n.querySelector('.katex')&&(n.childNodes.length!==1||n.children.length!==1||!n.firstElementChild.classList.contains('tree-text')))
+      out.push([i+1,'tree-math',n.textContent.trim().slice(0,20)])
+    }
     for(const n of el.querySelectorAll('section,h1,p,b,li,th,td,footer,small,strong,span')){
      if(n.closest('.katex-mathml')||n.classList.contains('ghost')||(n.tagName==='SECTION'&&n.querySelector('.ghost')))continue
      const range=document.createRange(); range.selectNodeContents(n)
      const b=range.getBoundingClientRect()
      if(!b.width||!b.height)continue
      if(b.bottom>r.bottom+2||b.right>r.right+2||b.top<r.top-2||b.left<r.left-2)out.push([i+1,n.tagName,n.textContent.trim().slice(0,20)])
+    }
+    for(const n of el.querySelectorAll('.cards article')){
+     if(n.scrollHeight>n.clientHeight+2)out.push([i+1,'clipped-card',n.querySelector('h2')?.textContent.trim().slice(0,12)])
+    }
+    const art=el.querySelector('section > .page-art')
+    if(art){
+     const a=art.getBoundingClientRect()
+     for(const n of el.querySelectorAll('section > *:not(.page-art), section li, section footer, section > p')){
+      if(n.closest('.page-art'))continue
+      const b=n.getBoundingClientRect()
+      if(!b.width||!b.height)continue
+      if(Math.min(a.bottom,b.bottom)-Math.max(a.top,b.top)>2&&Math.min(a.right,b.right)-Math.max(a.left,b.left)>2)out.push([i+1,'art-overlap',n.tagName])
+     }
     }
     return out
    })

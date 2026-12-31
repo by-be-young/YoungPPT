@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+<text x="24" y="28" font-size="16" font-weight="800" fill="#2c3835">局域网 IEEE 802：LLC / MAC 两个子层与三类常考标准</text>
+<rect x="24" y="48" width="360" height="52" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/>
+<text x="204" y="70" text-anchor="middle" font-size="14.5" font-weight="800" fill="#3d594d">LLC 子层（与传输媒体无关）</text>
+<text x="204" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#3d594d">逻辑链路建立、寻址、流量与差错控制</text>
+<rect x="416" y="48" width="360" height="52" rx="10" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/>
+<text x="596" y="70" text-anchor="middle" font-size="14.5" font-weight="800" fill="#40566b">MAC 子层（与传输媒体有关）</text>
+<text x="596" y="90" text-anchor="middle" font-size="11.5" font-weight="600" fill="#40566b">介质访问争用、帧封装与冲突检测</text>
+<rect x="24" y="112" width="240" height="42" rx="9" fill="#e2e9f0" stroke="#617b94" stroke-width="1.3"/>
+<text x="144" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#40566b">802.3 以太网（CSMA/CD）</text>
+<rect x="280" y="112" width="250" height="42" rx="9" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.3"/>
+<text x="405" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#755f37">802.11 无线局域网（CSMA/CA）</text>
+<rect x="546" y="112" width="230" height="42" rx="9" fill="#e9e3f1" stroke="#7f6e91" stroke-width="1.3"/>
+<text x="661" y="138" text-anchor="middle" font-size="13" font-weight="800" fill="#574867">802.1Q VLAN 标签</text>
+</svg>

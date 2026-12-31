@@ -1,8 +1,10 @@
 const cache = new Map()
+const stepCountCache = new Map()
 const SKIP = new Set([
   'defs', 'title', 'desc', 'style', 'metadata', 'script', 'lineargradient',
   'radialgradient', 'clippath', 'mask', 'filter', 'pattern', 'marker', 'symbol',
 ])
+export const drawableTag = tag => Boolean(tag) && !SKIP.has(tag.toLowerCase())
 
 export function loadSvg(src) {
   if (!cache.has(src)) {
@@ -36,14 +38,15 @@ export function parseSvg(text) {
 
 // 《计网理论总复习》等文稿可按显式规格指定 SVG 的分步讲解顺序：
 // spec = { static: [索引...], steps: [[索引...], ...] }，索引对应 SVG 顶层非 defs 元素。
+// 每个逻辑步内的元素只保留相对错峰延迟，由页面点击/自动步骤逐组揭示。
 function decorateBySpec(svg, spec) {
   const top = []
   for (const el of [...svg.children]) {
-    if (SKIP.has(el.tagName.toLowerCase())) continue
+    if (!drawableTag(el.tagName)) continue
     top.push(el)
   }
   const total = top.length
-  if (!total) return
+  if (!total) return 0
 
   const seen = new Set()
   for (const i of spec.static || []) {
@@ -66,28 +69,25 @@ function decorateBySpec(svg, spec) {
   const leftover = []
   for (let i = 0; i < total; i++) if (!seen.has(i)) leftover.push(top[i])
   if (leftover.length) steps.push(leftover)
-  if (!steps.length) return
+  if (!steps.length) return 0
 
-  const n = steps.length
-  const gap = n >= 12 ? 100 : n >= 8 ? 160 : n >= 5 ? 210 : 240
-  let start = 0
   steps.forEach((els, si) => {
     const inner = els.length > 1 ? Math.min(22, 120 / els.length) : 0
     els.forEach((el, j) => {
       el.classList.add('svg-part')
       el.setAttribute('data-svg-step', String(si + 1))
-      el.style.setProperty('--svg-delay', String(Math.round(start + j * inner)))
+      el.style.setProperty('--svg-delay', String(Math.round(j * inner)))
     })
-    start += inner * (els.length - 1) + gap
   })
+  return steps.length
 }
 
-// 把 SVG 顶层元素按图解结构分成若干步：页末宽幅按卡片列、详图按纵向层次。
-// 运行时给每个元素写入 --svg-delay（毫秒），由 slides.css 的 svg-part-in 依次播放。
+// 把 SVG 顶层元素按图解结构分成若干逻辑步：页末宽幅按卡片列、详图按纵向层次。
+// 每个元素写入 data-svg-step（1-based 逻辑步号）与 --svg-delay（该步内的相对错峰毫秒）。
+// 页面点击或自动播放每次只推进一个逻辑步，不与其他页面动画同时播放。
 export function decorateSvg(svg, spec) {
   if (spec && Array.isArray(spec.steps)) {
-    decorateBySpec(svg, spec)
-    return
+    return decorateBySpec(svg, spec)
   }
   const vb = (svg.getAttribute('viewBox') || '').trim().split(/[\s,]+/).map(Number)
   let vbX = 0, vbY = 0, W = svg.clientWidth || 800, H = svg.clientHeight || 400
@@ -98,7 +98,7 @@ export function decorateSvg(svg, spec) {
   const parts = []
   for (const el of [...svg.children]) {
     const tag = el.tagName.toLowerCase()
-    if (SKIP.has(tag)) continue
+    if (!drawableTag(tag)) continue
     let box
     try { box = el.getBBox() } catch { continue }
     if (!box || box.width <= 0 || box.height <= 0) continue
@@ -118,7 +118,7 @@ export function decorateSvg(svg, spec) {
       cy: box.y + box.height / 2,
     })
   }
-  if (!parts.length) return
+  if (!parts.length) return 0
 
   const aspect = W / H
   let groupKey = () => 0
@@ -164,15 +164,40 @@ export function decorateSvg(svg, spec) {
     groups.get(k).push(p)
   }
   const ordered = [...groups.entries()].sort((a, b) => a[0] - b[0])
+  if (!ordered.length) return 0
 
-  let cursor = 0
-  for (const [, items] of ordered) {
-    if (cursor > 0) cursor += 240
-    const inner = Math.min(32, 280 / Math.max(1, items.length))
-    for (const p of items) {
+  ordered.forEach(([, items], gi) => {
+    const inner = items.length > 1 ? Math.min(32, 280 / items.length) : 0
+    items.forEach((p, j) => {
       p.el.classList.add('svg-part')
-      p.el.style.setProperty('--svg-delay', String(Math.round(cursor)))
-      cursor += inner
-    }
+      p.el.setAttribute('data-svg-step', String(gi + 1))
+      p.el.style.setProperty('--svg-delay', String(Math.round(j * inner)))
+    })
+  })
+  return ordered.length
+}
+
+export function rememberSvgSteps(key, steps) {
+  if (key && Number.isFinite(steps)) stepCountCache.set(key, steps)
+}
+
+// 关闭动画/回退到上一页时页面只保留原 <img>，但仍需知道该页 SVG 的逻辑步数，
+// 以便步数指示与“下一步/翻页”判断保持准确。这里在屏幕外挂载临时 SVG 完成测量。
+export async function measureSvgSteps(src, spec, key) {
+  if (key && stepCountCache.has(key)) return stepCountCache.get(key)
+  const text = await loadSvg(src)
+  const svg = parseSvg(text)
+  const host = document.createElement('div')
+  host.className = 'svg-measure'
+  host.setAttribute('aria-hidden', 'true')
+  host.appendChild(svg)
+  document.body.appendChild(host)
+  let steps = 0
+  try {
+    steps = decorateSvg(svg, spec) || 0
+  } finally {
+    host.remove()
   }
+  if (key) stepCountCache.set(key, steps)
+  return steps
 }

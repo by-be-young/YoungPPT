@@ -1,0 +1,15 @@
+<section class="comparison wide rows-4">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">流量控制——停止等待、GBN 与 SR</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">停止-等待</th><th scope="col">后退 N 帧 GBN</th><th scope="col">选择重传 SR</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">发送窗口</th><td>1</td><td>大于 1，且 \(W_T\le 2^n-1\)</td><td>大于 1</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">接收窗口</th><td>1</td><td>1</td><td>大于 1</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">确认与重传</th><td>每发一帧等确认，超时重传该帧</td><td>[[累积确认]]；超时从丢失帧起((全部重发))</td><td>失序帧先缓存并逐帧确认，只重传超时未确认帧</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">特点</th><td>实现简单，信道利用率低</td><td>接收方不缓存失序帧，实现简单、重传开销大</td><td>效率高、实现复杂；须满足 \(W_T+W_R\le 2^n\)</td></tr>
+    </tbody>
+  </table>
+  <p data-step="6" data-anim="spotlight">n 位序号共有 \(2^n\) 个序号：GBN 发送窗口最大 \(2^n-1\)；SR 通常令 \(W_T=W_R\)，最大各为 \(2^{n-1}\)。限制窗口是为了避免序号回绕后((新旧帧序号重叠))；滑动窗口同时用于流量控制：发送窗口不超过接收窗口，**发送窗口下沿不大于接收窗口下沿**。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/datalink-window.svg" alt="GBN 与 SR 的发送窗口、接收窗口及重传差异"><figcaption>GBN 接收窗口为 1、累积确认；SR 缓存失序帧并逐帧确认，只重传真正丢失的帧</figcaption></figure>
+</section>

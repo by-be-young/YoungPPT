@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="800" height="400" rx="18" fill="#fbf9f4"/>
+<text x="400" y="30" text-anchor="middle" font-size="14" font-weight="700" fill="#6c7873">TCP 报文段首部：固定 20 B，选项最长 40 B（总长 20～60 B）</text>
+<rect x="40" y="46" width="356" height="48" rx="8" fill="#617b94" stroke="#40566b" stroke-width="1.3"/>
+<text x="218" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">源端口 16 位</text>
+<rect x="404" y="46" width="356" height="48" rx="8" fill="#a5745f" stroke="#784f3e" stroke-width="1.3"/>
+<text x="582" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#fff">目的端口 16 位</text>
+<rect x="40" y="102" width="720" height="42" rx="8" fill="#5c7f70" stroke="#3d594d" stroke-width="1.3"/>
+<text x="400" y="129" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">序号 seq 32 位：本报文段数据部分第一个字节的序号</text>
+<rect x="40" y="152" width="720" height="42" rx="8" fill="#7f6e91" stroke="#574867" stroke-width="1.3"/>
+<text x="400" y="179" text-anchor="middle" font-size="14.5" font-weight="800" fill="#fff">确认号 ack 32 位：期望收到对方下一字节序号，仅 ACK=1 时有效</text>
+<rect x="40" y="202" width="96" height="50" rx="8" fill="#a5884f" stroke="#755f37" stroke-width="1.3"/>
+<text x="88" y="222" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">数据偏移 4 位</text>
+<text x="88" y="241" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">单位 4 B</text>
+<rect x="142" y="202" width="136" height="50" rx="8" fill="#e9e4d8" stroke="#c9c3b6" stroke-width="1.3"/>
+<text x="210" y="232" text-anchor="middle" font-size="13" font-weight="800" fill="#4a544f">保留 6 位置 0</text>
+<rect x="284" y="202" width="134" height="50" rx="8" fill="#4d7579" stroke="#335254" stroke-width="1.3"/>
+<text x="351" y="222" text-anchor="middle" font-size="12.5" font-weight="800" fill="#fff">标志位 6 位</text>
+<text x="351" y="241" text-anchor="middle" font-size="9.5" font-weight="700" fill="#fff">URG ACK PSH RST SYN FIN</text>
+<rect x="424" y="202" width="336" height="50" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.3"/>
+<text x="592" y="223" text-anchor="middle" font-size="13.5" font-weight="800" fill="#40566b">窗口 rwnd 16 位</text>
+<text x="592" y="242" text-anchor="middle" font-size="11" font-weight="600" fill="#40566b">接收方当前允许对方发送的字节数</text>
+<rect x="40" y="260" width="356" height="46" rx="8" fill="#7f6e91" stroke="#574867" stroke-width="1.3"/>
+<text x="218" y="288" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">校验和 16 位（加 12 B 伪首部）</text>
+<rect x="404" y="260" width="356" height="46" rx="8" fill="#a8616b" stroke="#77414a" stroke-width="1.3"/>
+<text x="582" y="288" text-anchor="middle" font-size="14" font-weight="800" fill="#fff">紧急指针 16 位（URG=1 时有效）</text>
+<rect x="40" y="314" width="720" height="42" rx="8" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.3" stroke-dasharray="6 4"/>
+<text x="400" y="341" text-anchor="middle" font-size="13.5" font-weight="800" fill="#755f37">选项（可变，最长 40 B）：MSS、窗口扩大、时间戳、选择确认 SACK</text>
+<text x="400" y="382" text-anchor="middle" font-size="12" font-weight="600" fill="#6c7873">首部长度 = 数据偏移 × 4 B；最小 5 → 20 B，最大 15 → 60 B；SYN、FIN 各占一个序号</text>
+</svg>

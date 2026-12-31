@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+<text x="24" y="27" font-size="15" font-weight="800" fill="#2c3835">TCP 可靠传输：累计确认、失序缓存与收到 3 个重复 ACK 后的快速重传</text>
+<rect x="18" y="46" width="182" height="108" rx="10" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/>
+<text x="109" y="74" text-anchor="middle" font-size="14.5" font-weight="800" fill="#40566b">① 发送 1、2、3</text>
+<text x="109" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="#40566b">2 途中丢失</text>
+<text x="109" y="128" text-anchor="middle" font-size="12.5" font-weight="600" fill="#40566b">3 先到达接收方</text>
+<rect x="212" y="46" width="182" height="108" rx="10" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/>
+<text x="303" y="74" text-anchor="middle" font-size="14.5" font-weight="800" fill="#755f37">② 接收方缓存 3</text>
+<text x="303" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="#755f37">期待 2，仍回 ack=2</text>
+<text x="303" y="128" text-anchor="middle" font-size="12.5" font-weight="600" fill="#755f37">后续报文返回重复 ACK</text>
+<rect x="406" y="46" width="182" height="108" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/>
+<text x="497" y="74" text-anchor="middle" font-size="14.5" font-weight="800" fill="#3d594d">③ 收到 3 个重复 ACK</text>
+<text x="497" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3d594d">立即快速重传 2</text>
+<text x="497" y="128" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3d594d">不再等计时器超时</text>
+<rect x="600" y="46" width="182" height="108" rx="10" fill="#f3e2e4" stroke="#a8616b" stroke-width="1.5"/>
+<text x="691" y="74" text-anchor="middle" font-size="14.5" font-weight="800" fill="#77414a">④ 补齐缺口</text>
+<text x="691" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="#77414a">确认号跳到连续最大 + 1</text>
+<text x="691" y="128" text-anchor="middle" font-size="12.5" font-weight="600" fill="#77414a">SACK 报告非连续块</text>
+</svg>

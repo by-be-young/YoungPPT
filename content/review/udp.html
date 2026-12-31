@@ -1,0 +1,14 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">UDP——特点、首部与面向报文</h1>
+  <div class="cards six">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>无连接</h2><p>发送数据前不建立连接，收到 UDP 报文后也不回送确认</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>尽最大努力交付</h2><p>不可靠，不保证按序、不保证不重复</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>面向报文</h2><p>对应用层交下来的报文**既不合并也不拆分**，保留报文边界，一次交付一个完整报文</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>首部开销小</h2><p>固定 8 B：源端口、目的端口、长度、校验和各 16 位；((IPv4 下校验和可选))，全 0 表示不校验</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>支持一对多</h2><p>支持单播、广播和多播，适合 DNS、DHCP、TFTP、SNMP 与实时音视频</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>无流量与拥塞控制</h2><p>发送速率由应用进程控制，网络拥塞时不会自动降速</p></article>
+  </div>
+  <p class="foot" data-step="8" data-anim="spotlight">UDP 不可靠并不妨碍应用层实现可靠传输：若应用要求可靠，可在应用层自行增加确认和重传机制。UDP 长度字段包括((首部 8 B 与数据部分))，最小值为 8。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-udp-datagram.svg" alt="UDP 首部 8 字节字段与面向报文边界示意"><figcaption>UDP 保留应用报文边界：一个报文对应一个 UDP 用户数据报，首部固定 8 B</figcaption></figure>
+</section>

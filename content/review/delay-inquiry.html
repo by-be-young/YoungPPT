@@ -1,0 +1,12 @@
+<section class="inquiry">
+  <small data-step="1" data-anim="fade">问题探究 / INQUIRY</small>
+  <h1 data-step="1" data-anim="title">链路时延——发送速率的影响</h1>
+  <div class="reasoning">
+    <article data-step="1" data-anim="left"><b>先想一想</b><p>一条链路上传送同一帧，原来发送用 8 ms，传播用 2 ms。忽略处理和排队。只把发送速率翻倍，最后一位会在 5 ms 时到达吗？</p></article>
+    <ol>
+      <li data-step="2" data-anim="right"><b>发送结束</b><span>帧长不变，发送时延 \(L/R\) 减半。最后一位在 ==4 ms== 时离开发送端。</span></li>
+      <li data-step="3" data-anim="right"><b>末位到达</b><span>距离和传播速度都没变。最后一位离开后仍需 __2 ms__ 才能到达。</span></li>
+    </ol>
+  </div>
+  <footer data-step="4" data-anim="spotlight"><b>结论</b><span>总时延由 10 ms 降到 [[6 ms]]。提速只缩短发送时间，不能把两段时间一起除以二。</span></footer>
+</section>

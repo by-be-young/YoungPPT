@@ -1,0 +1,14 @@
+<section class="comparison">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">物理层设备——中继器与集线器</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">中继器</th><th scope="col">集线器</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">工作层次与作用</th><td>物理层；把衰减失真的数字信号**整形、放大并再生**后转发，延长传输距离</td><td>物理层；本质是((多端口中继器))，用双绞线把多个站点连成共享式网络</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">冲突域</th><td>不能隔离，两端仍属[[同一冲突域]]</td><td>所有端口同属一个冲突域，任一时刻只能有一个站点发送</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">广播域与区别</th><td>不能隔离广播域，只转发比特信号，不识别 MAC 地址</td><td>不能隔离广播域；连接共享介质以太网，仍是==半双工==网络</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">中继器、集线器工作在物理层，不能识别 MAC、不能隔离冲突域；按 MAC 转发并隔离冲突域的是交换机。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/lan-devices.svg" alt="中继器、集线器与网桥交换机的工作层次和冲突域对比"><figcaption>中继器与集线器只再生或广播比特，交换机才按 MAC 地址隔离冲突域</figcaption></figure>
+</section>

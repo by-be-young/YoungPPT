@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+<text x="24" y="28" font-size="16" font-weight="800" fill="#2c3835">物理层接口四项特性：机械 · 电气 · 功能 · 过程</text>
+<rect x="18" y="50" width="184" height="102" rx="10" fill="#e2e9f0" stroke="#617b94" stroke-width="1.5"/>
+<text x="110" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#40566b">机械特性</text>
+<text x="110" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="#40566b">接线器形状、尺寸</text>
+<text x="110" y="126" text-anchor="middle" font-size="12.5" font-weight="600" fill="#40566b">引脚数、排列、锁定</text>
+<rect x="212" y="50" width="184" height="102" rx="10" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.5"/>
+<text x="304" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#3d594d">电气特性</text>
+<text x="304" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3d594d">电压范围、速率</text>
+<text x="304" y="126" text-anchor="middle" font-size="12.5" font-weight="600" fill="#3d594d">传输距离限制</text>
+<rect x="406" y="50" width="184" height="102" rx="10" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.5"/>
+<text x="498" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#755f37">功能特性</text>
+<text x="498" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="#755f37">某条线代表什么意义</text>
+<text x="498" y="126" text-anchor="middle" font-size="12.5" font-weight="600" fill="#755f37">每条接口线的作用</text>
+<rect x="600" y="50" width="182" height="102" rx="10" fill="#e9e3f1" stroke="#7f6e91" stroke-width="1.5"/>
+<text x="691" y="76" text-anchor="middle" font-size="15" font-weight="800" fill="#574867">过程特性</text>
+<text x="691" y="102" text-anchor="middle" font-size="12.5" font-weight="600" fill="#574867">功能事件出现顺序</text>
+<text x="691" y="126" text-anchor="middle" font-size="12.5" font-weight="600" fill="#574867">工作规则（规程）</text>
+</svg>

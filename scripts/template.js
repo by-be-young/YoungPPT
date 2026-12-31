@@ -62,7 +62,7 @@ function extractPageArt(doc,path,type){
    ok(/^art\/[a-z0-9-]+\.(webp|png|jpg)$/.test(src)&&existsSync('public/'+src),'照片需使用 public/art 下的本地文件')
    ok(photos.includes('| '+src+' |'),'请在 docs/sources/photos.md 登记照片来源')
  }
- ok(keysEmpty(cap),'figcaption 不能带属性或子标签')
+ ok(keysEmpty(cap)&&cap.childNodes.every(n=>n.nodeName==='#text'),'figcaption 不能带属性或子标签')
  const text=(cap.childNodes||[]).map(n=>n.value||'').join('')
  ok(text.trim()===text&&text.length>0,'figcaption 不能为空或带首尾空格')
  checkMathTree(cap,path)

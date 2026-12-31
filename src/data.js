@@ -15,7 +15,10 @@ export const decks=Object.entries(manifests).map(([path,d])=>{
     const template=document.createElement('template')
     template.innerHTML=html
     const steps=Math.max(1,...Array.from(template.content.querySelectorAll('[data-step]'),el=>Number(el.dataset.step)))
-    return {...p,html,steps}
+    const hasSvg=!!template.content.querySelector('figure img[src$=".svg"]')
+    const hasArt=!!template.content.querySelector('.page-art')
+    const figureStep=Number(template.content.querySelector('figure[data-step]')?.dataset.step)
+    return {...p,html,steps,hasSvg,hasArt,figureStep}
   })
   const search=[d.title,d.category,...d.tags,d.description,...pages.map(p=>p.title+' '+p.html.replace(/<[^>]+>/g,' '))].join(' ').toLowerCase()
   return {...d,id,pages,search}

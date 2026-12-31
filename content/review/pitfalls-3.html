@@ -1,0 +1,13 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">易错点（三）——协议、可靠传输与 NAT</h1>
+  <div class="cards five">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>DNS</h2><p>主机→本地采用**递归查询**，本地→根/顶级/权限采用迭代查询；((80/443 是服务器监听端口))，非客户端端口</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>协议、接口与服务</h2><p>协议是水平对等层规则；服务是下层向上层提供的垂直功能；接口是相邻层 SAP，不是对等层之间</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>数据链路层可靠传输</h2><p>GBN 累积确认、超时重发该帧及后续未确认帧；SR 逐帧确认、缓存失序；[[GBN 发送窗口≤\(2^n-1\)]]，SR 常收发各 \(2^{n-1}\)</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>NAT 与私有地址</h2><p>私有段 10/8、172.16/12、192.168/16；NAPT 改 IP/端口并**更新校验和**，私有地址不能公网路由</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>应用层协议与端口</h2><p>DNS 53；FTP 21/20；SMTP 25 推；POP3 110 拉；HTTP 80；HTTPS 443；SMTP 不能收信、POP3 不能发信</p></article>
+  </div>
+  <p class="foot" data-step="7" data-anim="spotlight">先定层次与传输方向，再记端口和协议分工；链路层流量控制是相邻结点局部控制，传输层流量控制是端到端全局控制。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-nat.svg" alt="两台内网主机共享一个公网地址的端口映射"><figcaption>用公网端口查表，分别指出回包应交给哪台内网主机。</figcaption></figure>
+</section>

@@ -7,10 +7,11 @@
     "子网划分",
     "路由",
     "TCP",
-    "期末复习"
+    "期末复习",
+    "流量控制"
   ],
-  "date": "2026-12-28",
-  "description": "把六章内容串成一条线：用快递、打电话、寄信等生活例子讲清五层协议，配 19 张手绘图解、圈点勾画标注和 17 道代表性例题，考前快速过一遍。",
+  "date": "2027-01-01",
+  "description": "按七章复习计网理论，涵盖 16 类题型。先根据题设预测，再跟着时序图和 18 道例题核对。考前可直接从第七章自测，按错因回看公式与协议。",
   "accent": "#416c5c",
   "pages": [
     {
@@ -23,703 +24,2789 @@
       "file": "journey.html",
       "title": "数据跨网络的传输过程",
       "type": "concept",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":3000},
+          {"show":[2],"ms":10000},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "map.html",
       "title": "计算机网络知识结构总览",
       "type": "map",
-      "tone": "sage"
+      "tone": "sage",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":5000},
+          {"show":[3],"ms":6000},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-01.html",
       "title": "概述与体系结构",
       "type": "divider",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1200},
+          {"show":[2],"ms":2000},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "divider-01.html",
       "title": "概述与体系结构：本章思维导图",
       "type": "map4",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":3000},
+          {"show":[2],"ms":5000},
+          {"show":[3],"ms":5000},
+          {"show":[4],"ms":5000},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "network-definition.html",
       "title": "网络的定义与组网必需设备",
       "type": "terms3",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
     },
     {
       "file": "network-parts.html",
       "title": "网络的组成：硬件、软件与协议",
       "type": "terms3",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "network-definition.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "network-edge-core.html",
       "title": "网络的组成：边缘部分与核心部分",
       "type": "table",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "network-parts.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
     },
     {
       "file": "network-subnets.html",
       "title": "网络的组成：资源子网与通信子网",
       "type": "table",
-      "tone": "sage"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "network-parts.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "network-coverage.html",
       "title": "网络的分类：按覆盖范围",
       "type": "table4",
-      "tone": "ochre"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "network-definition.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "network-transmission.html",
       "title": "网络的分类：按传输技术",
       "type": "table",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "network-definition.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
     },
     {
       "file": "network-usage.html",
       "title": "网络的分类：按使用者",
       "type": "table",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "network-definition.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "network-topology.html",
       "title": "网络的分类：按拓扑结构",
       "type": "terms5",
-      "tone": "rose"
-    },
-    {
-      "file": "switching.html",
-      "title": "交换方式——电路、报文与分组交换",
-      "type": "table3",
-      "tone": "blue"
-    },
-    {
-      "file": "pipeline.html",
-      "title": "交换与性能——分组交换流水线",
-      "type": "figure",
-      "tone": "sage"
-    },
-    {
-      "file": "pipeline-example.html",
-      "title": "交换与性能——分组交换流水线时延",
-      "type": "example",
-      "tone": "clay"
-    },
-    {
-      "file": "delay.html",
-      "title": "性能指标——发送时延与传播时延",
-      "type": "formula",
-      "tone": "mauve"
-    },
-    {
-      "file": "metrics.html",
-      "title": "网络性能的六项指标",
-      "type": "terms6",
-      "tone": "teal"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "network-definition.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7],"ms":4000}
+        ]
+      }
     },
     {
       "file": "osi.html",
       "title": "网络体系结构——OSI 与 TCP/IP",
       "type": "figure",
-      "tone": "ochre"
+      "tone": "ochre",
+      "teaching": {
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2],
+            [3,4,5,6,7,8],
+            [9,10],
+            [11,12],
+            [13,14,15,16],
+            [27,17,18,19],
+            [28,20,21],
+            [29,22,23],
+            [30,24,25,26],
+            [31]
+          ],
+          "after": [2,2,2,2,2,3,3,3,3,4]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1250},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "osi-roles.html",
       "title": "体系结构——OSI 各层职责与数据单元",
       "type": "figure",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "osi.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2,3],
+            [4],
+            [5],
+            [6],
+            [7],
+            [8],
+            [9],
+            [10],
+            [11]
+          ],
+          "after": [2,2,2,2,3,3,4,4,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1250},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "protocol-service.html",
-      "title": "体系结构——协议、服务与分层",
-      "type": "table",
-      "tone": "rose"
+      "title": "体系结构——协议、接口与服务",
+      "type": "table3",
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "osi-roles.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
     },
     {
       "file": "protocol-three.html",
       "title": "体系结构——协议的三要素",
       "type": "terms3",
-      "tone": "rose"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "protocol-service.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "pdu.html",
       "title": "体系结构——协议数据单元",
       "type": "terms5",
-      "tone": "olive"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "osi-roles.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7]}
+        ]
+      }
+    },
+    {
+      "file": "switching.html",
+      "title": "交换方式——电路、报文与分组交换",
+      "type": "table3",
+      "tone": "blue",
+      "teaching": {
+        "revisit": [
+          "network-edge-core.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "pipeline.html",
+      "title": "交换与性能——分组交换流水线",
+      "type": "figure",
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "switching.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17],
+            [18,19],
+            [20,21,24,25],
+            [22,23,26,27,30,31],
+            [28,29,32,33,36,37],
+            [34,35,38,39],
+            [40,41],
+            [42,43,44,45],
+            [46,47,48]
+          ],
+          "after": [2,2,3,3,3,3,3,4,4]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1300},
+          {"show":[3],"ms":5000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":5000},
+          {"show":[6]}
+        ]
+      }
+    },
+    {
+      "file": "pipeline-example.html",
+      "title": "交换与性能——分组交换流水线时延",
+      "type": "example",
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "pipeline.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":22000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
+    },
+    {
+      "file": "delay.html",
+      "title": "性能指标——发送时延与传播时延",
+      "type": "formula",
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":3000},
+          {"show":[7],"ms":7000},
+          {"show":[2],"ms":4000},
+          {"show":[3,4],"ms":4000},
+          {"show":[5,6],"ms":4000},
+          {"show":[8],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "metrics.html",
+      "title": "网络性能的六项指标",
+      "type": "terms6",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "delay.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5,6],"ms":6000},
+          {"show":[7],"ms":4000},
+          {"show":[8]}
+        ]
+      }
     },
     {
       "file": "summary-01.html",
       "title": "概述与体系结构——考点梳理",
       "type": "map5",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "revisit": [
+          "protocol-service.html",
+          "pipeline.html",
+          "delay.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":10000},
+          {"show":[6],"ms":6000},
+          {"show":[5],"ms":6000},
+          {"show":[2],"ms":6000},
+          {"show":[3],"ms":6000},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-02.html",
       "title": "物理层",
       "type": "divider",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1200},
+          {"show":[2],"ms":2000},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "divider-02.html",
       "title": "物理层：本章思维导图",
       "type": "map6",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":3000},
+          {"show":[2],"ms":5000},
+          {"show":[3],"ms":5000},
+          {"show":[4],"ms":5000},
+          {"show":[5],"ms":5000},
+          {"show":[6],"ms":5000},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "datacom-basics.html",
       "title": "数据通信基础——基本术语",
       "type": "terms6",
-      "tone": "sage"
-    },
-    {
-      "file": "multiplex.html",
-      "title": "信道复用——频分、时分、波分与码分",
-      "type": "figure4",
-      "tone": "blue"
-    },
-    {
-      "file": "media.html",
-      "title": "传输媒体：双绞线、同轴电缆、光纤与无线",
-      "type": "table4-4r",
-      "tone": "clay"
-    },
-    {
-      "file": "broadband.html",
-      "title": "宽带接入——四种接入方式",
-      "type": "table4-4r",
-      "tone": "ochre"
-    },
-    {
-      "file": "nyquist.html",
-      "title": "数据率上限——奈氏准则",
-      "type": "formula",
-      "tone": "sage"
-    },
-    {
-      "file": "shannon.html",
-      "title": "数据率上限——香农定理",
-      "type": "formula",
-      "tone": "rose"
-    },
-    {
-      "file": "theorem-table.html",
-      "title": "数据率上限——奈氏与香农对比",
-      "type": "table",
-      "tone": "teal"
-    },
-    {
-      "file": "both-example.html",
-      "title": "奈氏与香农——双重约束例题",
-      "type": "example",
-      "tone": "blue"
+      "tone": "sage",
+      "teaching": {
+        "revisit": [
+          "metrics.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4,5],"ms":6000},
+          {"show":[6,7],"ms":6000},
+          {"show":[8],"ms":4000}
+        ]
+      }
     },
     {
       "file": "duplex.html",
       "title": "通信方式——单工、半双工与全双工",
       "type": "figure",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "datacom-basics.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2,3,4,5,6,7,8,9],
+            [10,11,12,13,14,15,16,17,18,19],
+            [20,21,22,23,24,25,26,27,28,29]
+          ],
+          "after": [2,3,4]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1250},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6]}
+        ]
+      }
+    },
+    {
+      "file": "nyquist.html",
+      "title": "数据率上限——奈氏准则",
+      "type": "formula",
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "datacom-basics.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[7],"ms":4000},
+          {"show":[2],"ms":4000},
+          {"show":[3,6],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[8]}
+        ]
+      }
+    },
+    {
+      "file": "shannon.html",
+      "title": "数据率上限——香农定理",
+      "type": "formula",
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "datacom-basics.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[7],"ms":4000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4,6],"ms":6000},
+          {"show":[5],"ms":4000},
+          {"show":[8]}
+        ]
+      }
+    },
+    {
+      "file": "theorem-table.html",
+      "title": "数据率上限——奈氏与香农对比",
+      "type": "table",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "nyquist.html",
+          "shannon.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "both-example.html",
+      "title": "奈氏与香农——双重约束例题",
+      "type": "example",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "theorem-table.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
+    },
+    {
+      "file": "encoding-modulation.html",
+      "title": "数据通信基础——编码与调制",
+      "type": "terms6",
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "datacom-basics.html"
+        ],
+        "revisit": [
+          "nyquist.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4,5],"ms":6000},
+          {"show":[6],"ms":4000},
+          {"show":[7],"ms":4000},
+          {"show":[8],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "media.html",
+      "title": "传输媒体：双绞线、同轴电缆、光纤与无线",
+      "type": "table4-4r",
+      "tone": "clay",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "phy-interface.html",
+      "title": "物理层接口——四项特性",
+      "type": "terms",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "media.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3,4],"ms":6000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "phy-devices.html",
+      "title": "物理层设备——中继器与集线器",
+      "type": "table",
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "phy-interface.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "multiplex.html",
+      "title": "信道复用——频分、时分、波分与码分",
+      "type": "figure4",
+      "tone": "blue",
+      "teaching": {
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2,3,4,5,6,7,8,9,10,11,12,13,14],
+            [15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44],
+            [45,46,47,48,49,50,51,52,53,54,55,56,57],
+            [58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90]
+          ],
+          "after": [2,3,4,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1250},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7]}
+        ]
+      }
+    },
+    {
+      "file": "broadband.html",
+      "title": "宽带接入——四种接入方式",
+      "type": "table4-4r",
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "media.html",
+          "multiplex.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
     },
     {
       "file": "summary-02.html",
       "title": "物理层——考点梳理",
-      "type": "map6",
-      "tone": "clay"
+      "type": "map5",
+      "tone": "clay",
+      "teaching": {
+        "revisit": [
+          "both-example.html",
+          "encoding-modulation.html",
+          "multiplex.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":10000},
+          {"show":[3],"ms":6000},
+          {"show":[2],"ms":6000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":6000},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-03.html",
       "title": "数据链路层",
       "type": "divider",
-      "tone": "ochre"
+      "tone": "ochre",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1200},
+          {"show":[2],"ms":2000},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "divider-03.html",
       "title": "数据链路层：本章思维导图",
       "type": "map6",
-      "tone": "olive"
+      "tone": "olive",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":3000},
+          {"show":[2],"ms":5000},
+          {"show":[3],"ms":5000},
+          {"show":[4],"ms":5000},
+          {"show":[5],"ms":5000},
+          {"show":[6],"ms":5000},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "dl-functions.html",
       "title": "数据链路层的五项功能",
       "type": "terms5",
-      "tone": "olive"
+      "tone": "olive",
+      "teaching": {
+        "revisit": [
+          "osi-roles.html",
+          "pdu.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4,5],"ms":6000},
+          {"show":[6],"ms":4000},
+          {"show":[7]}
+        ]
+      }
+    },
+    {
+      "file": "dl-services.html",
+      "title": "数据链路层——三类服务",
+      "type": "table3",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "dl-functions.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "framing-methods.html",
       "title": "帧定界与透明传输——四种方法",
       "type": "terms",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "dl-functions.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3,4],"ms":6000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
     },
     {
       "file": "framing.html",
       "title": "封装成帧与零比特填充",
       "type": "figure",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "framing-methods.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1],
+            [2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18],
+            [19,20],
+            [21],
+            [22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37],
+            [38,39,40,41,42,43,44,45,46,47,48,49,50,51,92,93],
+            [52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,94,95],
+            [68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91],
+            [96],
+            [97,98],
+            [99],
+            [100]
+          ],
+          "after": [2,2,4,4,4,4,4,4,5,5,5,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1200},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":5000},
+          {"show":[5],"ms":5000},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "bit-stuffing-example.html",
       "title": "封装成帧——零比特填充例题",
       "type": "example",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "framing.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
     },
     {
       "file": "error-detect.html",
       "title": "差错检测——三种检错方法",
       "type": "terms3",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
     },
     {
       "file": "crc.html",
       "title": "差错检测——CRC 模 2 除法",
       "type": "figure",
-      "tone": "sage"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "error-detect.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1],
+            [2,3,7,8,9,10,11,12,13,14,15,16,17],
+            [4,5,6,18,19,20,21],
+            [22,23,24,25,26,27,28,29,30,31,32,33,34,35],
+            [36,37,38,39,40,41,42,43,44,45,46,47,48,49],
+            [50,51,52,53,54,55,56,57,58,59,60,61,62,63],
+            [64,65,66,67,68,69,70,71,72,73,74,75,76,77],
+            [78,79,80,81,82,83,84,85,86,87,88,89,90,91],
+            [92,93,94,95,96,97,98,99,100,101,102,103,104,105],
+            [106,107,108,109,110,111,112,113,114,115,116,117,118,119,120,121,122],
+            [123,124,125,126],
+            [127,128],
+            [129,130],
+            [131,132,133,134,135,136,137,138],
+            [139,140]
+          ],
+          "after": [2,2,3,4,4,4,4,4,4,4,4,4,4,4,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1300},
+          {"show":[3],"ms":5000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":6000},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "crc-example.html",
       "title": "差错检测——CRC 码字计算",
       "type": "example",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "crc.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":24000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
+    },
+    {
+      "file": "dl-flow-control.html",
+      "title": "流量控制——停止等待、GBN 与 SR",
+      "type": "table3-4r",
+      "tone": "blue",
+      "teaching": {
+        "revisit": [
+          "dl-services.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "reliable-arq.html",
+      "title": "可靠传输——确认、重传与 ARQ",
+      "type": "terms",
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "dl-flow-control.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
     },
     {
       "file": "csma-family.html",
       "title": "介质访问控制——CSMA 与令牌环",
       "type": "terms5",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4,5],"ms":6000},
+          {"show":[6],"ms":4000},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "csmacd.html",
       "title": "介质访问控制——CSMA/CD 工作过程",
       "type": "figure4",
-      "tone": "rose"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "csma-family.html"
+        ],
+        "revisit": [
+          "duplex.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [2,3,4,5,6],
+            [8,9],
+            [7],
+            [10,11],
+            [12,13],
+            [14,15,16,17,18,19,20],
+            [21,22],
+            [23],
+            [1]
+          ],
+          "after": [2,2,3,4,4,5,6,6,6]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1200},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":5000},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "min-frame.html",
       "title": "CSMA/CD——最小帧长",
       "type": "formula",
-      "tone": "ochre"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "csmacd.html"
+        ],
+        "revisit": [
+          "delay.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":3000},
+          {"show":[7],"ms":8000},
+          {"show":[2],"ms":4000},
+          {"show":[6,5],"ms":5000},
+          {"show":[4],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[8]}
+        ]
+      }
     },
     {
       "file": "min-frame-example.html",
       "title": "最小帧长——1 km 总线例题",
       "type": "example",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "min-frame.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":20000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
     },
     {
-      "file": "switch.html",
-      "title": "交换机与转发——自学习与转发",
-      "type": "figure",
-      "tone": "sage"
-    },
-    {
-      "file": "lan-devices.html",
-      "title": "局域网设备——集线器、交换机与路由器",
-      "type": "table3-4r",
-      "tone": "blue"
+      "file": "lan-ieee802.html",
+      "title": "局域网——IEEE 802 标准与子层",
+      "type": "terms6",
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3,4],"ms":6000},
+          {"show":[5,6],"ms":6000},
+          {"show":[7],"ms":4000},
+          {"show":[8],"ms":4000}
+        ]
+      }
     },
     {
       "file": "ethernet-frame.html",
-      "title": "以太网帧的结构",
-      "type": "figure",
-      "tone": "teal"
-    },
-    {
-      "file": "frame-parse-example.html",
-      "title": "以太网帧与 IP 首部的逐层解析",
-      "type": "example",
-      "tone": "blue"
-    },
-    {
-      "file": "ppp.html",
-      "title": "PPP 协议——五个特点",
-      "type": "terms5",
-      "tone": "teal"
-    },
-    {
-      "file": "ppp-states.html",
-      "title": "PPP 协议——六个工作阶段",
-      "type": "steps6",
-      "tone": "blue"
-    },
-    {
-      "file": "summary-03.html",
-      "title": "数据链路层——考点梳理",
-      "type": "map6",
-      "tone": "ochre"
-    },
-    {
-      "file": "chapter-cover-04.html",
-      "title": "网络层",
-      "type": "divider",
-      "tone": "sage"
-    },
-    {
-      "file": "divider-04.html",
-      "title": "网络层：本章思维导图",
-      "type": "map4",
-      "tone": "blue"
-    },
-    {
-      "file": "datagram-vc.html",
-      "title": "网络层服务——数据报与虚电路",
-      "type": "table",
-      "tone": "sage"
-    },
-    {
-      "file": "ipv4-header.html",
-      "title": "IPv4——IP 数据报首部",
+      "title": "以太网——帧结构与 MAC 地址",
       "type": "figure4",
-      "tone": "ochre"
-    },
-    {
-      "file": "ipv4-class.html",
-      "title": "IPv4 地址分类",
-      "type": "table4",
-      "tone": "blue"
-    },
-    {
-      "file": "special-ip.html",
-      "title": "五种特殊 IP 地址",
-      "type": "terms5",
-      "tone": "mauve"
-    },
-    {
-      "file": "network-broadcast.html",
-      "title": "IPv4 地址——网络地址与直接广播地址",
-      "type": "terms2",
-      "tone": "rose"
-    },
-    {
-      "file": "subnet-mask.html",
-      "title": "子网划分——子网掩码与按位与",
-      "type": "figure",
-      "tone": "teal"
-    },
-    {
-      "file": "subnet-example.html",
-      "title": "子网划分——子网地址与广播地址",
-      "type": "example",
-      "tone": "clay"
-    },
-    {
-      "file": "subnet-formula.html",
-      "title": "子网划分——子网数与可用主机数",
-      "type": "formula",
-      "tone": "sage"
-    },
-    {
-      "file": "vlsm-example.html",
-      "title": "子网划分——按主机数规划子网",
-      "type": "example",
-      "tone": "ochre"
-    },
-    {
-      "file": "vlsm-expand-example.html",
-      "title": "子网划分——扩容与调整",
-      "type": "example",
-      "tone": "teal"
-    },
-    {
-      "file": "aggregation.html",
-      "title": "转发与聚合——路由聚合",
-      "type": "figure",
-      "tone": "mauve"
-    },
-    {
-      "file": "aggregation-example.html",
-      "title": "路由聚合——八个 C 类最大聚合",
-      "type": "example",
-      "tone": "sage"
-    },
-    {
-      "file": "forward-steps.html",
-      "title": "分组转发——路由器转发四步",
-      "type": "flow",
-      "tone": "blue"
-    },
-    {
-      "file": "lpm-example.html",
-      "title": "最长前缀匹配——下一跳选择",
-      "type": "example",
-      "tone": "mauve"
-    },
-    {
-      "file": "helpers.html",
-      "title": "网络层的辅助协议",
-      "type": "terms",
-      "tone": "teal"
-    },
-    {
-      "file": "icmp.html",
-      "title": "ICMP——差错报告与 TTL",
-      "type": "terms",
-      "tone": "rose"
-    },
-    {
-      "file": "arp.html",
-      "title": "ARP——广播请求与单播应答",
-      "type": "figure",
-      "tone": "rose"
-    },
-    {
-      "file": "routing-compare.html",
-      "title": "路由协议——距离向量与链路状态",
-      "type": "table-4r",
-      "tone": "clay"
-    },
-    {
-      "file": "rip-example.html",
-      "title": "路由协议——RIP 路由表更新",
-      "type": "example",
-      "tone": "olive"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "lan-ieee802.html"
+        ],
+        "revisit": [
+          "crc.html",
+          "min-frame.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1],
+            [2,3,4,5],
+            [6,7,8,9],
+            [10,11,12,13],
+            [14,15,16,17],
+            [18,19,20,21],
+            [22,23,24,25,26,27],
+            [28,29],
+            [30],
+            [31],
+            [32,33]
+          ],
+          "after": [2,2,2,2,3,3,4,5,5,5,6]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1250},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "ip-vs-mac.html",
       "title": "IP 地址与 MAC 地址",
       "type": "table",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "revisit": [
+          "pdu.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "switch.html",
+      "title": "交换机与转发——自学习与转发",
+      "type": "figure",
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "ethernet-frame.html",
+          "ip-vs-mac.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [2,3,4,5,6,7,8,9],
+            [22,23],
+            [10,11,12,13,14,15,16,17,18,19,20,21],
+            [24,25],
+            [26],
+            [27],
+            [28],
+            [1]
+          ],
+          "after": [2,2,2,2,2,3,4,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1250},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6]}
+        ]
+      }
+    },
+    {
+      "file": "lan-devices.html",
+      "title": "数据链路层设备——网桥、交换机与集线器",
+      "type": "table3-4r",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "switch.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "ppp.html",
+      "title": "PPP 协议——五个特点",
+      "type": "terms5",
+      "tone": "teal",
+      "teaching": {
+        "revisit": [
+          "framing-methods.html",
+          "crc.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "ppp-states.html",
+      "title": "PPP 协议——六个工作阶段",
+      "type": "steps6",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "ppp.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7]}
+        ]
+      }
+    },
+    {
+      "file": "summary-03.html",
+      "title": "数据链路层——考点梳理",
+      "type": "map6",
+      "tone": "ochre",
+      "teaching": {
+        "revisit": [
+          "bit-stuffing-example.html",
+          "crc-example.html",
+          "dl-flow-control.html",
+          "ethernet-frame.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":10000},
+          {"show":[3],"ms":6000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":6000},
+          {"show":[2],"ms":6000},
+          {"show":[6],"ms":6000},
+          {"show":[7]}
+        ]
+      }
+    },
+    {
+      "file": "chapter-cover-04.html",
+      "title": "网络层",
+      "type": "divider",
+      "tone": "sage",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1200},
+          {"show":[2],"ms":2000},
+          {"show":[3]}
+        ]
+      }
+    },
+    {
+      "file": "divider-04.html",
+      "title": "网络层：本章思维导图",
+      "type": "map4",
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":3000},
+          {"show":[2],"ms":5000},
+          {"show":[3],"ms":5000},
+          {"show":[4],"ms":5000},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "network-functions.html",
+      "title": "网络层——基本功能与数据报服务",
+      "type": "terms3",
+      "tone": "ochre",
+      "teaching": {
+        "revisit": [
+          "osi-roles.html",
+          "ip-vs-mac.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "datagram-vc.html",
+      "title": "网络层服务——数据报与虚电路",
+      "type": "table",
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "network-functions.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "ipv4-header.html",
+      "title": "IPv4——IP 数据报首部",
+      "type": "figure4",
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "datagram-vc.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2,3,4,5,6,7,8,9,10,11,12,13],
+            [14,15,16,17,18,19,20,21,22],
+            [23,24,25,26,27,28,29,30,31],
+            [32,33,34],
+            [35,36,37],
+            [38],
+            [39,40],
+            [41]
+          ],
+          "after": [2,3,4,5,5,5,5,6]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1250},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7]}
+        ]
+      }
+    },
+    {
+      "file": "fragment-example.html",
+      "title": "IPv4——分片计算与片偏移",
+      "type": "example",
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "ipv4-header.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":25000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
+    },
+    {
+      "file": "frame-parse-example.html",
+      "title": "IP 数据报解析——逐层剥离与字段定位",
+      "type": "example",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "ipv4-header.html"
+        ],
+        "revisit": [
+          "ethernet-frame.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":32000},
+          {"show":[2],"ms":14000},
+          {"show":[3],"ms":16000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
+    },
+    {
+      "file": "ipv4-class.html",
+      "title": "IPv4 地址分类",
+      "type": "table4",
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "special-ip.html",
+      "title": "五种特殊 IP 地址",
+      "type": "terms5",
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "ipv4-class.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5,6],"ms":6000},
+          {"show":[7],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "network-broadcast.html",
+      "title": "IPv4 地址——网络地址与直接广播地址",
+      "type": "terms2",
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "ipv4-class.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "subnet-mask.html",
+      "title": "子网划分——子网掩码与按位与",
+      "type": "figure",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "network-broadcast.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [33,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26],
+            [34,27,28,29,30,31,32],
+            [35,36],
+            [37,38,39,40],
+            [41,42,43,44],
+            [45,46,47],
+            [48,49],
+            [50],
+            [51]
+          ],
+          "after": [2,2,2,3,3,4,5,5,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1200},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":7000},
+          {"show":[5],"ms":6000},
+          {"show":[6]}
+        ]
+      }
+    },
+    {
+      "file": "subnet-example.html",
+      "title": "子网划分——子网地址与广播地址",
+      "type": "example",
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "subnet-mask.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "subnet-formula.html",
+      "title": "子网划分——子网数与可用主机数",
+      "type": "formula",
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "subnet-mask.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[7],"ms":4000},
+          {"show":[2],"ms":4000},
+          {"show":[3,5],"ms":6000},
+          {"show":[4,6],"ms":6000},
+          {"show":[8]}
+        ]
+      }
+    },
+    {
+      "file": "vlsm-example.html",
+      "title": "子网划分——按主机数规划子网",
+      "type": "example",
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "subnet-formula.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":28000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "vlsm-expand-example.html",
+      "title": "子网划分——扩容与调整",
+      "type": "example",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "vlsm-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":28000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "aggregation.html",
+      "title": "转发与聚合——路由聚合",
+      "type": "figure",
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "subnet-mask.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2],
+            [3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20],
+            [21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38],
+            [39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56],
+            [57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74],
+            [75,76,77,78],
+            [79,80],
+            [81,82],
+            [83]
+          ],
+          "after": [2,2,2,2,2,4,4,4,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1250},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6]}
+        ]
+      }
+    },
+    {
+      "file": "aggregation-example.html",
+      "title": "路由聚合——八个 C 类最大聚合",
+      "type": "example",
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "aggregation.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":24000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
+    },
+    {
+      "file": "forward-steps.html",
+      "title": "分组转发——路由器转发四步",
+      "type": "flow",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "subnet-mask.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "lpm-example.html",
+      "title": "最长前缀匹配——下一跳选择",
+      "type": "example",
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "forward-steps.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":30000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":16000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
+    },
+    {
+      "file": "nat.html",
+      "title": "NAT——私有地址与地址转换",
+      "type": "terms6",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "special-ip.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3,4],"ms":6000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7],"ms":4000},
+          {"show":[8],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "arp.html",
+      "title": "ARP——广播请求与单播应答",
+      "type": "figure",
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "subnet-mask.html",
+          "forward-steps.html"
+        ],
+        "revisit": [
+          "ip-vs-mac.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [5,6,7,8],
+            [9,10,11,12],
+            [13,14,15,16],
+            [4],
+            [2,3],
+            [17,18],
+            [19,20],
+            [22],
+            [21],
+            [1],
+            [23,24]
+          ],
+          "after": [2,2,2,2,2,2,3,3,3,4,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1250},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6]}
+        ]
+      }
+    },
+    {
+      "file": "igp-egp.html",
+      "title": "路由协议——IGP 与 EGP 分类",
+      "type": "table",
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "routing-compare.html",
+      "title": "路由协议——距离向量与链路状态",
+      "type": "table-4r",
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "igp-egp.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "rip-example.html",
+      "title": "路由协议——RIP 路由表更新",
+      "type": "example",
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "routing-compare.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":25000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
+    },
+    {
+      "file": "icmp.html",
+      "title": "ICMP——差错报告与询问报文",
+      "type": "terms6",
+      "tone": "rose",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7],"ms":4000},
+          {"show":[8],"ms":4000}
+        ]
+      }
     },
     {
       "file": "summary-04.html",
       "title": "网络层——考点梳理",
       "type": "map6",
-      "tone": "sage"
+      "tone": "sage",
+      "teaching": {
+        "revisit": [
+          "fragment-example.html",
+          "subnet-example.html",
+          "lpm-example.html",
+          "arp.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":10000},
+          {"show":[5],"ms":6000},
+          {"show":[6],"ms":6000},
+          {"show":[2],"ms":6000},
+          {"show":[3],"ms":6000},
+          {"show":[4],"ms":6000},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-05.html",
       "title": "传输层",
       "type": "divider",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1200},
+          {"show":[2],"ms":2000},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "divider-05.html",
       "title": "传输层：本章思维导图",
       "type": "map5",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":3000},
+          {"show":[2],"ms":5000},
+          {"show":[3],"ms":5000},
+          {"show":[4],"ms":5000},
+          {"show":[5],"ms":5000},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "transport-functions.html",
       "title": "传输层的四项功能",
       "type": "terms",
-      "tone": "clay"
-    },
-    {
-      "file": "udp-tcp.html",
-      "title": "传输层协议——UDP 与 TCP",
-      "type": "table",
-      "tone": "teal"
-    },
-    {
-      "file": "handshake.html",
-      "title": "TCP 连接管理——三次握手",
-      "type": "figure",
-      "tone": "blue"
-    },
-    {
-      "file": "teardown.html",
-      "title": "TCP 连接管理——四次挥手",
-      "type": "figure4",
-      "tone": "rose"
+      "tone": "clay",
+      "teaching": {
+        "revisit": [
+          "protocol-service.html",
+          "pdu.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
     },
     {
       "file": "ports.html",
       "title": "传输层——端口号分类与范围",
       "type": "terms3",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "transport-functions.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "udp-tcp.html",
+      "title": "传输层——面向连接与无连接服务",
+      "type": "table-4r",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "transport-functions.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "udp.html",
+      "title": "UDP——特点、首部与面向报文",
+      "type": "terms6",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "udp-tcp.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4,5],"ms":6000},
+          {"show":[6],"ms":4000},
+          {"show":[7],"ms":4000},
+          {"show":[8],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "tcp-features.html",
+      "title": "TCP——特点、缓存与字节流",
+      "type": "terms6",
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "udp-tcp.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7],"ms":4000},
+          {"show":[8],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "tcp-header.html",
+      "title": "TCP——报文段首部字段",
+      "type": "figure4",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "ports.html",
+          "tcp-features.html"
+        ],
+        "revisit": [
+          "ipv4-header.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1],
+            [2,3],
+            [4,5],
+            [6,7],
+            [8,9],
+            [10,11,12],
+            [13,14],
+            [15,16,17],
+            [18,19,20],
+            [21,22],
+            [23,24],
+            [25,26],
+            [27]
+          ],
+          "after": [2,2,2,2,2,3,3,3,4,4,4,5,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1250},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7]}
+        ]
+      }
+    },
+    {
+      "file": "handshake.html",
+      "title": "TCP 连接管理——三次握手",
+      "type": "figure",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "tcp-header.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2,3,4,5,6],
+            [7,8,9,16],
+            [10,11,12,17],
+            [13,14,15,18,19],
+            [20],
+            [21]
+          ],
+          "after": [2,2,3,4,5,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1300},
+          {"show":[3],"ms":6000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":5000},
+          {"show":[6]}
+        ]
+      }
+    },
+    {
+      "file": "teardown.html",
+      "title": "TCP 连接管理——四次挥手",
+      "type": "figure4",
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "handshake.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2,3,4,5,6],
+            [7,8,9,19],
+            [10,11,12,20,21],
+            [13,14,15,22],
+            [16,17,18,23],
+            [24],
+            [25]
+          ],
+          "after": [2,2,3,4,5,6,6]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1300},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":5000},
+          {"show":[6],"ms":6000},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "seq-example.html",
       "title": "序号与窗口——TCP 序号与确认号",
       "type": "example",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "tcp-header.html"
+        ],
+        "revisit": [
+          "dl-flow-control.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":22000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "retransmit.html",
+      "title": "TCP 可靠传输——序号、确认与重传",
+      "type": "terms6",
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "seq-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5,6],"ms":6000},
+          {"show":[7],"ms":4000},
+          {"show":[8],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "tcp-flow-control.html",
+      "title": "TCP 流量控制——窗口与零窗口",
+      "type": "terms",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "tcp-header.html"
+        ],
+        "revisit": [
+          "reliable-arq.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
     },
     {
       "file": "window.html",
-      "title": "序号与窗口——发送窗口",
+      "title": "TCP 流量控制——发送窗口",
       "type": "formula3",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "tcp-flow-control.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3,4],"ms":6000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7],"ms":4000}
+        ]
+      }
     },
     {
       "file": "window-example.html",
       "title": "序号与窗口——发送窗口剩余量计算",
       "type": "example",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "window.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
     },
     {
       "file": "utilization.html",
       "title": "序号与窗口——信道利用率与时延带宽积",
       "type": "formula",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "revisit": [
+          "delay.html",
+          "metrics.html",
+          "dl-flow-control.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[4,5],"ms":6000},
+          {"show":[3],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7],"ms":4000},
+          {"show":[8]}
+        ]
+      }
     },
     {
       "file": "cwnd-curve.html",
       "title": "TCP 拥塞控制——慢开始与拥塞避免",
       "type": "figure",
-      "tone": "ochre"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "tcp-flow-control.html"
+        ]
+      }
     },
     {
       "file": "cwnd-example.html",
       "title": "TCP 拥塞控制——超时后的拥塞窗口",
       "type": "example",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "cwnd-curve.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":20000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5],"ms":7000}
+        ]
+      }
     },
     {
       "file": "cwnd-seq-example.html",
       "title": "TCP 拥塞控制——拥塞窗口与发送序号",
       "type": "example",
-      "tone": "blue"
-    },
-    {
-      "file": "retransmit.html",
-      "title": "TCP 可靠传输——五个机制",
-      "type": "terms5",
-      "tone": "rose"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "cwnd-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":25000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "fast-recovery.html",
       "title": "TCP 拥塞控制——快重传与快恢复",
       "type": "terms2",
-      "tone": "teal"
-    },
-    {
-      "file": "window-limits.html",
-      "title": "TCP 滑动窗口——三条边界",
-      "type": "terms3",
-      "tone": "blue"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "cwnd-curve.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "summary-05.html",
       "title": "传输层——考点梳理",
       "type": "map6",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "revisit": [
+          "seq-example.html",
+          "window-example.html",
+          "cwnd-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":10000},
+          {"show":[5],"ms":6000},
+          {"show":[7],"ms":6000},
+          {"show":[2],"ms":6000},
+          {"show":[3],"ms":6000},
+          {"show":[4],"ms":6000},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-06.html",
       "title": "应用层",
       "type": "divider",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1200},
+          {"show":[2],"ms":2000},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "divider-06.html",
       "title": "应用层：本章思维导图",
       "type": "map6",
-      "tone": "sage"
-    },
-    {
-      "file": "app-models.html",
-      "title": "网络应用模型——C/S、B/S、P2P",
-      "type": "table3",
-      "tone": "clay"
+      "tone": "sage",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":3000},
+          {"show":[2],"ms":5000},
+          {"show":[3],"ms":5000},
+          {"show":[4],"ms":5000},
+          {"show":[5],"ms":5000},
+          {"show":[6],"ms":5000},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "dns.html",
       "title": "DNS——递归查询与迭代查询",
       "type": "figure",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "revisit": [
+          "ports.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [2,3,4],
+            [5,6,7,8,9],
+            [16,17,10,11],
+            [18,19,12,13],
+            [20,21,14,15],
+            [22,23],
+            [24],
+            [1]
+          ],
+          "after": [2,2,3,3,3,4,5,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1300},
+          {"show":[3],"ms":5000},
+          {"show":[4],"ms":5000},
+          {"show":[5],"ms":6000},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "dns-servers.html",
       "title": "DNS——四类域名服务器",
       "type": "terms",
-      "tone": "blue"
-    },
-    {
-      "file": "mail-system.html",
-      "title": "电子邮件——系统组件与报文格式",
-      "type": "terms",
-      "tone": "mauve"
-    },
-    {
-      "file": "mail-protocols.html",
-      "title": "邮件协议——SMTP、POP3、IMAP",
-      "type": "table3",
-      "tone": "mauve"
-    },
-    {
-      "file": "email.html",
-      "title": "电子邮件——发送与接收过程",
-      "type": "figure",
-      "tone": "sage"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "dns.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000}
+        ]
+      }
     },
     {
       "file": "ftp.html",
       "title": "FTP——控制连接与数据连接",
       "type": "table",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "revisit": [
+          "handshake.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "mail-system.html",
+      "title": "电子邮件——系统组件与报文格式",
+      "type": "terms",
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4,5],"ms":6000},
+          {"show":[6],"ms":4000}
+        ]
+      }
+    },
+    {
+      "file": "mail-protocols.html",
+      "title": "邮件协议——SMTP、POP3、IMAP",
+      "type": "table3",
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "mail-system.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "email.html",
+      "title": "电子邮件——发送与接收过程",
+      "type": "figure",
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "mail-protocols.html"
+        ],
+        "revisit": [
+          "ports.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2,3,22],
+            [13,16,19,4,5,6,23],
+            [14,17,20,7,8,9,24],
+            [15,18,21,10,11,12,25],
+            [26,27,28]
+          ],
+          "after": [2,2,3,4,5]
+        },
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":1300},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":5000},
+          {"show":[5],"ms":5000},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "www.html",
       "title": "WWW——六个核心术语",
       "type": "terms6",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5,6],"ms":6000},
+          {"show":[7],"ms":4000},
+          {"show":[8]}
+        ]
+      }
     },
     {
-      "file": "ports-card.html",
-      "title": "应用层——常用端口号汇总",
-      "type": "terms6",
-      "tone": "clay"
-    },
-    {
-      "file": "protocol-roles.html",
-      "title": "协议归层——常考协议的层次与作用",
-      "type": "terms6",
-      "tone": "olive"
+      "type": "recall",
+      "file": "gateway-recall.html",
+      "title": "跨网访问——首帧的目的地址",
+      "tone": "blue",
+      "teaching": {
+        "revisit": [
+          "ip-vs-mac.html",
+          "subnet-mask.html",
+          "arp.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":15000},
+          {"show":[2],"ms":9000},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "browser-example.html",
       "title": "浏览器访问校园网主页的协议链",
       "type": "example",
-      "tone": "olive"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "dns.html",
+          "www.html"
+        ],
+        "revisit": [
+          "arp.html",
+          "handshake.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":9000},
+          {"show":[3],"ms":10000},
+          {"show":[4],"ms":6000},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "protocol-roles.html",
+      "title": "应用层——协议综合（一）",
+      "type": "terms5",
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "ftp.html",
+          "mail-protocols.html",
+          "www.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3,4],"ms":6000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7]}
+        ]
+      }
+    },
+    {
+      "file": "ports-card.html",
+      "title": "应用层——协议综合（二）",
+      "type": "terms5",
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "protocol-roles.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2,3],"ms":6000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000},
+          {"show":[6],"ms":4000},
+          {"show":[7]}
+        ]
+      }
+    },
+    {
+      "file": "app-models.html",
+      "title": "网络应用模型——C/S、B/S、P2P",
+      "type": "table3",
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "www.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":2000},
+          {"show":[2],"ms":4000},
+          {"show":[3],"ms":4000},
+          {"show":[4],"ms":4000},
+          {"show":[5],"ms":4000}
+        ]
+      }
     },
     {
       "file": "summary-06.html",
       "title": "应用层——考点梳理",
       "type": "map6",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "revisit": [
+          "dns.html",
+          "email.html",
+          "browser-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":10000},
+          {"show":[2],"ms":6000},
+          {"show":[5],"ms":6000},
+          {"show":[6],"ms":6000},
+          {"show":[3],"ms":6000},
+          {"show":[4],"ms":6000},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-07.html",
       "title": "解题方法与易错点",
       "type": "divider",
-      "tone": "rose"
+      "tone": "rose",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1200},
+          {"show":[2],"ms":2000},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "divider-07.html",
       "title": "解题方法与易错点：本章思维导图",
       "type": "map",
-      "tone": "rose"
+      "tone": "rose",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":3000},
+          {"show":[2],"ms":5000},
+          {"show":[3],"ms":5000},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "type": "recall",
+      "file": "arq-recall.html",
+      "title": "可靠传输——发送窗口上限",
+      "tone": "blue",
+      "teaching": {
+        "revisit": [
+          "dl-flow-control.html",
+          "reliable-arq.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":9000},
+          {"show":[3]}
+        ]
+      }
+    },
+    {
+      "type": "recall",
+      "file": "napt-recall.html",
+      "title": "地址转换——出站字段改写",
+      "tone": "teal",
+      "teaching": {
+        "revisit": [
+          "nat.html",
+          "tcp-header.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":9000},
+          {"show":[3]}
+        ]
+      }
+    },
+    {
+      "type": "recall",
+      "file": "timeout-recall.html",
+      "title": "拥塞控制——超时后的窗口",
+      "tone": "clay",
+      "teaching": {
+        "revisit": [
+          "cwnd-curve.html",
+          "cwnd-example.html",
+          "fast-recovery.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":14000},
+          {"show":[2],"ms":9000},
+          {"show":[3]}
+        ]
+      }
+    },
+    {
+      "type": "inquiry",
+      "file": "delay-inquiry.html",
+      "title": "链路时延——发送速率的影响",
+      "tone": "mauve",
+      "teaching": {
+        "revisit": [
+          "delay.html",
+          "metrics.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":12000},
+          {"show":[2],"ms":6000},
+          {"show":[3],"ms":6000},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "calc-map.html",
       "title": "计算题主线——四类计算题解题要点",
       "type": "map4",
-      "tone": "olive"
+      "tone": "olive",
+      "teaching": {
+        "revisit": [
+          "pipeline-example.html",
+          "both-example.html",
+          "min-frame-example.html",
+          "vlsm-example.html",
+          "window-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":7000},
+          {"show":[2],"ms":7000},
+          {"show":[3],"ms":7000},
+          {"show":[4],"ms":7000},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "pitfalls-1.html",
       "title": "易错点（一）——时延、定理与链路",
       "type": "terms6",
-      "tone": "ochre"
+      "tone": "ochre",
+      "teaching": {
+        "revisit": [
+          "delay.html",
+          "both-example.html",
+          "crc-example.html",
+          "min-frame-example.html",
+          "subnet-example.html",
+          "aggregation-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":7000},
+          {"show":[2],"ms":7000},
+          {"show":[3],"ms":7000},
+          {"show":[4],"ms":7000},
+          {"show":[5],"ms":7000},
+          {"show":[6],"ms":7000},
+          {"show":[7],"ms":7000},
+          {"show":[8],"ms":7000}
+        ]
+      }
     },
     {
       "file": "pitfalls-2.html",
-      "title": "易错点（二）——路由、TCP 与应用",
-      "type": "terms6",
-      "tone": "ochre"
+      "title": "易错点（二）——转发、TCP 与路由",
+      "type": "terms5",
+      "tone": "ochre",
+      "teaching": {
+        "revisit": [
+          "lpm-example.html",
+          "frame-parse-example.html",
+          "seq-example.html",
+          "window-example.html",
+          "rip-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":7000},
+          {"show":[2],"ms":7000},
+          {"show":[3],"ms":7000},
+          {"show":[4],"ms":7000},
+          {"show":[5],"ms":7000},
+          {"show":[6],"ms":7000},
+          {"show":[7]}
+        ]
+      }
+    },
+    {
+      "file": "pitfalls-3.html",
+      "title": "易错点（三）——协议、可靠传输与 NAT",
+      "type": "terms5",
+      "tone": "ochre",
+      "teaching": {
+        "revisit": [
+          "dns.html",
+          "protocol-service.html",
+          "dl-flow-control.html",
+          "nat.html",
+          "ports-card.html"
+        ],
+        "svg": {
+          "static": [0],
+          "steps": [
+            [1,2,3,4],
+            [5,6,7,8],
+            [9,10,11,12],
+            [13]
+          ]
+        },
+        "beats": [
+          {"show":[1],"ms":7000},
+          {"show":[2],"ms":7000},
+          {"show":[3],"ms":7000},
+          {"show":[4],"ms":7000},
+          {"show":[5],"ms":7000},
+          {"show":[6],"ms":7000},
+          {"show":[7],"ms":7000}
+        ]
+      }
     },
     {
       "file": "summary-07.html",
       "title": "解题方法与易错点——考点梳理",
       "type": "map5",
-      "tone": "rose"
+      "tone": "rose",
+      "teaching": {
+        "revisit": [
+          "calc-map.html",
+          "pitfalls-1.html",
+          "pitfalls-2.html",
+          "pitfalls-3.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":10000},
+          {"show":[3],"ms":6000},
+          {"show":[5],"ms":6000},
+          {"show":[2],"ms":6000},
+          {"show":[4],"ms":6000},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "end.html",
       "title": "考前自测三题",
       "type": "end",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "revisit": [
+          "arq-recall.html",
+          "napt-recall.html",
+          "timeout-recall.html"
+        ]
+      }
     }
   ]
 }

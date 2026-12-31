@@ -28,11 +28,11 @@ test('拦截结构漂移、漏填、非法公式、独立配色和不一致的�
    expect(()=>validate(path,type,{},html.replace(a,b))).toThrow()
  }
 })
-test('文稿模板覆盖全部 37 种母版结构与点数变体',()=>{
+test('文稿模板覆盖全部 41 种母版结构与点数变体',()=>{
  const templates=readdirSync('templates').filter(f=>f.endsWith('.html')).map(f=>f.slice(0,-5)).sort()
  const deck=JSON.parse(readFileSync('content/template-guide/deck.json','utf8'))
  const used=[...new Set(deck.pages.map(p=>p.type))].sort()
- expect(templates.length).toBe(37)
+ expect(templates.length).toBe(41)
  expect(used).toEqual(templates)
  expect(deck.category).toBe('示例文稿')
  for(const p of deck.pages){
@@ -76,5 +76,18 @@ test('新建和插页命令不会覆盖同名文件，且可指定莫兰迪主�
   expect(deck.pages.map(p=>p.type)).toEqual(['cover','concept','example','end'])
   expect(deck.pages.map(p=>p.tone)).toEqual(['sage','sage','blue','sage'])
   expect(readFileSync(join(cwd,'content/unit/one.html'),'utf8')).toContain('data-step="4"')
+  cli('new','trial','探究','学习方法','--bare')
+  cli('page','trial','recall','check','复习——条件迁移','blue')
+  cli('page','trial','inquiry1','case','探究——观察','--before','check.html')
+  expect(()=>cli('page','trial','inquiry','bad','错误','--before','missing.html')).toThrow()
+  expect(existsSync(join(cwd,'content/trial/bad.html'))).toBeFalsy()
+  expect(JSON.parse(readFileSync(join(cwd,'content/trial/deck.json'))).pages.map(p=>p.type)).toEqual(['cover','inquiry1','recall','end'])
+  cli('page','trial','practice','try','练习——条件','--needs','case.html','--before','check.html')
+  cli('page','trial','recall','again','复习——辨错','--revisit','case.html,try.html')
+  const pages=JSON.parse(readFileSync(join(cwd,'content/trial/deck.json'))).pages
+  expect(pages[2].teaching.needs).toEqual(['case.html'])
+  expect(pages.at(-2).teaching.revisit).toEqual(['case.html','try.html'])
+  expect(()=>cli('page','trial','recall','early','复习——边界','--before','try.html','--revisit','again.html')).toThrow()
+  expect(existsSync(join(cwd,'content/trial/early.html'))).toBeFalsy()
  }finally{rmSync(cwd,{recursive:true,force:true})}
 })

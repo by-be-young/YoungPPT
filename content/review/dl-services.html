@@ -1,0 +1,13 @@
+<section class="comparison wide">
+  <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
+  <h1 data-step="1" data-anim="title">数据链路层——三类服务</h1>
+  <table>
+    <thead><tr><th scope="col">比较维度</th><th scope="col">无确认无连接服务</th><th scope="col">有确认无连接服务</th><th scope="col">有确认面向连接服务</th></tr></thead>
+    <tbody>
+      <tr data-step="2" data-anim="wipe"><th scope="row">连接</th><td>不建立连接</td><td>不建立连接</td><td>建立、维持并释放连接</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">确认</th><td>不确认，出错直接丢弃</td><td>每帧都确认</td><td>编号确认，配合((超时重传))</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">适用场景</th><td>误码率低、实时性要求高的通信</td><td>误码率较高的信道</td><td>对可靠性要求最高的通信</td></tr>
+    </tbody>
+  </table>
+  <p data-step="5" data-anim="spotlight">数据链路层**不一定可靠**：以太网只做 CRC 检错、丢错帧不重传；PPP 不提供确认重传；802.11 在链路层用 ACK 与重传；需要链路级可靠传输时用带序号、确认与超时重传的协议如 [[HDLC]]。</p>
+</section>

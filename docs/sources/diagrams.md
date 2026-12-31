@@ -4,6 +4,7 @@
 
 | 文件 | 内容 | 绘制依据 |
 | --- | --- | --- |
+| art/guide-chain.svg | 已知条件、判断依据与推断结果的占位图 | 本项目原创教学示范，随项目公开使用 |
 | art/model.svg | 数据通信系统模型：信源、发送器、传输系统、接收器、信宿与噪声 | 王道考研《计算机网络》第 2 章物理层讲义 |
 | art/encoding.svg | 二进制数据、非归零码、曼彻斯特、差分曼彻斯特波形对照 | 同上；NRZ 高电平为 1，曼彻斯特前低后高为 1，差分曼彻斯特位开始跳变为 0 |
 | art/modulation.svg | 2ASK、2FSK、2PSK 波形对照 | 同上；1 为有载波 2ASK、高频 2FSK、0 相位 2PSK |
@@ -148,3 +149,10 @@
 | art/banner-tcp-seq-window.svg | TCP 按字节编号的发送窗口：已确认、已发送未确认、窗内还可发送 | 王道《计算机网络》第 5 章；确认号为期望收到的下一字节 |
 | art/banner-vlan.svg | 802.1Q VLAN 标签 4 B 插入源 MAC 后，包含 TPID 0x8100、PRI、CFI/DEI、VID 12 位 | 王道《计算机网络》第 3 章；VID 1–4094，带标签帧最长 1522 B |
 | art/banner-window-size.svg | GBN 与 SR 序号空间与窗口上限：GBN W_T ≤ 2^n−1，SR W_T+W_R ≤ 2^n | 同上；n=3 时 GBN 最大窗口 7，SR 收发窗口最大各 4 |
+| art/banner-phy-interface.svg | 物理层接口机械、电气、功能、过程四项特性 | 王道《计算机网络》第 2 章；连接器形状、电平范围、线缆功能与事件顺序四方面规定接口 |
+| art/banner-frag-example.svg | 320 B IP 数据报按 MTU 120 B 分为 96、96、96、12 B 四片及片偏移 | 王道《计算机网络》第 4 章；每片数据除最后一片外按 8 B 对齐，片偏移以 8 B 为单位 |
+| art/lan-ieee802.svg | 局域网 LLC/MAC 子层与 IEEE 802.3、802.11、802.1Q 标准 | 王道《计算机网络》第 3 章；LLC 与媒体无关，MAC 与媒体有关 |
+| art/banner-udp-datagram.svg | UDP 首部 8 B 字段与面向报文保留应用报文边界 | 王道《计算机网络》第 5 章；UDP 不合并、不拆分应用报文 |
+| art/banner-tcp-cache.svg | TCP 发送缓存、接收缓存与全双工字节流 | 王道《计算机网络》第 5 章；已发未确认保留至确认，失序数据先缓存 |
+| art/tcp-header.svg | TCP 报文段首部 20～60 B 字段布局与六个标志位 | 王道《计算机网络》第 5 章；数据偏移以 4 B 为单位，校验和加 12 B 伪首部 |
+| art/banner-tcp-retransmit.svg | TCP 累计确认、失序缓存与 3 个重复 ACK 触发快重传 | 王道《计算机网络》第 5 章；失序报文回重复确认，缺口补齐后确认号前移 |

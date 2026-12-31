@@ -1,0 +1,14 @@
+<section class="terms">
+  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
+  <h1 data-step="1" data-anim="title">NAT——私有地址与地址转换</h1>
+  <div class="cards six">
+    <article data-step="2" data-anim="flip"><span>01</span><h2>A 类私有地址</h2><p>10.0.0.0～10.255.255.255，默认掩码 [[255.0.0.0（/8）]]</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>B 类私有地址</h2><p>172.16.0.0～172.31.255.255，默认掩码 255.240.0.0（/12）</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>C 类私有地址</h2><p>192.168.0.0～192.168.255.255，默认掩码 255.255.0.0（/16）</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>NAT 的作用</h2><p>在路由器或网关把内部((私有 IP))转换为公网 IP，多个内网主机可共用少量公网地址，节省 IPv4 地址并隐藏内部结构</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>NAPT 映射</h2><p>维护“内部 IP + 端口 ↔ 外部 IP + 端口”转换表，((用端口号区分多台内网主机))</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>转换流程</h2><p>出站改源 IP（NAPT 还改源端口）并更新校验和；入站按转换表反向改写目的 IP 和端口</p></article>
+  </div>
+  <p class="foot" data-step="8" data-anim="spotlight">私有地址只能在内部使用，**不能在公网被路由**，出网必须经过 NAT；NAT 不只是改 IP，还要改端口并更新校验和。牢记 10/8、172.16/12、192.168/16 三段私有地址。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/network-nat.svg" alt="NAT 路由器连接私有网与公网并维护地址端口映射"><figcaption>内网主机共享少量公网地址：出站改写源 IP 与端口，回程按转换表反向改写</figcaption></figure>
+</section>

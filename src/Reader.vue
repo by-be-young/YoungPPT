@@ -1,8 +1,9 @@
 <script setup>
-import {ref,computed,onMounted,onUnmounted,nextTick,watch} from 'vue'
+import {ref,reactive,computed,onMounted,onUnmounted,nextTick,watch} from 'vue'
 import {ChevronLeft,ChevronRight,ArrowLeft,PanelLeft,Pin,PinOff,Maximize,Minimize,Presentation,Rows2,WandSparkles,X,StepBack,StepForward} from '@lucide/vue'
 import Slide from './Slide.vue'
 import {recent,pinned,mode,animate,animationMode} from './data'
+import {timeline} from './teaching.js'
 import './reader.css'
 import Ink from './Ink.vue'
 import {colors,useInk} from './ink'
@@ -25,18 +26,31 @@ const scrolling=computed(()=>mode.value==='scroll')
 const step=ref(1)
 const quiet=ref(false)
 const settled=ref(false)
-const steps=computed(()=>scrolling.value||!animate.value?1:deck.pages[page.value-1].steps)
+const readyTotals=reactive({})
+const pageMeta=computed(()=>deck.pages[page.value-1])
+const pageKey=computed(()=>deck.id+':'+pageMeta.value.file)
+const pageReady=computed(()=>scrolling.value||!animate.value||(!pageMeta.value.hasSvg&&!pageMeta.value.hasArt)||readyTotals[pageKey.value]!=null)
+const sequence=computed(()=>timeline(pageMeta.value,readyTotals[pageKey.value]??0))
+const steps=computed(()=>scrolling.value||!animate.value?1:sequence.value.total)
 const playing=computed(()=>animate.value&&!scrolling.value&&!settled.value)
 const menuOpen=ref(false),menuPos=ref({x:0,y:0})
-const canBackStep=computed(()=>!scrolling.value&&step.value>1)
-const canForwardStep=computed(()=>scrolling.value?page.value<total:step.value<steps.value||page.value<total)
+const canBackStep=computed(()=>!scrolling.value&&pageReady.value&&step.value>1)
+const canForwardStep=computed(()=>scrolling.value?page.value<total:pageReady.value&&(step.value<steps.value||page.value<total))
+function onReady({key,svgCount}){
+ if(key&&Number.isFinite(svgCount))readyTotals[key]=svgCount
+}
 watch([page,mode,animationMode],()=>{step.value=1;quiet.value=false;settled.value=false},{flush:'sync'})
-watch([page,step,animationMode,mode,armed,quiet],(_,__,cleanup)=>{
- if(animationMode.value!=='auto'||step.value>=steps.value||armed.value||quiet.value)return
- const timer=setTimeout(()=>step.value++,1250)
+watch(steps,total=>{
+ if(settled.value)step.value=total
+ else if(step.value>total)step.value=total
+})
+watch([page,step,animationMode,mode,armed,quiet,pageReady],(_,__,cleanup)=>{
+ if(!pageReady.value||animationMode.value!=='auto'||step.value>=steps.value||armed.value||quiet.value)return
+ const timer=setTimeout(()=>step.value++,sequence.value.delays[step.value-1])
  cleanup(()=>clearTimeout(timer))
 },{immediate:true})
 function advance(){
+ if(!pageReady.value)return
  quiet.value=false
  if(step.value<steps.value)step.value++
  else go(page.value+1)
@@ -136,13 +150,13 @@ function contextMenu(e){
  }else openMenuAt(e.clientX,e.clientY)
 }
 function stepBack(){
- if(!canBackStep.value)return
+ if(!canBackStep.value||!pageReady.value)return
  quiet.value=true
  step.value--
  closeMenu()
 }
 function stepForward(){
- if(!canForwardStep.value)return
+ if(!canForwardStep.value||!pageReady.value)return
  quiet.value=true
  if(scrolling.value||step.value>=steps.value)go(page.value+1)
  else step.value++
@@ -281,15 +295,18 @@ onUnmounted(()=>{
    </nav>
   </aside>
   <div class="stage" ref="stage" :class="{continuous:scrolling}" @scroll.passive="track" @pointerdown="start" @pointermove="move" @pointerup="end" @pointercancel="cancel" @click="backgroundClick">
-    <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="playing" :step="step" :deck-id="deck.id" :data-page="p.n">
+    <Slide v-for="p in visible" :key="p.file" :page="p" :accent="deck.accent" :animated="playing" :step="step" :deck-id="deck.id" :active="!scrolling&&p.n===page" :data-page="p.n" @ready="onReady">
       <Ink :strokes="strokes[p.file]||[]" :armed="armed" :erase="erase" :width="width" :color="color" :scrolling="scrolling" @change="update(p.file,$event)" @activate="swipe=null;page=p.n"/>
     </Slide>
   </div>
  </div>
  <footer class="controls">
-  <button v-if="!scrolling" class="progress" :disabled="page===total&&step===steps" @click="advance" aria-live="polite">
-    <span v-if="steps>1">{{step}} / {{steps}} 步</span>
-    {{step<steps?'下一步':page===total?'已结束':'翻页'}}<ChevronRight v-if="page<total||step<steps"/>
+  <button v-if="!scrolling" class="progress" :disabled="!pageReady||(page===total&&step===steps)" @click="advance" aria-live="polite">
+    <template v-if="!pageReady">图解准备中…</template>
+    <template v-else>
+      <span v-if="steps>1">{{step}} / {{steps}} 步</span>
+      {{step<steps?'下一步':page===total?'已结束':'翻页'}}<ChevronRight v-if="page<total||step<steps"/>
+    </template>
   </button>
   <button class="icon" title="上一页" :disabled="page===1" @click="previous"><ChevronLeft/></button>
   <label><input aria-label="页码" type="number" min="1" :max="total" :value="page" @change="go($event.target.value);$event.target.value=page" @keydown.enter="$event.target.blur()"> / {{total}}</label>

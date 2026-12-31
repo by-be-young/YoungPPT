@@ -159,7 +159,7 @@
 .canvas .cards.five article h2{font-size:22px;margin:6px 0 4px}
 .canvas .cards.five article p{font-size:18.5px;line-height:1.46}
 .canvas .cards article > span{
-  display:inline-block;font:800 14px/1 Arial,sans-serif;letter-spacing:2px;color:var(--cd);
+  display:block;font:800 14px/1 Arial,sans-serif;letter-spacing:2px;color:var(--cd);
   background:none;padding:0;border-radius:0;
 }
 .canvas .cards article h2{font-family:var(--serif);font-size:26px;line-height:1.25;margin:8px 0 6px;color:#2b3734}
@@ -190,6 +190,7 @@
   border-radius:12px 22px 22px 12px;padding:18px 24px;margin:0;min-height:86px;display:flex;align-items:center;
   font-size:24px;line-height:1.48;position:relative;box-shadow:0 10px 24px rgba(40,52,48,.08);
 }
+.canvas .tree p>.tree-text{min-width:0}
 .canvas .tree p:nth-child(2){--c:#a5745f;--cd:#784f3e;--cs:#f2e4dd}
 .canvas .tree p:nth-child(3){--c:#7f6e91;--cd:#574867;--cs:#eae3f0}
 .canvas .tree p:nth-child(4){--c:#4d7579;--cd:#335254;--cs:#deebec}
@@ -414,6 +415,8 @@
 .canvas .figure figure img{display:block;width:100%;height:auto;max-height:338px;object-fit:contain;border-radius:14px}
 .canvas .figure figure .svg-box{display:block;width:100%;border-radius:14px;overflow:hidden}
 .canvas .figure figure .svg-box svg{display:block;width:100%;height:auto;max-height:338px}
+.svg-measure{position:fixed;left:-10000px;top:0;width:800px;height:400px;visibility:hidden;pointer-events:none}
+.svg-measure svg{display:block;width:800px;height:auto}
 .canvas .figure .points{grid-column:2;grid-row:3;list-style:none;margin:2px 0 0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:pt}
 .canvas .figure .points li{
   --c:#617b94;--cd:#40566b;--cs:#e2e9f0;
@@ -492,7 +495,7 @@
 .canvas .terms:has(>.page-art) .cards.five p{font-size:17px;line-height:1.4}
 .canvas .terms:has(>.page-art) .ink-ring{white-space:normal}
 .canvas .terms:has(>.page-art) .cards.six{gap:10px 14px}
-.canvas .terms:has(>.page-art) .cards.six article{padding:7px 12px}
+.canvas .terms:has(>.page-art) .cards.six article{padding:5px 12px}
 .canvas .terms:has(>.page-art) .cards.six h2{font-size:20px;margin:3px 0 1px}
 .canvas .terms:has(>.page-art) .cards.six p{font-size:17px;line-height:1.4}
 .canvas .mind:has(>.page-art){padding-top:40px}
@@ -566,11 +569,12 @@
 .animated [data-anim="left"]:not(.pending){animation:slide-left .56s cubic-bezier(.16,1,.3,1) both}
 .animated [data-anim="right"]:not(.pending){animation:slide-right .62s cubic-bezier(.16,1,.3,1) both}
 .animated [data-anim="zoom"]:not(.pending){animation:zoom-in .62s cubic-bezier(.16,1,.3,1) both}
-.animated figure:not(.pending) .svg-box .svg-part{
+.animated figure:not(.pending) .svg-box .svg-part:not(.svg-pending){
   animation:svg-part-in .36s cubic-bezier(.2,.8,.2,1) both;
   animation-delay:calc(var(--svg-delay,0) * 1ms);
   transform-box:fill-box;transform-origin:center;
 }
+.canvas .svg-part.svg-pending{visibility:hidden;animation:none!important}
 .animated [data-anim="pop"]:not(.pending){animation:pop .54s cubic-bezier(.34,1.56,.64,1) both}
 .animated [data-anim="flip"]:not(.pending){animation:flip-in .68s cubic-bezier(.16,1,.3,1) both;transform-origin:left center}
 .animated [data-anim="wipe"]:not(.pending){animation:wipe .66s cubic-bezier(.65,0,.35,1) both}
@@ -664,3 +668,16 @@
   box-decoration-break:clone;-webkit-box-decoration-break:clone;
 }
 .canvas .note .ink-ring,.canvas .note .ink-box,.canvas .note .ink-dot{border-color:#8a5139;background:rgba(255,255,255,.35)}
+/* 问题、证据与核对。所有分步都保留最终位置。 */
+.canvas .reasoning{display:grid;grid-template-columns:38% 1fr;gap:46px;min-height:315px;margin:26px 0 32px}
+.canvas .recall .reasoning{grid-template-columns:1fr 1fr;gap:28px}
+.canvas .reasoning article{display:flex;flex-direction:column;justify-content:center;padding:32px 38px;border-radius:12px 64px 12px 12px;background:var(--accent-deep);color:var(--paper)}
+.canvas .reasoning article b{font-size:18px;letter-spacing:3px;margin-bottom:20px}
+.canvas .reasoning article p{font:600 27px/1.6 var(--serif)}
+.canvas .recall .reasoning article+article{border-radius:12px 12px 12px 64px;background:var(--accent-soft);color:var(--accent-deep);border:2px dashed var(--accent)}
+.canvas .reasoning ol{margin:0;padding:0;list-style:none;display:grid;grid-auto-rows:1fr}
+.canvas .reasoning li{display:grid;grid-template-columns:126px 1fr;gap:14px;align-items:center;font-size:22px;padding:12px 0}
+.canvas .reasoning li+li{border-top:2px dashed var(--line)}
+.canvas .reasoning li b{justify-self:start;padding:4px 0;border-bottom:4px solid var(--accent-soft);font-size:20px;color:var(--accent-deep)}
+.canvas :is(.inquiry,.recall) footer{display:flex;align-items:baseline;gap:12px;font-size:22px;line-height:1.6;padding:18px 26px;background:var(--accent-tint);border-radius:14px}
+.canvas .recall footer{background:transparent;border-top:2px dashed var(--accent);border-radius:0}

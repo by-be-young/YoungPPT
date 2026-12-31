@@ -2,13 +2,13 @@
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">易错点（一）——时延、定理与链路</h1>
   <div class="cards six">
-    <article data-step="2" data-anim="flip"><span>01</span><h2>时延与利用率</h2><p>发送 L÷R、传播 D÷v 别混；流水线是 (n+k−1)T；利用率 = Ts÷(Ts+RTT)，[[窗口至少等于时延带宽积]]</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>两个定理取小</h2><p>奈氏 2W log₂V、香农 W log₂(1+S/N) 同时给时，实际上限取较小值</p></article>
-    <article data-step="4" data-anim="flip"><span>03</span><h2>CRC 余数补零</h2><p>**余数不足 r 位要在前面（高位）补 0**；接收端用同一除数除，余数为 0 才无错</p></article>
-    <article data-step="5" data-anim="flip"><span>04</span><h2>CSMA/CD 单位</h2><p>统一 bit/Byte、km/s、Gbps；Lmin = R·2τ，τ = 距离 ÷ 传播速度；((反求最大跨距 s = Lmin·v ÷ (2R)))</p></article>
-    <article data-step="6" data-anim="flip"><span>05</span><h2>子网边界</h2><p>借位后主机位剩几位；全 0 全 1 子网能否用按题设；主机位全 1 是广播地址</p></article>
-    <article data-step="7" data-anim="flip"><span>06</span><h2>聚合要对齐</h2><p>聚合块大小必须是 2 的幂且起点对齐；不对齐就按 2 的幂拆成多块</p></article>
+    <article data-step="2" data-anim="flip"><span>01</span><h2>时延与分组交换</h2><p>发送时延 = 数据量÷带宽，传播时延 = 距离÷速度；流水线总时延 = **（分组数 + 链路数 − 1）× 每段发送时延**</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>奈氏与香农取小</h2><p>奈氏 \(2W\log_2 V\)，香农 \(W\log_2(1+S/N)\)；dB 换算 \(S/N=10^{\mathrm{dB}/10}\)，同时给出时取较小值</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>CRC 余数补零</h2><p>生成多项式对应除数，信息位左移 r 位做模 2 除法；余数不足 r 位要在((高位补 0))，余数为 0 表示未检出差错</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>CSMA/CD</h2><p>争用期 \(2\tau\)，最短帧长 \(L_{\min}=R\cdot 2\tau\)，反求最大距离 \(s=\dfrac{L_{\min}v}{2R}\)；注意 bit/Byte、km/s、Gbps 换算</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>子网与广播地址</h2><p>网络地址 = IP 与掩码按位与；广播地址 = 主机位全 1；可用主机 \(2^h-2\)；全 0/全 1 子网按题设</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>路由聚合</h2><p>找最长公共前缀，块大小须为 2 的幂且((起始地址对齐))；不对齐时按 2 的幂拆成若干对齐块再聚合</p></article>
   </div>
-  <p class="foot" data-step="8" data-anim="spotlight">一句话：先统一单位，再套公式；算完用另一种方法反算一遍，大半丢分点都能躲开。</p>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/delay-band.svg" alt="发送时延与传播时延的公式对比"><figcaption>发送时延 = 帧长 ÷ 速率，传播时延 = 距离 ÷ 介质速率；先统一单位再代入</figcaption></figure>
+  <p class="foot" data-step="8" data-anim="spotlight">先把单位写在数字旁。算完后反推原条件，例如用最短帧长除以速率，看看是否刚好覆盖一个争用期。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/delay-band.svg" alt="发送时延与传播时延的计时区间"><figcaption>指着图说出最后一位何时发完、何时到达，再判断提速影响哪段时间。</figcaption></figure>
 </section>

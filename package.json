@@ -10,7 +10,8 @@
     "preview": "vite preview",
     "test": "playwright test",
     "new": "node scripts/content.js new",
-    "page": "node scripts/content.js page"
+    "page": "node scripts/content.js page",
+    "outline": "node scripts/outline.js"
   },
   "dependencies": {
     "@lucide/vue": "^1.94.0",

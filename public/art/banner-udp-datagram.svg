@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif">
+<rect x="0" y="0" width="800" height="170" rx="14" fill="#fbf9f3"/>
+<text x="24" y="28" font-size="16" font-weight="800" fill="#2c3835">UDP 首部 8 B 与面向报文：保留应用报文边界</text>
+<rect x="24" y="46" width="176" height="46" rx="8" fill="#e2e9f0" stroke="#617b94" stroke-width="1.3"/>
+<text x="112" y="74" text-anchor="middle" font-size="13.5" font-weight="800" fill="#40566b">源端口 16 位</text>
+<rect x="216" y="46" width="176" height="46" rx="8" fill="#e1ebe5" stroke="#5c7f70" stroke-width="1.3"/>
+<text x="304" y="74" text-anchor="middle" font-size="13.5" font-weight="800" fill="#3d594d">目的端口 16 位</text>
+<rect x="408" y="46" width="176" height="46" rx="8" fill="#f1e9d9" stroke="#a5884f" stroke-width="1.3"/>
+<text x="496" y="74" text-anchor="middle" font-size="13.5" font-weight="800" fill="#755f37">长度 16 位</text>
+<rect x="600" y="46" width="176" height="46" rx="8" fill="#f3e2e4" stroke="#a8616b" stroke-width="1.3"/>
+<text x="688" y="74" text-anchor="middle" font-size="13.5" font-weight="800" fill="#77414a">校验和 16 位</text>
+<rect x="24" y="110" width="360" height="40" rx="9" fill="#fff" stroke="#617b94" stroke-width="1.5"/>
+<text x="204" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#40566b">应用报文 A：一个报文对应一个用户数据报</text>
+<rect x="416" y="110" width="360" height="40" rx="9" fill="#fff" stroke="#5c7f70" stroke-width="1.5"/>
+<text x="596" y="136" text-anchor="middle" font-size="13" font-weight="700" fill="#3d594d">应用报文 B：不合并、不拆分，保留边界</text>
+</svg>

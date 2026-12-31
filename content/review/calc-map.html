@@ -4,11 +4,10 @@
   <div class="tree">
     <strong data-step="1" data-anim="zoom">计算题主线</strong>
     <div>
-      <p data-step="2" data-anim="right">时延、流水线与利用率 · 发送 L÷R、传播 D÷v，流水线 (n+k−1)T，最短帧 R·2τ，[[利用率 Ts÷(Ts+RTT)]]</p>
-      <p data-step="3" data-anim="right">两个定理取小 · 奈氏 2W log₂V，香农 W log₂(1 + S/N)</p>
-      <p data-step="4" data-anim="right">子网与路由 · 掩码按位与、2ʰ − 2（再扣网关）、最长前缀匹配、**聚合要对齐**</p>
-      <p data-step="5" data-anim="right">TCP 窗口 · 确认号按字节累加、窗口取 min，((超时后 ssthresh 减半且不小于 2))</p>
+      <p data-step="2" data-anim="right">时延与速率 · 发送 L/R，传播 D/v，流水线 (n+k−1)T。奈氏与香农==取小值==，QAM 每码元 \(\log_2 M\) bit</p>
+      <p data-step="3" data-anim="right">链路与可靠传输 · CRC 余数__高位补 0__；CSMA/CD 最短帧长 \(R\cdot 2\tau\)；GBN \(W_T\le 2^n-1\)，SR \(W_T+W_R\le 2^n\)</p>
+      <p data-step="4" data-anim="right">子网、聚合与 NAT · 网络地址 = IP AND 掩码；可用主机 \(2^h-2\)；最长前缀匹配、聚合须对齐；NAPT 改写 IP、端口与校验和</p>
+      <p data-step="5" data-anim="right">TCP 窗口与序号 · 确认号按字节累加；发送窗口 = min(cwnd, rwnd)；超时后门限取原 cwnd 一半且不小于 2 MSS，cwnd 回到 1 MSS</p>
     </div>
   </div>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/cidr-match.svg" alt="最长前缀匹配错例：40.66 走默认路由"><figcaption>最长前缀匹配示例：40.66 不在 40.0/26 的 0～63 内，只能匹配默认路由 R4</figcaption></figure>
 </section>
