@@ -1,13 +1,7 @@
 import {ref,watch,computed} from 'vue'
+import {ink} from './markup.js'
 const manifests=import.meta.glob('../content/*/deck.json',{eager:true,import:'default'})
 const files=import.meta.glob('../content/*/*.html',{eager:true,query:'?raw',import:'default'})
-const ink=html=>html.replace(/>([^<]+)</g,(match,text)=>'>'+text
-  .replace(/==((?:(?!==).)+?)==/g,'<span class="ink-hl">$1</span>')
-  .replace(/__((?:(?!__).)+?)__/g,'<span class="ink-ul">$1</span>')
-  .replace(/\(\(((?:(?!\)\)).)+?)\)\)/g,'<span class="ink-ring">$1</span>')
-  .replace(/\[\[((?:(?!\]\]).)+?)\]\]/g,'<span class="ink-box">$1</span>')
-  .replace(/\*\*((?:(?!\*\*).)+?)\*\*/g,'<span class="ink-dot">$1</span>')
-  +'<')
 export const decks=Object.entries(manifests).map(([path,d])=>{
   const id=path.split('/')[2]
   const pages=d.pages.map(p=>{

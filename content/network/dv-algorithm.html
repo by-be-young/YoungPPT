@@ -2,7 +2,7 @@
   <small data-step="1" data-anim="fade">行动步骤 / PROCESS</small>
   <h1 data-step="1" data-anim="title">距离向量算法——RIP 路由表更新步骤</h1>
   <div class="flow">
-    <b data-step="1" data-anim="flip">修改报文表项</b> <b data-step="2" data-anim="flip">新表项直接加</b> <b data-step="3" data-anim="flip">按下一跳更新</b> <b data-step="4" data-anim="flip">超时置不可达</b>
+    <b data-step="1" data-anim="flip">读取邻居通告</b> <b data-step="2" data-anim="flip">加本段代价</b> <b data-step="3" data-anim="flip">比较原表项</b> <b data-step="4" data-anim="flip">更新或保留</b>
   </div>
-  <p data-step="5" data-anim="spotlight">对邻居 X 的报文：先把每项距离 +1、下一跳改为 X；再逐项比较——原表没有就加入；原有且下一跳为 X 就替换；下一跳不是 X 只在__新距离更短__时更新；180 s 未收到则((距离置 16))。</p>
+  <p data-step="5" data-anim="spotlight">新可达项加入。同一下一跳的更新即使==变差==也要采纳。不同下一跳按本题约定只在[[更短]]时替换。</p>
 </section>

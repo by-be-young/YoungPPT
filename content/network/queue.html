@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">拥塞控制——排队与丢包</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/nw-queue.svg" alt="两路输入每秒共十个分组，出口每秒发送八个，队列净增两个"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>两个入口每秒分别送来 6 个和 4 个等长分组。</span></li>
+    <li data-step="4" data-anim="right"><span>出口每秒只能发出 8 个。持续满载时，队列每秒==净增 2 个==。</span></li>
+    <li data-step="5" data-anim="right"><span>缓冲区只能暂存积压。队列满后继续到达的分组可能被((丢弃))。</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>即使接收主机处理得过来，中间链路也可能过载。增大缓存只会推迟溢出，无法提高出口速率。</aside>
+</section>

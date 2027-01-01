@@ -21,7 +21,7 @@ Vue 3 与 Vite 构建的中文学习文稿库。演示内容是静态 HTML，所
 
 ## 教学设计
 
-先读 [教学设计与示例页表](docs/teaching.md)。按先修关系排序，可选问题探究、回忆核对或其他母版。用 deck.json 的 teaching 设置分组、停留与图文顺序，运行 `npm run outline -- template-guide` 查看编排。
+先读 [教学设计与示例页表](docs/teaching.md)。按先修关系排序，可选问题探究、回忆核对或其他母版。用 deck.json 的 teaching 设置分组、停留、图文顺序与[临时图形](docs/templates.md#跨母版临时图形)，运行 `npm run outline -- template-guide` 查看编排。
 
 ## 开发和创作
 

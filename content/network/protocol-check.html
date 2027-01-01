@@ -1,0 +1,9 @@
+<section class="recall">
+  <small data-step="1" data-anim="fade">回忆核对 / RECALL</small>
+  <h1 data-step="1" data-anim="title">路由协议——封装字段识别</h1>
+  <div class="reasoning">
+    <article data-step="1" data-anim="left"><b>独立回忆</b><p>报文甲的 IP 协议号为 89，乙发往 UDP 520，丙建立到 TCP 179 的连接。各对应哪个路由协议？</p></article>
+    <article data-step="2" data-anim="spotlight"><b>核对判据</b><p>甲是 OSPF，直接由 IP 承载。乙是 RIP，丙是 BGP。==89== 写在 IP 首部，另两个数是[[传输层端口]]。</p></article>
+  </div>
+  <footer data-step="3" data-anim="note"><b>再试一次</b><span>只知道 IP 协议号是 6 时，只能判定承载 TCP。还需要端口或报文内容来识别 BGP。</span></footer>
+</section>

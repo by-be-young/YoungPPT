@@ -1,6 +1,7 @@
 <script setup>
 import {ref,onMounted,onUnmounted,watch,watchPostEffect} from 'vue'
 import renderMathInElement from 'katex/contrib/auto-render'
+import {prepareCues,showCue} from './cues.js'
 import {timeline} from './teaching.js'
 import {toneStyle} from './palette.js'
 import {loadSvg,parseSvg,decorateSvg,measureSvgSteps,rememberSvgSteps} from './svg-flow.js'
@@ -35,6 +36,7 @@ watchPostEffect(()=>{
   // 读取 html 以在 v-html 替换节点后重新渲染公式
   const html=props.page.html
   if(html)renderMath()
+  if(canvas.value)prepareCues(canvas.value,props.page.teaching?.cues)
 })
 
 /** 每页最多一个图解。复用阅读器的时间线，回退也按同一位置隐藏。 */
@@ -43,6 +45,7 @@ function applyStages(){
   const current=props.animated?Number(props.step)||1:Infinity
   const box=canvas.value.querySelector('.svg-box[data-svg-src]')
   const plan=timeline(props.page,Number(box?.dataset.svgSteps)||0)
+  const cue=props.page.teaching?.cues?.find(c=>plan.text.get(c.at)===current)
   canvas.value.querySelectorAll('[data-step]:not(.page-art)').forEach(el=>{
     el.classList.toggle('pending',plan.text.get(Number(el.dataset.step))>current)
   })
@@ -50,6 +53,7 @@ function applyStages(){
   box?.querySelectorAll('.svg-part').forEach(part=>{
     part.classList.toggle('svg-pending',plan.svg[Number(part.dataset.svgStep)-1]>current)
   })
+  showCue(canvas.value,cue)
 }
 watchPostEffect(()=>{
   props.page.html

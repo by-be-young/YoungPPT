@@ -156,3 +156,30 @@
 | art/banner-tcp-cache.svg | TCP 发送缓存、接收缓存与全双工字节流 | 王道《计算机网络》第 5 章；已发未确认保留至确认，失序数据先缓存 |
 | art/tcp-header.svg | TCP 报文段首部 20～60 B 字段布局与六个标志位 | 王道《计算机网络》第 5 章；数据偏移以 4 B 为单位，校验和加 12 B 伪首部 |
 | art/banner-tcp-retransmit.svg | TCP 累计确认、失序缓存与 3 个重复 ACK 触发快重传 | 王道《计算机网络》第 5 章；失序报文回重复确认，缺口补齐后确认号前移 |
+
+## 网络层推演图
+
+| 文件 | 内容 | 绘制依据 |
+| --- | --- | --- |
+| art/nw-sdn.svg | SDN 接口与规则下发 | RFC 7426，项目原创，随仓库公开 |
+| art/nw-queue.svg | 两个入口竞争一个出口 | 等长分组的队列守恒，项目原创，随仓库公开 |
+| art/nw-vlsm.svg | 192.0.2.0/24 的变长分配 | CIDR 块长与边界验算，项目原创，随仓库公开 |
+| art/nw-spf.svg | 以 A 为根的最短路径树 | Dijkstra 算法手算示例，项目原创，随仓库公开 |
+| art/nw-frac.svg | MTU 为 623 B 的分片验算 | RFC 791，项目原创，随仓库公开 |
+| art/nw-mask.svg | 等长子网划分的位数 | RFC 4632，项目原创，随仓库公开 |
+| art/nw-ipv6.svg | IPv6 地址补零 | RFC 5952，项目原创，随仓库公开 |
+| art/nw-dv.svg | 经不同邻居到达同一结点 | 距离向量逐分量取最小，项目原创，随仓库公开 |
+| art/nw-dhcp.svg | 首次获取地址的报文方向 | RFC 2131，项目原创，随仓库公开 |
+| art/nw-ospf.svg | 区域内的最短路径计算 | RFC 2328，项目原创，随仓库公开 |
+| art/nw-cast.svg | 组播分支复制 | RFC 1112，项目原创，随仓库公开 |
+| art/nw-mac.svg | 不同组播 IP 映射到同一 MAC | RFC 1112，项目原创，随仓库公开 |
+| art/nw-joint.svg | 出口帧字段核对 | RFC 1812 与 RFC 826，项目原创，随仓库公开 |
+| art/nw-bgp.svg | BGP 环路检查与选路 | RFC 4271，项目原创，随仓库公开 |
+| art/nw-ttl.svg | TTL 在第二跳耗尽 | RFC 1812，项目原创，随仓库公开 |
+| art/nw-check.svg | 链路代价改变后的重算 | Dijkstra 手算，项目原创，随仓库公开 |
+| art/nw-scope.svg | 域间与域内选路 | RFC 4271，项目原创，随仓库公开 |
+| art/nw-len.svg | IPv4 字段量纲 | RFC 791，项目原创，随仓库公开 |
+| art/nw-rip.svg | 原下一跳通告失效 | RFC 2453，项目原创，随仓库公开 |
+| art/nw-lpm.svg | 跨越前缀边界的两个目的地址 | RFC 4632，项目原创，随仓库公开 |
+| art/nw-pri.svg | 三段私有地址的范围 | RFC 1918，项目原创，随仓库公开 |
+| art/nw-sub.svg | 直接广播的跨字节计算 | RFC 1812，项目原创，随仓库公开 |

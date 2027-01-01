@@ -681,3 +681,32 @@
 .canvas .reasoning li b{justify-self:start;padding:4px 0;border-bottom:4px solid var(--accent-soft);font-size:20px;color:var(--accent-deep)}
 .canvas :is(.inquiry,.recall) footer{display:flex;align-items:baseline;gap:12px;font-size:22px;line-height:1.6;padding:18px 26px;background:var(--accent-tint);border-radius:14px}
 .canvas .recall footer{background:transparent;border-top:2px dashed var(--accent);border-radius:0}
+
+/* 单步提示。正文标记保留原始排版，浮层不参与手写和点击。 */
+.canvas section span.cue-anchor{white-space:nowrap}
+.canvas .cue{position:absolute;inset:0;pointer-events:none;z-index:3}
+.canvas .cue-note{
+  position:absolute;right:76px;top:32px;padding:5px 18px;
+  background:var(--accent-soft);color:var(--accent-deep);border-radius:12px 2px;
+  font-size:20px;font-weight:700;letter-spacing:.5px;box-shadow:0 3px 0 var(--accent);
+}
+.canvas [data-cue]{position:relative}
+.canvas [data-cue]::after{
+  content:"";position:absolute;inset:-3px -6px;pointer-events:none;
+  border:3px solid var(--m-rose);border-radius:54% 46% 50% 49% / 58% 49% 51% 42%;
+  transform:rotate(-3deg);animation:cue-draw .45s .32s ease-out both;
+}
+.canvas [data-cue="underline"]::after{
+  inset:auto -2px -4px;height:4px;background:var(--m-rose);border:none;transform:rotate(-1deg);
+}
+.canvas .cue-dot{
+  position:absolute;left:var(--x);top:var(--y);width:14px;height:14px;margin:-7px;
+  border:2px solid var(--paper);border-radius:50%;background:var(--m-rose);
+  box-shadow:0 0 0 5px color-mix(in srgb,var(--m-rose) 20%,transparent);
+  animation:cue-travel .72s .36s cubic-bezier(.4,0,.2,1) both;
+}
+@keyframes cue-draw{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes cue-travel{from{transform:translate(var(--dx),var(--dy))}to{transform:translate(0,0)}}
+@media (prefers-reduced-motion:reduce){
+  .canvas [data-cue]::after,.canvas .cue-dot{animation:none}
+}

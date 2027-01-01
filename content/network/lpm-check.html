@@ -1,0 +1,11 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">最长前缀匹配——边界地址</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>转发表有 10.0.0.0/8 → A、10.1.2.0/26 → B 和默认项 → C。目的为 10.1.2.62、10.1.2.65 时各走哪条？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>先列出较小地址块的范围。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>/26 只覆盖末字节 ==0～63==。两者都命中 /8 和默认项，只有 .62 还命中 /26。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>.62 走 [[B]]，.65 走 [[A]]。后者仍有明确的 /8 出口。</span></li>
+  </ol>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-lpm.svg" alt="同一组候选前缀下，.65 只命中 /8 与默认路由。"><figcaption>同一组候选前缀下，.65 只命中 /8 与默认路由。</figcaption></figure>
+</section>

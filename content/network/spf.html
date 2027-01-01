@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">链路状态算法——最短路径树</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/nw-spf.svg" alt="无向图中从 A 经 B 和 C 到 D 的代价为五"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>从 A 出发。B 暂为 2，C 暂为 6。先确定距离最小的 ==B==。</span></li>
+    <li data-step="4" data-anim="right"><span>经 B 更新 C 为 2+1=3，D 为 2+7=9。接着确定 ==C==。</span></li>
+    <li data-step="5" data-anim="right"><span>经 C 到 D 只需 3+2=5。把 D 的前驱从 B 改为 [[C 点]]。</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>每轮只确定一个最近的未定结点，再用它试着缩短邻居的距离。这一步叫松弛。沿前驱反查得到 A → B → C → D。</aside>
+</section>

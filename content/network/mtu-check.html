@@ -1,0 +1,9 @@
+<section class="recall">
+  <small data-step="1" data-anim="fade">回忆核对 / RECALL</small>
+  <h1 data-step="1" data-anim="title">IP 分片——版本与禁止分片位</h1>
+  <div class="reasoning">
+    <article data-step="1" data-anim="left"><b>独立回忆</b><p>1600 B 分组遇到 MTU 1500 B 的路由器。IPv4 的 DF 为 0 或 1 时各怎么处理？换成 IPv6 呢？</p></article>
+    <article data-step="2" data-anim="spotlight"><b>核对判据</b><p>IPv4 在 DF=0 时可分片，DF=1 时丢弃并按条件报告。IPv6 中间路由器==不分片==，返回[[分组过大]]。</p></article>
+  </div>
+  <footer data-step="3" data-anim="note"><b>再试一次</b><span>若恰好 1500 B，三种情形都无需因 MTU 而分片。</span></footer>
+</section>

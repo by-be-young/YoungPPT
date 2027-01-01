@@ -1,0 +1,11 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">跨网转发——前缀、帧与跳数</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>R 收到目的 10.1.2.3、TTL=3 的 IPv4 报文。/8 路由 10.0.0.0 经 R1，/16 路由 10.1.0.0 经 R2，MAC 分别为 M1、M2。无 NAT，写出出口字段。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>依次写出匹配前缀、帧目的、IP 目的和剩余跳数。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>两项都匹配，==/16== 更具体。R2 是本链路下一跳，TTL 减一，更新首部检验和。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>帧目的 [[M2]]，IP 目的仍是 10.1.2.3，TTL 为 2。若原 TTL 为 1，R 就不能转发。</span></li>
+  </ol>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-joint.svg" alt="前缀决定下一跳，下一跳决定帧地址，原目的 IP 保持不变。"><figcaption>前缀决定下一跳，下一跳决定帧地址，原目的 IP 保持不变。</figcaption></figure>
+</section>

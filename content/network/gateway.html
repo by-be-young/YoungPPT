@@ -1,0 +1,9 @@
+<section class="recall">
+  <small data-step="1" data-anim="fade">回忆核对 / RECALL</small>
+  <h1 data-step="1" data-anim="title">跨网交付——首帧的接收者</h1>
+  <div class="reasoning">
+    <article data-step="1" data-anim="left"><b>独立回忆</b><p>主机 192.0.2.70/26 访问 192.0.2.140。只配置了直连和默认路由，网关为 .65。第一帧交给谁？</p></article>
+    <article data-step="2" data-anim="spotlight"><b>核对判据</b><p>主机在 .64～.127，目标在 .128～.191。帧交给==网关 .65==，目的 IP 仍是 [[.140]]。</p></article>
+  </div>
+  <footer data-step="3" data-anim="note"><b>再试一次</b><span>改为访问 .90 时，它和 .70 同属 .64/26，直接交给 .90。</span></footer>
+</section>

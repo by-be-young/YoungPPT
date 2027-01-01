@@ -228,6 +228,14 @@
       "file": "example.html",
       "title": "例题精讲页",
       "type": "example",
+      "teaching": {
+        "cues": [
+          {"at":1,"kind":"ring","target":"已知量","text":"先找题目给出的量"},
+          {"at":2,"kind":"underline","target":"目标单位"},
+          {"at":3,"kind":"move","from":"已知量","target":"代入","text":"对照原始数据"},
+          {"at":4,"kind":"note","text":"换一种方法验算"}
+        ]
+      },
       "tone": "teal"
     },
     {

@@ -1,15 +1,12 @@
-<section class="mind six">
+<section class="mind">
   <small data-step="1" data-anim="fade">思维导图 / MAP</small>
   <h1 data-step="1" data-anim="title">路由协议比较——考点梳理</h1>
   <div class="tree">
-    <strong data-step="1" data-anim="zoom">协议比较</strong>
+    <strong data-step="1" data-anim="zoom">协议判别</strong>
     <div>
-      <p data-step="2" data-anim="right">RIP · IGP、距离向量、UDP 520、跳数度量（16 不可达）、适合小型网络</p>
-      <p data-step="3" data-anim="right">OSPF · IGP、链路状态、直接封装 IP（协议号 89）、链路代价、适合大规模网络</p>
-      <p data-step="4" data-anim="right">BGP · EGP、路径向量、TCP 179、AS 路径与策略、用于自治系统之间</p>
-      <p data-step="5" data-anim="right">交换范围 · RIP 与邻居换整表；OSPF 洪泛链路状态；BGP 通告可达性</p>
-      <p data-step="6" data-anim="right">封装对比 · RIP → UDP → IP；OSPF → IP；BGP → TCP → IP</p>
-      <p data-step="7" data-anim="right">易错辨析 · OSPF 不是传输层协议；BGP 不用 UDP；RIP 不知道全网拓扑</p>
+      <p data-step="2" data-anim="right">RIP · 邻居、距离向量、==UDP 520==，距离 16 不可达</p>
+      <p data-step="3" data-anim="right">OSPF · 区域拓扑、链路代价、==IP 协议号 89==</p>
+      <p data-step="4" data-anim="right">BGP · 自治系统路径、选路策略、==TCP 179==</p>
     </div>
   </div>
 </section>

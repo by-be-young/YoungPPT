@@ -51,3 +51,5 @@
 | 43 | end.html | end | 结束页 | 任务与验收标准 |
 
 校验：`npm run check` 要求每页与模板逐节点一致；`npm test` 逐页检测文字边界、KaTeX 与交互。
+
+例题精讲页示范 teaching.cues。题干圈已知量，分析时强调目标单位，推导时圆点移向代入位置，答案时补充验算提示，易错点出现时清除。共享配置见 templates/cues.json。

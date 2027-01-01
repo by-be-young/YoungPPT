@@ -1,0 +1,11 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">变长子网掩码——按需分配</h1>
+  <figure data-step="2" data-anim="zoom"><img src="art/nw-vlsm.svg" alt="一个 /24 按容量分为 /25、/26 和两个 /27"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>192.0.2.0/24 中，100 台需 ==/25==，分配 .0～.127。</span></li>
+    <li data-step="4" data-anim="right"><span>50 台需 /26，从边界 .128 起到 .191，共 64 个地址。</span></li>
+    <li data-step="5" data-anim="right"><span>25 台需 /27，占 .192～.223。余下 [[.224/27]] 留作扩展。</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>变长子网掩码（VLSM）允许每个子网采用不同前缀。从需求最大的开始，每次确认起点能被块长整除。</aside>
+</section>

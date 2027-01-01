@@ -2,6 +2,7 @@ import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import {parseFragment} from 'parse5'
 import {drawableTag} from '../src/svg-flow.js'
+import {ink} from '../src/markup.js'
 
 function elements(node){
   return [node,...(node.childNodes||[]).flatMap(elements)]
@@ -10,13 +11,20 @@ const attr=(el,name)=>el.attrs?.find(a=>a.name===name)?.value
 const record=(obj,keys)=>obj&&typeof obj==='object'&&!Array.isArray(obj)&&Object.keys(obj).every(k=>keys.includes(k))
 
 export function inspectPage(path){
-  const nodes=elements(parseFragment(readFileSync(path,'utf8')))
+  const nodes=elements(parseFragment(ink(readFileSync(path,'utf8'))))
+  const marks=[]
+  for(const node of nodes.filter(n=>attr(n,'class')?.startsWith('ink-'))){
+    let parent=node.parentNode
+    while(parent&&!attr(parent,'data-step'))parent=parent.parentNode
+    if(!parent||attr(parent,'class')==='page-art'||node.childNodes.length!==1)continue
+    marks.push({word:node.childNodes[0].value,group:Number(attr(parent,'data-step'))})
+  }
   const main=nodes.filter(n=>attr(n,'data-step')&&attr(n,'class')!=='page-art')
   const groups=[...new Set(main.map(n=>Number(attr(n,'data-step'))))].sort((a,b)=>a-b)
   const spotlight=main.filter(n=>attr(n,'data-anim')==='spotlight').map(n=>Number(attr(n,'data-step')))
   const fig=nodes.find(n=>n.tagName==='figure')
   const src=nodes.find(n=>n.tagName==='img'&&attr(n,'src')?.endsWith('.svg'))
-  return {groups,spotlight,src:attr(src||{},'src'),figureStep:Number(attr(fig||{},'data-step')),art:attr(fig||{},'class')==='page-art'}
+  return {groups,marks,spotlight,src:attr(src||{},'src'),figureStep:Number(attr(fig||{},'data-step')),art:attr(fig||{},'class')==='page-art'}
 }
 
 export function svgNodes(src){
@@ -30,7 +38,7 @@ export function checkPlan(page,info,previous){
   const {type,teaching:t}=page
   const ok=(v,msg)=>assert(v,page.file+' '+msg)
   if(t===undefined&&type!=='recall')return
-  ok(record(t,['needs','revisit','beats','svg']),'teaching 仅接受 needs、revisit、beats、svg')
+  ok(record(t,['needs','revisit','beats','svg','cues']),'teaching 仅接受 needs、revisit、beats、svg、cues')
   for(const key of ['needs','revisit']){
     const refs=t[key]===undefined?[]:t[key]
     ok(Array.isArray(refs)&&new Set(refs).size===refs.length,key+' 应为不重复的文件名数组')
@@ -56,6 +64,25 @@ export function checkPlan(page,info,previous){
   }
   if(type.startsWith('inquiry'))ok(beats[0].show.length===1,'探究问题需要独立的思考时间')
   if(type.startsWith('figure'))ok(groups.filter(g=>g>figureStep).every(g=>at.get(g)>at.get(figureStep)),'先显示图容器，再解释')
+  if(t.cues!==undefined){
+    ok(!['cover','divider','end'].includes(type)&&Array.isArray(t.cues)&&t.cues.length,'cues 应为正文页非空数组')
+    const used=new Set()
+    for(const c of t.cues){
+      ok(record(c,['kind','at','text','target','from'])&&['note','ring','underline','move'].includes(c.kind),'临时图形类型或字段无效')
+      const pos=at.get(c.at)
+      ok(pos!==undefined&&pos<beats.length-1&&!used.has(pos),'临时提示需要独占一个非末组')
+      used.add(pos)
+      if(c.kind==='note'||c.text!==undefined)
+        ok(typeof c.text==='string'&&c.text.trim()===c.text&&/^[^<>\\$\r\n]{1,18}$/u.test(c.text)&&!/(==|__|\*\*|\[\[|\(\(|\{\{)/.test(c.text),'临时短注须为 1–18 字纯文本')
+      ok((c.kind==='move')===('from' in c)&&(c.kind!=='note')===('target' in c),'检查临时图形的起点和终点')
+      if(c.kind==='move')ok(c.from!==c.target,'移动起点与终点不能相同')
+      for(const key of ['from','target']){
+        if(!(key in c))continue
+        const word=c[key],hits=info.marks.filter(m=>m.word===word)
+        ok(typeof word==='string'&&word.trim()&&!word.includes('\\')&&hits.length===1&&at.get(hits[0].group)<=pos,'提示须指向已出现且唯一的正文标记 '+word)
+      }
+    }
+  }
   if(t.svg===undefined)return
   const spec=t.svg
   ok(src&&record(spec,['static','steps','after']),'svg 需要图示，且只接受 static、steps、after')

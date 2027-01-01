@@ -1,14 +1,13 @@
-<section class="mind five">
+<section class="mind four">
   <small data-step="1" data-anim="fade">思维导图 / MAP</small>
   <h1 data-step="1" data-anim="title">BGP 协议——考点梳理</h1>
   <div class="tree">
-    <strong data-step="1" data-anim="zoom">BGP</strong>
+    <strong data-step="1" data-anim="zoom">域间路由</strong>
     <div>
-      <p data-step="2" data-anim="right">BGP 定位 · 外部网关协议，AS 之间交换可达性，采用路径向量与策略路由</p>
-      <p data-step="3" data-anim="right">BGP 发言人 · 每个 AS 至少一个，与邻居在 TCP 179 上建立会话</p>
-      <p data-step="4" data-anim="right">路径向量 · 通告完整 AS 序列，用于避免环路与策略选路</p>
-      <p data-step="5" data-anim="right">四种报文 · Open 建邻接、Update 通告、Keepalive 保活、Notification 报错</p>
-      <p data-step="6" data-anim="right">协议特点 · 寻找较好的可达路由而非最佳路由；基于策略，适合 AS 之间</p>
+      <p data-step="2" data-anim="right">会话 · BGP 对等体经 TCP 179 建立连接</p>
+      <p data-step="3" data-anim="right">通告 · UPDATE 携带前缀及路径属性，也能撤销路由</p>
+      <p data-step="4" data-anim="right">防环 · 普通域间通告添加==本 AS 号==，收到含自身的路径时排除</p>
+      <p data-step="5" data-anim="right">策略 · 先检查可接受性，再按==本地偏好==等条件选路</p>
     </div>
   </div>
 </section>

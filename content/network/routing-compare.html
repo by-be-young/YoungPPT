@@ -6,7 +6,7 @@
     <tbody>
       <tr data-step="2" data-anim="wipe"><th scope="row">协议类型</th><td>内部网关协议</td><td>内部网关协议</td><td>外部网关协议</td></tr>
       <tr data-step="3" data-anim="wipe"><th scope="row">算法与度量</th><td>距离向量；跳数（最大 15）</td><td>链路状态；链路代价</td><td>路径向量；AS 序列与策略</td></tr>
-      <tr data-step="4" data-anim="wipe"><th scope="row">交换方式</th><td>与邻居交换整张路由表，30 s 一次</td><td>向全网洪泛链路状态，变化时更新</td><td>与邻站交换可达性，变化时增量更新</td></tr>
+      <tr data-step="4" data-anim="wipe"><th scope="row">交换方式</th><td>与邻居交换整张路由表，30 s 一次</td><td>区域内洪泛，变化时更新</td><td>与邻站交换可达性，变化时增量更新</td></tr>
       <tr data-step="5" data-anim="wipe"><th scope="row">传输封装</th><td>UDP，端口 520</td><td>直接封装在 IP，协议号 89</td><td>TCP，端口 179</td></tr>
     </tbody>
   </table>

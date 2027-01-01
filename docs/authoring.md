@@ -40,9 +40,22 @@ npm run outline -- study-time
 | date | 最近一次实际更新日，`YYYY-MM-DD` |
 | accent | 固定 `#416c5c`，禁止 `dark` 主题 |
 | pages | 数组，每项含 `type`、`file`、`title`、`tone`。首尾固定 `cover`、`end`，至少一页正文；`title` 是 20 字内正式学科名词性短语，且与页内标题字段一致 |
-| pages[].teaching | 可选。先修 needs、回访 revisit、分组与时长 beats、图解顺序 svg。格式与验收见 [教学设计](teaching.md) |
+| pages[].teaching | 可选。先修 needs、回访 revisit、分组与时长 beats、图解顺序 svg、临时图形 cues。格式与验收见 [教学设计](teaching.md) |
 | featured、image | 可选。精选顺序为正整数，`image` 固定 `art/hills.webp` |
 | edition | 可选。只有整份换题时才指定新的英文短名，以隔离旧阅读进度与笔迹 |
+
+插页时可用 `npm run page -- study-time example units "时间分配——单位换算" teal --cues templates/cues.json` 导入例题提示数组，或在 deck.json 按 [母版契约](templates.md#跨母版临时图形) 逐项填写。导入命令不会自动填写 HTML。写完题干和推导后，逐个替换示例锚词。
+
+例如，题干含 `==总时长==`，分析中含 `==可用时间==`，可在当前页 teaching 对象中写入以下字段。第 1 组圈出条件，第 2 组把读者视线引到推导起点，进入第 3 组时清除。预览时运行 `npm run outline -- study-time units.html`，再检查点击、自动、上一步、关动画与连续阅读。
+
+```json
+{
+  "cues": [
+    {"at": 1, "kind": "ring", "target": "总时长", "text": "核对时间单位"},
+    {"at": 2, "kind": "move", "from": "总时长", "target": "可用时间"}
+  ]
+}
+```
 
 模板中的 `{{字段}}` 按顺序整体替换，填写规则：
 

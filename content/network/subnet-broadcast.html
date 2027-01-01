@@ -1,11 +1,12 @@
 <section class="example">
   <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
   <h1 data-step="1" data-anim="title">子网广播——直接广播地址的求法</h1>
-  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>某主机的 IP 地址为 180.80.77.55，子网掩码为 255.255.252.0。若该主机向其所在子网发送广播分组，则目的地址可以是（ ） A. 180.80.76.0　B. 180.80.76.255　C. 180.80.77.255　D. 180.80.79.255</span></p>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>主机 180.80.77.55 的掩码是 255.255.252.0。求所在子网的直接广播地址。</span></p>
   <ol>
-    <li data-step="2" data-anim="left"><strong>分析</strong><span>广播地址 = 网络地址 + 主机位全 1；252 = 1111 1100，第三字节 77 与 252 相与得网络地址。</span></li>
-    <li data-step="3" data-anim="left"><strong>推导</strong><span>77 = 0100 1101，252 = 1111 1100 → 相与得 0100 1100 = 76，网络地址 180.80.76.0/22；主机位 10 位全 1，第三字节取 76 + 3 = 79，第四字节 255。</span></li>
-    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>直接广播地址为 [[180.80.79.255]]，选 ((D))。</span></li>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>第三字节 252 有六位 1，留下 ==10 位主机号==，横跨两个字节。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>第三字节按 4 分块。77 落在 76～79 内，主机位置 1 后取 79，末字节取 255。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>网络地址是 180.80.76.0/22，直接广播地址是 [[180.80.79.255]]。</span></li>
   </ol>
-  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>76～79 四个第三字节值共用同一 /22 网络；180.80.77.55 落在其中，主机位置 1 后第三字节为 79，不是 76 或 77。</span></footer>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>反查下一块从 180.80.80.0 开始，减去一个地址正好是本块广播地址。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-sub.svg" alt="第三字节的低两位和整个末字节都属于主机号。"><figcaption>第三字节的低两位和整个末字节都属于主机号。</figcaption></figure>
 </section>

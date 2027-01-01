@@ -8,10 +8,14 @@
     "考研",
     "IPv4",
     "CIDR",
-    "路由协议"
+    "路由协议",
+    "SDN",
+    "IPv6",
+    "2027",
+    "最短路径"
   ],
-  "date": "2026-12-28",
-  "description": "按 408 考研考纲整理网络层：从网络层功能、IPv4 数据报与地址、子网划分与 CIDR，到 ARP、DHCP、ICMP、IPv6、路由算法与 RIP/OSPF/BGP、组播、移动 IP 与路由器设备，配手绘图解、圈点勾画与随堂例题。",
+  "date": "2027-01-01",
+  "description": "面向 2027 考研 408，从跨网换帧推到出口选择。沿图辨认 SDN 控制与转发，手算分片、VLSM 与最短路径，结合协议更新和移动交付练习查表。",
   "accent": "#416c5c",
   "pages": [
     {
@@ -22,855 +26,3386 @@
     },
     {
       "file": "concept.html",
-      "title": "网络层——源主机到目的主机的分组交付",
+      "title": "网络层——跨网访问的地址变化",
       "type": "concept",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "map.html",
-      "title": "网络层知识地图",
+      "title": "网络层——跨网交付的知识结构",
       "type": "map6",
-      "tone": "sage"
+      "tone": "clay",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5],"ms":3300},
+          {"show":[6],"ms":3300},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-01.html",
       "title": "功能与数据报",
       "type": "divider",
-      "tone": "blue"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-01.html",
       "title": "功能与数据报：本章思维导图",
       "type": "map4",
-      "tone": "blue"
+      "tone": "rose",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "network-functions.html",
       "title": "网络层功能——路由、互联与拥塞控制",
       "type": "terms3",
-      "tone": "clay"
+      "tone": "olive",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3,4],"ms":6400},
+          {"show":[5],"ms":4200}
+        ]
+      }
+    },
+    {
+      "file": "frame-hop.html",
+      "title": "异构网络互连——逐跳换帧",
+      "type": "inquiry",
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "network-functions.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":9000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "file": "sdn.html",
+      "title": "软件定义网络——控制与转发分离",
+      "type": "figure",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "network-functions.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ],
+        "cues": [
+          {
+            "at": 4,
+            "kind": "ring",
+            "target": "控制平面",
+            "text": "看规则从哪里下发"
+          },
+          {
+            "at": 5,
+            "kind": "move",
+            "target": "数据平面",
+            "from": "控制平面",
+            "text": "沿业务流向核对执行者"
+          }
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "file": "sdn-miss.html",
+      "title": "软件定义网络——流表匹配",
+      "type": "inquiry",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "sdn.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":9000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "file": "queue.html",
+      "title": "拥塞控制——排队与丢包",
+      "type": "figure",
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "frame-hop.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ],
+        "cues": [
+          {
+            "at": 4,
+            "kind": "ring",
+            "target": "净增 2 个",
+            "text": "输入总量减去输出量"
+          }
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "file": "congestion.html",
+      "title": "拥塞控制——预防与反馈",
+      "type": "table",
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "queue.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "protocol-stack.html",
       "title": "网络层协议——TCP/IP 协议栈定位",
       "type": "figure",
-      "tone": "teal"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "network-functions.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "ipv4-header.html",
       "title": "IPv4 首部——固定部分字段布局",
       "type": "figure",
-      "tone": "mauve"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "protocol-stack.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "ipv4-fields-a.html",
       "title": "IPv4 首部字段——版本长度与分片标识",
       "type": "terms6",
-      "tone": "sage"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "ipv4-header.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7],"ms":4200},
+          {"show":[8],"ms":4200}
+        ]
+      }
     },
     {
       "file": "ipv4-fields-b.html",
       "title": "IPv4 首部——片偏移、TTL与地址",
       "type": "terms6",
-      "tone": "ochre"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "ipv4-header.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7],"ms":4200},
+          {"show":[8]}
+        ]
+      }
     },
     {
       "file": "ipv4-units.html",
       "title": "IPv4 首部——长度与片偏移单位",
       "type": "term",
-      "tone": "rose"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "ipv4-fields-a.html",
+          "ipv4-fields-b.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4],"ms":6400}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "fragmentation.html",
       "title": "IP 数据报分片——MTU 与分片字段",
       "type": "figure4",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "ipv4-units.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "fragmentation-example.html",
-      "title": "IP 数据报分片——1420 B 例题",
+      "title": "IPv4 分片——片长与偏移计算",
       "type": "example",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "fragmentation.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5],"ms":6500}
+        ],
+        "cues": [
+          {
+            "at": 1,
+            "kind": "ring",
+            "target": "MTU 为 1420 B",
+            "text": "先辨认链路限制的对象"
+          },
+          {
+            "at": 2,
+            "kind": "move",
+            "target": "1400 B",
+            "from": "MTU 为 1420 B",
+            "text": "每片扣除一次首部"
+          },
+          {
+            "at": 3,
+            "kind": "note",
+            "text": "偏移不累计各片首部"
+          }
+        ]
+      }
     },
     {
       "file": "protocol-numbers.html",
       "title": "IPv4 首部——协议字段常见取值",
       "type": "terms6",
-      "tone": "teal"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "ipv4-fields-b.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7],"ms":4200},
+          {"show":[8],"ms":4200}
+        ]
+      }
+    },
+    {
+      "file": "frag-check.html",
+      "title": "IPv4 分片——非末片对齐",
+      "type": "practice",
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "fragmentation-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500}
+        ],
+        "cues": [
+          {
+            "at": 3,
+            "kind": "move",
+            "target": "600 B",
+            "from": "623 B",
+            "text": "舍去不能对齐的三个字节"
+          }
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "summary-01.html",
       "title": "功能与数据报——考点梳理",
       "type": "map5",
-      "tone": "blue"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5],"ms":3300},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-02.html",
       "title": "IPv4 地址",
       "type": "divider",
-      "tone": "clay"
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-02.html",
       "title": "IPv4 地址：本章思维导图",
       "type": "map4",
-      "tone": "mauve"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "ipv4-address.html",
       "title": "IPv4 地址——网络号与主机号",
       "type": "term",
-      "tone": "sage"
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "classful-address.html",
       "title": "分类 IPv4 地址——A、B、C 三类",
       "type": "table3-4r",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "ipv4-address.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200}
+        ]
+      }
     },
     {
       "file": "classful-de.html",
       "title": "分类 IPv4 地址——D 类与 E 类",
       "type": "terms2",
-      "tone": "ochre"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "classful-address.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3],"ms":6400},
+          {"show":[4],"ms":4200}
+        ]
+      }
     },
     {
       "file": "special-addresses.html",
-      "title": "特殊 IPv4 地址——六种用途与限制",
+      "title": "IPv4 特殊地址——用途与边界",
       "type": "terms6",
-      "tone": "rose"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "ipv4-address.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7],"ms":4200},
+          {"show":[8]}
+        ]
+      }
     },
     {
       "file": "private-address.html",
       "title": "私有 IPv4 地址——三段地址范围",
       "type": "terms3",
-      "tone": "blue"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "ipv4-address.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3,4],"ms":6400},
+          {"show":[5],"ms":4200}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "nat-figure.html",
-      "title": "网络地址转换——私有地址到全球地址",
+      "title": "网络地址转换——NAT 与 NAPT",
       "type": "figure",
-      "tone": "teal"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "private-address.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ],
+        "cues": [
+          {
+            "at": 5,
+            "kind": "move",
+            "target": "目的 IP 与目的端口",
+            "from": "源 IP 与源端口",
+            "text": "把出站与回包方向对调"
+          }
+        ]
+      }
     },
     {
       "file": "nat-example.html",
-      "title": "网络地址转换——NAT 转换表例题",
+      "title": "地址转换——NAPT 映射表",
       "type": "example",
-      "tone": "clay"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "nat-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5],"ms":6500}
+        ]
+      }
     },
     {
       "file": "nat-limit.html",
       "title": "网络地址转换——NAT 的作用与局限",
       "type": "term",
-      "tone": "mauve"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "nat-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "file": "nat-return.html",
+      "title": "地址转换——回包的目的端口",
+      "type": "practice",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "nat-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "summary-02.html",
       "title": "IPv4 地址——考点梳理",
       "type": "map5",
-      "tone": "clay"
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5],"ms":3300},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-03.html",
       "title": "子网划分与 CIDR",
       "type": "divider",
-      "tone": "ochre"
+      "tone": "clay",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-03.html",
       "title": "子网划分与 CIDR：本章思维导图",
       "type": "map4",
-      "tone": "ochre"
+      "tone": "rose",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "subnet-need.html",
       "title": "子网划分——三级 IPv4 地址结构",
       "type": "term",
-      "tone": "rose"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "ipv4-address.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4],"ms":6400}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "subnet-mask.html",
       "title": "子网掩码——按位与求网络地址",
       "type": "figure",
-      "tone": "blue"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "subnet-need.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "subnet-example1.html",
       "title": "子网掩码——同一 IP 配不同掩码",
       "type": "example",
-      "tone": "clay"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "subnet-mask.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5],"ms":6500}
+        ]
+      }
     },
     {
       "file": "subnet-broadcast.html",
       "title": "子网广播——直接广播地址的求法",
       "type": "example",
-      "tone": "sage"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "subnet-mask.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5],"ms":6500}
+        ],
+        "cues": [
+          {
+            "at": 2,
+            "kind": "ring",
+            "target": "10 位主机号",
+            "text": "前两个主机位也要置一"
+          }
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "subnet-count.html",
       "title": "子网划分——子网数与可用主机数",
       "type": "formula3",
-      "tone": "mauve"
-    },
-    {
-      "file": "subnet-forward.html",
-      "title": "分组转发——使用子网时的转发步骤",
-      "type": "steps6",
-      "tone": "teal"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "subnet-need.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7],"ms":4200}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "cidr-term.html",
       "title": "无分类编址 CIDR——网络前缀与地址块",
       "type": "term",
-      "tone": "ochre"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "subnet-mask.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "cidr-block.html",
       "title": "CIDR 地址块——/20 地址块计算",
       "type": "example",
-      "tone": "rose"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "cidr-term.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "cidr-practice.html",
       "title": "CIDR 地址块——/27 主机位计算",
       "type": "practice",
-      "tone": "blue"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "cidr-block.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "file": "vlsm.html",
+      "title": "变长子网掩码——按需分配",
+      "type": "figure",
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "subnet-count.html",
+          "cidr-practice.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ],
+        "cues": [
+          {
+            "at": 3,
+            "kind": "ring",
+            "target": "/25",
+            "text": "先满足最大需求"
+          },
+          {
+            "at": 5,
+            "kind": "underline",
+            "target": ".224/27",
+            "text": "核对余量是否对齐"
+          }
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            2,
+            3,
+            4
+          ]
+        }
+      }
     },
     {
       "file": "route-aggregation.html",
       "title": "路由聚合——CIDR 构成超网",
       "type": "figure",
-      "tone": "sage"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "cidr-term.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "aggregation-example.html",
       "title": "路由聚合——四条 /21 路由的合并计算",
       "type": "example",
-      "tone": "clay"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "route-aggregation.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5],"ms":6500}
+        ]
+      }
     },
     {
       "file": "longest-prefix.html",
       "title": "最长前缀匹配——CIDR 路由选择规则",
       "type": "term",
-      "tone": "mauve"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "cidr-term.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "file": "subnet-forward.html",
+      "title": "分组转发——使用子网时的转发步骤",
+      "type": "steps6",
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "longest-prefix.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "longest-prefix-example.html",
       "title": "最长前缀匹配——下一跳路由选择例题",
       "type": "example",
-      "tone": "ochre"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "subnet-forward.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5],"ms":6500}
+        ],
+        "cues": [
+          {
+            "at": 3,
+            "kind": "underline",
+            "target": "232～235",
+            "text": "先排除没有命中的长前缀"
+          },
+          {
+            "at": 4,
+            "kind": "ring",
+            "target": "/11",
+            "text": "只在命中项里比较长度"
+          }
+        ]
+      }
+    },
+    {
+      "file": "lpm-check.html",
+      "title": "最长前缀匹配——边界地址",
+      "type": "practice",
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "longest-prefix-example.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "summary-03.html",
       "title": "子网划分与 CIDR——考点梳理",
       "type": "map6",
-      "tone": "ochre"
+      "tone": "clay",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5],"ms":3300},
+          {"show":[6],"ms":3300},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-04.html",
       "title": "地址解析与辅助协议",
       "type": "divider",
-      "tone": "sage"
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-04.html",
       "title": "地址解析与辅助协议：本章思维导图",
       "type": "map4",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "gateway.html",
+      "title": "跨网交付——首帧的接收者",
+      "type": "recall",
+      "tone": "blue",
+      "teaching": {
+        "revisit": [
+          "subnet-mask.html",
+          "frame-hop.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":13000},
+          {"show":[2],"ms":6500},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "arp-figure.html",
       "title": "ARP 协议——广播请求与单播应答",
       "type": "figure",
-      "tone": "blue"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "gateway.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "arp-flow.html",
       "title": "ARP 协议——地址解析的四个步骤",
       "type": "flow",
-      "tone": "clay"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "arp-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200}
+        ]
+      }
     },
     {
       "file": "arp-cases.html",
       "title": "ARP 协议——四种典型解析情形",
       "type": "terms",
-      "tone": "sage"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "arp-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "arp-example.html",
       "title": "ARP 解析次数——跨 5 个路由器",
       "type": "example",
-      "tone": "mauve"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "arp-cases.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5]}
+        ],
+        "cues": [
+          {
+            "at": 2,
+            "kind": "ring",
+            "target": "6 段链路",
+            "text": "别漏掉源主机到首跳这一段"
+          }
+        ]
+      }
     },
     {
       "file": "dhcp-term.html",
       "title": "DHCP 协议——动态配置 IP 地址",
       "type": "term",
-      "tone": "ochre"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "ipv4-address.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "dhcp-flow.html",
       "title": "DHCP 协议——获取地址的四步交互",
       "type": "flow",
-      "tone": "teal"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "dhcp-term.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "icmp-figure.html",
       "title": "ICMP 协议——报文格式与封装",
       "type": "figure",
-      "tone": "rose"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "ipv4-fields-b.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "icmp-errors.html",
-      "title": "ICMP 差错报告报文——五种类型",
+      "title": "ICMP 差错——常见类型与历史机制",
       "type": "terms5",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "icmp-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "icmp-no-send.html",
       "title": "ICMP 差错报告——不发送的四种情形",
       "type": "terms",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "icmp-errors.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "icmp-query.html",
       "title": "ICMP 询问报文——四种查询类型",
       "type": "terms",
-      "tone": "sage"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "icmp-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "icmp-app.html",
       "title": "ICMP 应用——PING 与路径跟踪",
       "type": "terms2",
-      "tone": "ochre"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "icmp-errors.html",
+          "icmp-query.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "icmp-error-data.html",
       "title": "ICMP 差错报文——数据字段的内容",
       "type": "term",
-      "tone": "mauve"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "icmp-errors.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "protocol-compare.html",
       "title": "辅助协议——ARP、DHCP、ICMP",
       "type": "table3",
-      "tone": "teal"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "arp-figure.html",
+          "dhcp-term.html",
+          "icmp-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "ttl-check.html",
+      "title": "ICMP 诊断——超时位置",
+      "type": "practice",
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "ipv4-fields-b.html",
+          "icmp-errors.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "summary-04.html",
       "title": "地址解析与辅助协议——考点梳理",
       "type": "map6",
-      "tone": "sage"
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5],"ms":3300},
+          {"show":[6],"ms":3300},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-05.html",
       "title": "IPv6",
       "type": "divider",
-      "tone": "mauve"
+      "tone": "sage",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-05.html",
       "title": "IPv6：本章思维导图",
       "type": "map4",
-      "tone": "olive"
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "ipv6-need.html",
       "title": "IPv6——IPv4 地址耗尽的应对",
       "type": "terms2",
-      "tone": "blue"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "nat-limit.html",
+          "cidr-term.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "ipv6-features.html",
       "title": "IPv6 主要特点——地址、首部与分片",
       "type": "terms6",
-      "tone": "clay"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "ipv6-need.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7],"ms":4200},
+          {"show":[8],"ms":4200}
+        ]
+      }
     },
     {
       "file": "ipv6-header.html",
       "title": "IPv6 首部——40 B 与八个字段",
       "type": "figure4",
-      "tone": "sage"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "ipv6-features.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "ipv6-vs-ipv4.html",
       "title": "IPv6 与 IPv4——首部与机制对比",
       "type": "table-4r",
-      "tone": "mauve"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "ipv4-header.html",
+          "ipv6-header.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "ipv6-address.html",
       "title": "IPv6 地址——冒号十六进制与零压缩",
       "type": "term",
-      "tone": "ochre"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "ipv6-features.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "ipv6-address-example.html",
       "title": "IPv6 地址——零压缩与展开的写法",
       "type": "example",
-      "tone": "rose"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "ipv6-address.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5],"ms":6500}
+        ],
+        "cues": [
+          {
+            "at": 3,
+            "kind": "move",
+            "target": "六组零",
+            "from": "::",
+            "text": "用八减去可见组数"
+          }
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "ipv6-types.html",
       "title": "IPv6 地址类型——单播、多播与任播",
       "type": "terms3",
-      "tone": "teal"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "ipv6-address.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3,4],"ms":6400},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "ipv6-transition.html",
       "title": "IPv6 过渡——双栈协议与隧道技术",
       "type": "terms2",
-      "tone": "blue"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "protocol-numbers.html",
+          "ipv6-features.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "file": "mtu-check.html",
+      "title": "IP 分片——版本与禁止分片位",
+      "type": "recall",
+      "tone": "sage",
+      "teaching": {
+        "revisit": [
+          "fragmentation.html",
+          "ipv6-features.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":13000},
+          {"show":[2],"ms":6500},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "summary-05.html",
       "title": "IPv6——考点梳理",
       "type": "map5",
-      "tone": "mauve"
+      "tone": "sage",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5],"ms":3300},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-06.html",
       "title": "路由算法与层次路由",
       "type": "divider",
-      "tone": "teal"
+      "tone": "rose",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-06.html",
       "title": "路由算法与层次路由：本章思维导图",
       "type": "map4",
-      "tone": "teal"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "routing-goal.html",
       "title": "路由选择——最佳路由与度量",
       "type": "term",
-      "tone": "clay"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "longest-prefix.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "routing-static-dynamic.html",
       "title": "路由算法——静态路由与动态路由",
       "type": "table",
-      "tone": "sage"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "routing-goal.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "routing-dv-ls.html",
       "title": "路由算法——距离向量与链路状态",
       "type": "table-4r",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "routing-static-dynamic.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ],
+        "cues": [
+          {
+            "at": 3,
+            "kind": "note",
+            "text": "先分清传播的是距离还是链路"
+          }
+        ]
+      }
+    },
+    {
+      "file": "spf.html",
+      "title": "链路状态算法——最短路径树",
+      "type": "figure",
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "routing-dv-ls.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ],
+        "cues": [
+          {
+            "at": 4,
+            "kind": "move",
+            "target": "C",
+            "from": "B",
+            "text": "沿权重为一的边更新距离"
+          },
+          {
+            "at": 5,
+            "kind": "note",
+            "text": "反查前驱再写首跳"
+          }
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ],
+          "after": [
+            2,
+            3,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "file": "spf-check.html",
+      "title": "最短路径树——链路代价变化",
+      "type": "practice",
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "spf.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
+    },
+    {
+      "file": "dv-vector-example.html",
+      "title": "距离向量算法——逐目的地更新",
+      "type": "example",
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "routing-dv-ls.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5],"ms":6500}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "as-concept.html",
       "title": "自治系统——内部网关与外部网关",
       "type": "term",
-      "tone": "ochre"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "routing-dv-ls.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4],"ms":6400}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "hier-routing-figure.html",
       "title": "层次路由——自治系统与网关协议",
       "type": "figure",
-      "tone": "rose"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "as-concept.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "routing-table-basic.html",
       "title": "路由表——表项字段与含义",
       "type": "term",
-      "tone": "blue"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "hier-routing-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "summary-06.html",
       "title": "路由算法与层次路由——考点梳理",
       "type": "map5",
-      "tone": "teal"
+      "tone": "rose",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5],"ms":3300},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-07.html",
       "title": "RIP 协议",
       "type": "divider",
-      "tone": "rose"
+      "tone": "olive",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-07.html",
       "title": "RIP 协议：本章思维导图",
       "type": "map4",
-      "tone": "olive"
+      "tone": "rose",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "rip-basics.html",
       "title": "RIP 协议——距离向量路由选择协议",
       "type": "term",
-      "tone": "teal"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "routing-dv-ls.html",
+          "as-concept.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "rip-distance.html",
       "title": "RIP 度量——跳数与不可达距离",
       "type": "term",
-      "tone": "clay"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "rip-basics.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4],"ms":6400}
+        ]
+      }
     },
     {
       "file": "rip-questions.html",
-      "title": "RIP 协议——交换信息的三个问题",
+      "title": "RIP 协议——通告范围与更新周期",
       "type": "terms3",
-      "tone": "sage"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "rip-distance.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3,4],"ms":6400},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "dv-algorithm.html",
       "title": "距离向量算法——RIP 路由表更新步骤",
       "type": "flow",
-      "tone": "mauve"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "rip-questions.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "dv-recall.html",
+      "title": "距离向量——链路代价与跳数",
+      "type": "recall",
+      "tone": "clay",
+      "teaching": {
+        "revisit": [
+          "routing-dv-ls.html",
+          "rip-distance.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":13000},
+          {"show":[2],"ms":6500},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "rip-update-example.html",
       "title": "RIP 路由更新——R6 与 R4 例题",
       "type": "example",
-      "tone": "ochre"
-    },
-    {
-      "file": "dv-vector-example.html",
-      "title": "距离向量算法——C 到各结点的最短路径",
-      "type": "example",
-      "tone": "blue"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "dv-recall.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":16000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500},
+          {"show":[5]}
+        ],
+        "cues": [
+          {
+            "at": 3,
+            "kind": "underline",
+            "target": "原下一跳为 R4",
+            "text": "先判断更新是否来自原下一跳"
+          },
+          {
+            "at": 4,
+            "kind": "note",
+            "text": "同一来源也可能变远"
+          }
+        ]
+      }
     },
     {
       "file": "rip-packet.html",
       "title": "RIP 报文——首部与路由项格式",
       "type": "figure",
-      "tone": "teal"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "rip-questions.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "rip-slow.html",
-      "title": "RIP 慢收敛——坏消息传得慢",
+      "title": "RIP 慢收敛——环路与计数上升",
       "type": "figure",
-      "tone": "rose"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "rip-update-example.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "rip-convergence.html",
       "title": "RIP 协议——慢收敛的抑制措施",
       "type": "term",
-      "tone": "ochre"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "rip-slow.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "file": "rip-fail.html",
+      "title": "RIP 更新——不可达通告",
+      "type": "practice",
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "rip-update-example.html",
+          "rip-convergence.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "summary-07.html",
       "title": "RIP 协议——考点梳理",
-      "type": "map6",
-      "tone": "rose"
+      "type": "map4",
+      "tone": "olive",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-08.html",
       "title": "OSPF 协议",
       "type": "divider",
-      "tone": "olive"
+      "tone": "ochre",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-08.html",
       "title": "OSPF 协议：本章思维导图",
       "type": "map4",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "ospf-basics.html",
       "title": "OSPF 协议——链路状态路由协议",
       "type": "term",
-      "tone": "blue"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "spf.html",
+          "as-concept.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4],"ms":6400}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "ospf-questions.html",
-      "title": "OSPF 协议——交换信息的三个问题",
+      "title": "OSPF 协议——链路状态通告",
       "type": "terms3",
-      "tone": "clay"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "ospf-basics.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3,4],"ms":6400},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "link-state-steps.html",
-      "title": "链路状态算法——OSPF 的六个步骤",
+      "title": "OSPF 协议——邻接同步与路径计算",
       "type": "steps6",
-      "tone": "sage"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "ospf-questions.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "ospf-packet-types.html",
       "title": "OSPF 协议——五种分组类型",
       "type": "terms5",
-      "tone": "mauve"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "link-state-steps.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "ospf-encap.html",
       "title": "OSPF 协议——IP 数据报直接封装",
       "type": "term",
-      "tone": "ochre"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "protocol-numbers.html",
+          "ospf-packet-types.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "ospf-area-figure.html",
       "title": "OSPF 区域——主干区域与区域划分",
       "type": "figure4",
-      "tone": "rose"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "ospf-basics.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7]}
+        ],
+        "cues": [
+          {
+            "at": 4,
+            "kind": "ring",
+            "target": "0.0.0.0",
+            "text": "从区域边界找到主干"
+          }
+        ]
+      }
     },
     {
       "file": "ospf-router-roles.html",
       "title": "OSPF 路由器——四类角色划分",
       "type": "terms",
-      "tone": "teal"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "ospf-area-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200}
+        ]
+      }
     },
     {
       "file": "ospf-other.html",
-      "title": "OSPF 协议——主要特点与适用场景",
-      "type": "terms3",
-      "tone": "blue"
+      "title": "OSPF 收敛——故障后的路径重算",
+      "type": "inquiry",
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "rip-convergence.html",
+          "ospf-area-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":9000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "file": "area-check.html",
+      "title": "OSPF 区域——链路变化的影响",
+      "type": "recall",
+      "tone": "sage",
+      "teaching": {
+        "revisit": [
+          "ospf-basics.html",
+          "ospf-area-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":13000},
+          {"show":[2],"ms":6500},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "summary-08.html",
       "title": "OSPF 协议——考点梳理",
-      "type": "map6",
-      "tone": "olive"
+      "type": "map5",
+      "tone": "ochre",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5],"ms":3300},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-09.html",
       "title": "BGP 协议",
       "type": "divider",
-      "tone": "blue"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-09.html",
       "title": "BGP 协议：本章思维导图",
       "type": "map4",
-      "tone": "sage"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "bgp-basics.html",
-      "title": "BGP 协议——外部网关与路径向量",
+      "title": "BGP 协议——域间可达性",
       "type": "term",
-      "tone": "clay"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "hier-routing-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "bgp-questions.html",
-      "title": "BGP 协议——交换信息的三个问题",
+      "title": "BGP 协议——对等体与增量更新",
       "type": "terms3",
-      "tone": "mauve"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "bgp-basics.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3,4],"ms":6400},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "bgp-speaker-figure.html",
       "title": "BGP 发言人——跨自治系统的路由交换",
       "type": "figure",
-      "tone": "ochre"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "bgp-questions.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "bgp-path.html",
       "title": "BGP 路径向量——AS 路径的通告",
       "type": "term",
-      "tone": "teal"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "bgp-speaker-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4],"ms":6400}
+        ]
+      }
     },
     {
       "file": "bgp-encap.html",
       "title": "BGP 协议——TCP 连接与报文首部",
       "type": "term",
-      "tone": "rose"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "bgp-speaker-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "bgp-messages.html",
-      "title": "BGP 报文——四种报文类型",
+      "title": "BGP 报文——四种基本类型",
       "type": "terms",
-      "tone": "blue"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "bgp-encap.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "bgp-features.html",
-      "title": "BGP 协议——路径向量与策略特点",
-      "type": "terms3",
-      "tone": "mauve"
+      "title": "BGP 策略——本地优先级",
+      "type": "inquiry",
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "bgp-path.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":9000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "file": "bgp-loop.html",
+      "title": "BGP 选路——环路与策略",
+      "type": "practice",
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "bgp-path.html",
+          "bgp-features.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500}
+        ],
+        "cues": [
+          {
+            "at": 3,
+            "kind": "ring",
+            "target": "20",
+            "text": "先排除返回本域的路由"
+          }
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "summary-09.html",
       "title": "BGP 协议——考点梳理",
-      "type": "map5",
-      "tone": "blue"
+      "type": "map4",
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-10.html",
       "title": "路由协议比较",
       "type": "divider",
-      "tone": "clay"
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-10.html",
       "title": "路由协议比较：本章思维导图",
       "type": "map4",
-      "tone": "teal"
+      "tone": "sage",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "protocol-check.html",
+      "title": "路由协议——封装字段识别",
+      "type": "recall",
+      "tone": "rose",
+      "teaching": {
+        "revisit": [
+          "rip-packet.html",
+          "ospf-encap.html",
+          "bgp-encap.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":13000},
+          {"show":[2],"ms":6500},
+          {"show":[3]}
+        ],
+        "cues": [
+          {
+            "at": 2,
+            "kind": "move",
+            "target": "传输层端口",
+            "from": "89",
+            "text": "核对数字所在的首部"
+          }
+        ]
+      }
     },
     {
       "file": "routing-compare.html",
       "title": "路由协议——RIP、OSPF 与 BGP",
       "type": "table3-4r",
-      "tone": "clay"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "protocol-check.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200}
+        ]
+      }
     },
     {
       "file": "routing-encap.html",
-      "title": "路由协议——传输层封装方式对比",
+      "title": "路由协议——报文封装层次",
       "type": "terms3",
-      "tone": "sage"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "routing-compare.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3,4],"ms":6400},
+          {"show":[5],"ms":4200}
+        ]
+      }
     },
     {
       "file": "routing-metric.html",
       "title": "路由协议——度量与交换范围对比",
       "type": "table",
-      "tone": "blue"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "routing-compare.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "routing-exam-points.html",
-      "title": "路由协议——常考判断与易错点",
-      "type": "term",
-      "tone": "ochre"
+      "title": "路由协议——周期报文辨析",
+      "type": "inquiry",
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "routing-encap.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":9000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "summary-10.html",
       "title": "路由协议比较——考点梳理",
-      "type": "map6",
-      "tone": "clay"
+      "type": "map",
+      "tone": "blue",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-11.html",
       "title": "IP 组播",
       "type": "divider",
-      "tone": "ochre"
+      "tone": "clay",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-11.html",
       "title": "IP 组播：本章思维导图",
       "type": "map4",
-      "tone": "ochre"
+      "tone": "rose",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "transmission-modes.html",
       "title": "IP 传输方式——单播、广播与组播",
       "type": "table3",
-      "tone": "rose"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "classful-de.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "multicast-concept.html",
       "title": "IP 组播——一对多的高效传输",
       "type": "term",
-      "tone": "blue"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "transmission-modes.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4],"ms":6400}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "multicast-address.html",
       "title": "IP 组播地址——D 类地址范围",
       "type": "term",
-      "tone": "clay"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "multicast-concept.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "multicast-mac.html",
       "title": "硬件组播——IP 组播到 MAC 映射",
       "type": "figure",
-      "tone": "sage"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "multicast-address.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ],
+        "cues": [
+          {
+            "at": 4,
+            "kind": "underline",
+            "target": "后 23 位",
+            "text": "只保留组标识中的低位"
+          }
+        ]
+      }
+    },
+    {
+      "file": "mac-check.html",
+      "title": "IPv4 组播——地址映射冲突",
+      "type": "practice",
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "multicast-mac.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500}
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "igmp-role.html",
       "title": "IGMP 协议——本地组播成员管理",
       "type": "term",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "multicast-address.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "igmp-stages.html",
-      "title": "IGMP 工作——加入与探询两个阶段",
+      "title": "IGMP 成员关系——报告与查询",
       "type": "terms2",
-      "tone": "ochre"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "igmp-role.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "multicast-routing-tree.html",
       "title": "组播路由——组播转发树的构造",
       "type": "term",
-      "tone": "teal"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "multicast-concept.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":6400},
+          {"show":[3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "multicast-routing-methods.html",
-      "title": "组播路由——三种常用路由选择方法",
-      "type": "terms3",
-      "tone": "blue"
+      "title": "组播路由——源树与共享树",
+      "type": "terms2",
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "multicast-routing-tree.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "igmp-vs-routing.html",
       "title": "组播协议——IGMP 与组播路由协议",
       "type": "table",
-      "tone": "clay"
+      "tone": "ochre",
+      "teaching": {
+        "needs": [
+          "igmp-role.html",
+          "multicast-routing-methods.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "summary-11.html",
       "title": "IP 组播——考点梳理",
-      "type": "map6",
-      "tone": "ochre"
+      "type": "map5",
+      "tone": "clay",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5],"ms":3300},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "chapter-cover-12.html",
       "title": "移动 IP 与网络设备",
       "type": "divider",
-      "tone": "sage"
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":2300},
+          {"show":[3]}
+        ]
+      }
     },
     {
       "file": "chapter-12.html",
       "title": "移动 IP 与网络设备：本章思维导图",
       "type": "map4",
-      "tone": "teal"
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "mobile-concepts.html",
       "title": "移动 IP——五个基本概念",
       "type": "terms5",
-      "tone": "mauve"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "ipv6-transition.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7],"ms":4200}
+        ]
+      }
     },
     {
       "file": "mobile-figure.html",
       "title": "移动 IP 通信——归属网络与外部网络",
       "type": "figure",
-      "tone": "ochre"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "mobile-concepts.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "mobile-flow.html",
       "title": "移动 IP 通信——获取转交地址到交付",
       "type": "flow",
-      "tone": "rose"
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "mobile-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5]}
+        ]
+      }
+    },
+    {
+      "file": "tunnel-check.html",
+      "title": "移动 IP——隧道内外层目的地址",
+      "type": "recall",
+      "tone": "ochre",
+      "teaching": {
+        "revisit": [
+          "ipv6-transition.html",
+          "mobile-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":13000},
+          {"show":[2],"ms":6500},
+          {"show":[3]}
+        ],
+        "cues": [
+          {
+            "at": 2,
+            "kind": "move",
+            "target": "转交地址 C",
+            "from": "永久地址 H",
+            "text": "从内层终点移到隧道出口"
+          }
+        ]
+      }
     },
     {
       "file": "router-figure.html",
       "title": "路由器——组成部件与分组转发路径",
       "type": "figure4",
-      "tone": "blue"
+      "tone": "teal",
+      "teaching": {
+        "needs": [
+          "sdn.html"
+        ],
+        "beats": [
+          {"show":[1,2],"ms":1800},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6],"ms":4200},
+          {"show":[7]}
+        ]
+      }
     },
     {
       "file": "router-ports.html",
       "title": "路由器——输入端口、交换结构与输出端口",
       "type": "terms3",
-      "tone": "sage"
+      "tone": "blue",
+      "teaching": {
+        "needs": [
+          "router-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3,4],"ms":6400},
+          {"show":[5],"ms":4200}
+        ]
+      }
     },
     {
       "file": "routing-vs-forwarding.html",
       "title": "路由选择与分组转发——两个过程的区别",
       "type": "table",
-      "tone": "clay"
+      "tone": "clay",
+      "teaching": {
+        "needs": [
+          "router-ports.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5]}
+        ]
+      }
     },
     {
       "file": "routing-table-term.html",
       "title": "路由表与转发表——表项与关系",
       "type": "terms2",
-      "tone": "mauve"
+      "tone": "mauve",
+      "teaching": {
+        "needs": [
+          "routing-vs-forwarding.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2,3],"ms":6400},
+          {"show":[4]}
+        ]
+      }
     },
     {
       "file": "layer-devices.html",
       "title": "网络层设备——集线器、网桥与路由器",
       "type": "table3-4r",
-      "tone": "ochre"
+      "tone": "sage",
+      "teaching": {
+        "needs": [
+          "router-figure.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":4200},
+          {"show":[3],"ms":4200},
+          {"show":[4],"ms":4200},
+          {"show":[5],"ms":4200},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "forwarding-practice.html",
       "title": "分组转发——直接交付与默认网关判断",
       "type": "practice",
-      "tone": "teal"
+      "tone": "rose",
+      "teaching": {
+        "needs": [
+          "arp-cases.html",
+          "routing-table-term.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4]}
+        ]
+      }
+    },
+    {
+      "file": "joint.html",
+      "title": "跨网转发——前缀、帧与跳数",
+      "type": "practice",
+      "tone": "olive",
+      "teaching": {
+        "needs": [
+          "longest-prefix-example.html",
+          "arp-cases.html",
+          "routing-table-term.html"
+        ],
+        "beats": [
+          {"show":[1],"ms":18000},
+          {"show":[2],"ms":6500},
+          {"show":[3],"ms":6500},
+          {"show":[4],"ms":6500}
+        ],
+        "cues": [
+          {
+            "at": 3,
+            "kind": "ring",
+            "target": "/16",
+            "text": "从命中前缀查下一跳"
+          }
+        ],
+        "svg": {
+          "static": [
+            0
+          ],
+          "steps": [
+            [
+              1
+            ],
+            [
+              2
+            ],
+            [
+              3
+            ]
+          ]
+        }
+      }
     },
     {
       "file": "summary-12.html",
       "title": "移动 IP 与网络设备——考点梳理",
-      "type": "map6",
-      "tone": "sage"
+      "type": "map5",
+      "tone": "mauve",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2],"ms":3300},
+          {"show":[3],"ms":3300},
+          {"show":[4],"ms":3300},
+          {"show":[5],"ms":3300},
+          {"show":[6]}
+        ]
+      }
     },
     {
       "file": "end.html",
-      "title": "网络层综合自测",
+      "title": "网络层——综合计算与转发自测",
       "type": "end",
-      "tone": "sage"
+      "tone": "teal",
+      "teaching": {
+        "beats": [
+          {"show":[1],"ms":1600},
+          {"show":[2]}
+        ]
+      }
     }
   ]
 }

@@ -3,10 +3,10 @@
   <h1 data-step="1" data-anim="title">路由协议——RIP 路由表更新</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>路由器 A 的路由表（目的网络：距离，下一跳）：A：0，—；B：7，D；C：1，C；D：5，D；E：6，D；F：5，D。现收到邻居 C 的距离向量：A 1、B 1、C 0、D 5、E 3、F 4。求 A 更新后的路由表。</span></p>
   <ol>
-    <li data-step="2" data-anim="left"><strong>分析</strong><span>先把 C 的每个距离加 1，得到经 C 的距离：A 2、B 2、C 1、D 6、E 4、F 5。规则：[[下一跳相同无条件替换]]，((下一跳不同则仅更小才替换))。</span></li>
-    <li data-step="3" data-anim="left"><strong>推导</strong><span>A 直连 0 不变；B 为 2 小于 7，改为经 C；C 为 1 不变；D 为 6 大于 5 不变；E 为 4 小于 6，改为经 C；F 为 5 等于 5 且下一跳不同，不更新。</span></li>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>经 C 的候选距离依次为 2、2、1、6、4、5。[[下一跳相同无条件替换]]，((下一跳不同则仅更小才替换))。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>==F 为 5==，距离相等，保留 D。B 从 7 降到 2，E 从 6 降到 4，都改走 C。A 到自身为 0，C、D 不变。</span></li>
     <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>更新后：B：2，C；E：4，C；A：0（—）、C：1（C）、D：5（D）、F：5（D）不变。发往 B 的报文交 C，发往 F 的仍交 D。</span></li>
   </ol>
   <footer data-step="5" data-anim="up"><strong>易错点</strong><span>记口诀：先加 1、再逐项；同一跳必换，不同跳看更小；__距离 16 表示不可达__。F 那一项最容易错改成 C，其实距离没变小。</span></footer>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/distance-link.svg" alt="RIP 邻居间交换完整路由表"><figcaption>RIP 按跳数计算距离，收到邻居整张表后逐项比较：距离 + 1 取更小值</figcaption></figure>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/distance-link.svg" alt="RIP 邻居间交换完整路由表"><figcaption>先将邻居距离加一。同源更新，异源仅在更短时替换。</figcaption></figure>
 </section>

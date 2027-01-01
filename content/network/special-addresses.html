@@ -1,14 +1,13 @@
 <section class="terms">
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
-  <h1 data-step="1" data-anim="title">特殊 IPv4 地址——六种用途与限制</h1>
+  <h1 data-step="1" data-anim="title">IPv4 特殊地址——用途与边界</h1>
   <div class="cards six">
-    <article data-step="2" data-anim="flip"><span>01</span><h2>0.0.0.0</h2><p>网络号与主机号全 0；可作源地址，路由表中的 0.0.0.0 表示默认路由</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>0.x</h2><p>网络号全 0、主机号特定值；可作源地址，表示本网内某台特定主机</p></article>
-    <article data-step="4" data-anim="flip"><span>03</span><h2>255.255.255.255</h2><p>32 位全 1；受限广播地址，只能作目的地址，路由器不转发</p></article>
-    <article data-step="5" data-anim="flip"><span>04</span><h2>net.0</h2><p>主机号全 0；表示本网络本身，既不能作源地址也不能作目的地址</p></article>
-    <article data-step="6" data-anim="flip"><span>05</span><h2>net.255</h2><p>主机号全 1；直接广播地址，只能作目的地址，向特定网络所有主机广播</p></article>
-    <article data-step="7" data-anim="flip"><span>06</span><h2>127.x</h2><p>环回地址，可作源地址和目的地址，用于本地软件环回测试</p></article>
+    <article data-step="2" data-anim="flip"><span>01</span><h2>未指定地址</h2><p>0.0.0.0 可在获取地址前作源地址</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>受限广播</h2><p>255.255.255.255 只在本链路广播</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>环回地址</h2><p>127.0.0.0/8 用于主机内部测试</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>网络地址</h2><p>普通子网主机位全 0，表示整个子网</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>直接广播</h2><p>普通子网主机位全 1，指向该子网全部主机</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>缺省前缀</h2><p>0.0.0.0/0 匹配所有 IPv4 目的地址</p></article>
   </div>
-  <p class="foot" data-step="8" data-anim="spotlight">网络地址与广播地址对应((主机位全 0 或全 1))；==127.x 环回==；255.255.255.255 只在((本网广播))、路由器不转发。</p>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-ip-special.svg" alt="六种特殊 IPv4 地址用途表"><figcaption>网络号全 0 可作源，主机号全 0 表示本网络，全 1 表示直接广播，127.x 环回</figcaption></figure>
+  <p class="foot" data-step="8" data-anim="spotlight">看清==主机位==的宽度。/26 的广播地址末字节也可能是 [[63]]，不能只认 255。</p>
 </section>

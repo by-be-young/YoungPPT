@@ -1,0 +1,11 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">ICMP 诊断——超时位置</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>一个普通单播 IPv4 分组经 R1、R2、R3 到达主机。初始 TTL=2，每跳减一。无过滤时谁报告什么差错？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>把 TTL 写在每次转发前后。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>R1 从 2 减至 1，转给 R2。R2 再减将到 0，==丢弃原报==，不再转给 R3。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>[[R2]] 向源主机发 ICMP 时间超过报文。初始 TTL 改为 3 则在 R3 超时。</span></li>
+  </ol>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-ttl.svg" alt="TTL 到达转发上限，时间超过报文返回源主机。"><figcaption>TTL 到达转发上限，时间超过报文返回源主机。</figcaption></figure>
+</section>

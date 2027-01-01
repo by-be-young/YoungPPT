@@ -1,0 +1,11 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">最短路径树——链路代价变化</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>无向边 AB、AC、BC、BD、CD 的代价依次为 2、6、9、7、2。与上一图相比只有 BC 变贵。A 到 D 先走哪一跳？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>先确定 B，重新比较直达 C 和绕经 B 的代价。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>经 B 到 C 需 11，保留直达的 6。经 B 到 D 需 9，经 C 到 D 只需 ==8==。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>新路径为 [[A → C → D]]，下一跳 C。旧路径 A → B → C → D 的代价已升至 13。</span></li>
+  </ol>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-check.svg" alt="BC 代价升高后，直接到达 C，再经 C 去 D。"><figcaption>BC 代价升高后，直接到达 C，再经 C 去 D。</figcaption></figure>
+</section>

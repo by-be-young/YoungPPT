@@ -1,0 +1,11 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">BGP 选路——环路与策略</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>本地 AS20 收到三条路径。A 为 10 20 60，B 为 30 60，C 为 40 50 60。本地优先级依次为 200、100、150，其他条件相同。选哪条？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>先查 AS_PATH 是否包含本地编号，再比较合格路径。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>A 含 ==20==，排除。B 比 C 短，但 C 的本地优先级更高。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>选 [[C]]。若 B、C 优先级相同且其他条件相同，则因路径更短选 B。</span></li>
+  </ol>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-bgp.svg" alt="路径 A 含本地编号，不能凭优先级 200 获选。"><figcaption>路径 A 含本地编号，不能凭优先级 200 获选。</figcaption></figure>
+</section>

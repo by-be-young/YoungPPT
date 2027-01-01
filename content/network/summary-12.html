@@ -1,15 +1,14 @@
-<section class="mind six">
+<section class="mind five">
   <small data-step="1" data-anim="fade">思维导图 / MAP</small>
   <h1 data-step="1" data-anim="title">移动 IP 与网络设备——考点梳理</h1>
   <div class="tree">
-    <strong data-step="1" data-anim="zoom">移动 IP</strong>
+    <strong data-step="1" data-anim="zoom">跨网交付</strong>
     <div>
-      <p data-step="2" data-anim="right">移动 IP 概念 · 移动结点、归属代理、外部代理、永久地址、转交地址</p>
-      <p data-step="3" data-anim="right">移动 IP 通信 · 向归属代理注册绑定；经隧道把报文转交到转交地址</p>
-      <p data-step="4" data-anim="right">路由器组成 · 路由选择处理机、路由表与转发表、输入端口、输出端口、交换结构</p>
-      <p data-step="5" data-anim="right">转发流程 · 输入端口查转发表做最长前缀匹配 → 交换结构 → 输出端口排队发送</p>
-      <p data-step="6" data-anim="right">两张表 · 路由表由路由协议生成；转发表由路由表导出，用于逐分组转发</p>
-      <p data-step="7" data-anim="right">设备层次 · 集线器物理层；交换机隔离冲突域；路由器隔离广播域</p>
+      <p data-step="2" data-anim="right">移动注册 · 归属代理保存永久地址与转交地址的绑定</p>
+      <p data-step="3" data-anim="right">隧道交付 · ==外层送到转交地址==，内层保留永久地址</p>
+      <p data-step="4" data-anim="right">路由选择 · 控制平面选路，生成转发表</p>
+      <p data-step="5" data-anim="right">分组转发 · 输入端口查表，交换结构传送，输出端口排队发送</p>
+      <p data-step="6" data-anim="right">出口核对 · ==最长匹配选下一跳==，重封装链路帧，TTL 减一</p>
     </div>
   </div>
 </section>

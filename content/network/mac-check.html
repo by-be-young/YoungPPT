@@ -1,0 +1,11 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">IPv4 组播——地址映射冲突</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>224.1.2.3 与 225.1.2.3 对应的以太网目的 MAC 是否相同？主机能只靠 MAC 判断组别吗？</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>把组地址的==低 23 位==放入 01-00-5E-00-00-00 的低位。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>两地址只在首字节不同，保留的比特相同，后面三个字节均为 01、02、03。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>都映到 [[01-00-5E-01-02-03]]。接收端仍须核对完整组播 IP 地址。</span></li>
+  </ol>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-mac.svg" alt="组标识有 5 位没有进入 MAC，最多 32 个组地址可映到同一地址。"><figcaption>组标识有 5 位没有进入 MAC，最多 32 个组地址可映到同一地址。</figcaption></figure>
+</section>

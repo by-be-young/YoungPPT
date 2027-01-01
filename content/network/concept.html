@@ -1,7 +1,7 @@
 <section class="split concept">
-  <img data-step="1" data-anim="photo" class="study-art" src="art/rack.jpg" alt="机柜里插满跳线的设备，像网络中的分组转发结点">
+  <img data-step="1" data-anim="photo" class="study-art" src="art/rack.jpg" alt="多条以太网链路接入机柜内的网络设备">
   <small data-step="1" data-anim="fade">情境导入 / CONCEPT</small>
-  <h1 data-step="1" data-anim="title">网络层——源主机到目的主机的分组交付</h1>
-  <p class="lead" data-step="2" data-anim="up">源主机要把数据送到另一个网络里的目的主机，中间隔着许多路由器与不同类型的链路。网络层把传输层交下来的报文段封装成 ==IP 数据报==，每经过一台路由器就按目的 IP 地址[[查表转发]]，一段一段送到终点；它不承诺可靠，却把彼此异构的网络连成了一张((统一的互联网))。</p>
-  <aside class="plain" data-step="3" data-anim="note"><b>通俗批注</b>像寄快递只写收件人地址：每个中转站只看地址决定下一站，不关心包裹走过哪些线路，也不保证一定送到。</aside>
+  <h1 data-step="1" data-anim="title">网络层——跨网访问的地址变化</h1>
+  <p class="lead" data-step="2" data-anim="up">笔记本通过无线网络访问校外服务器。到达校园网出口时，无线帧已经拆掉，数据却还要继续走。路由器依据什么选出口？试着在纸上分两行记录每一跳的==目的 IP==和==目的 MAC==。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗批注</b>先假定途中没有地址转换。每条链路要找本段的接收接口，整份数据报仍要送到校外服务器。</aside>
 </section>

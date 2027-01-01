@@ -3,7 +3,7 @@
   <h1 data-step="1" data-anim="title">奈氏与香农——双重约束例题</h1>
   <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>某信道带宽 50 kHz，采用 8 种状态的码元传输，信噪比 20 dB。求奈氏准则与香农定理分别给出的极限数据率，并确定数据率上限。</span></p>
   <ol>
-    <li data-step="2" data-anim="left"><strong>分析</strong><span>W = 50 kHz，V = 8；((20 dB 换算 S/N = 10² = 100))。固定带宽时，哪一式用状态数，哪一式用信噪比？</span></li>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>W = 50 kHz，V = 8；==20 dB== 换算为 ==S/N = 100==。固定带宽时，哪一式用状态数，哪一式用信噪比？</span></li>
     <li data-step="3" data-anim="left"><strong>推导</strong><span>奈氏：2 × 50000 × log₂8 = 100000 × 3 = 300000 bit/s。香农：50000 × log₂(1 + 100) ≈ 50000 × 6.658 ≈ 332916 bit/s。</span></li>
     <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>奈氏 300 kbit/s，香农约 332.9 kbit/s；两者取较小值，[[数据率上限为 300 kbit/s]]。</span></li>
   </ol>

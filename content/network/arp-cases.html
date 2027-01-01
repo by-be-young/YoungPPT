@@ -7,5 +7,5 @@
     <article data-step="4" data-anim="flip"><span>03</span><h2>路由器 → 本网主机</h2><p>用 ARP 解析本网目的主机的 MAC 地址，再交付</p></article>
     <article data-step="5" data-anim="flip"><span>04</span><h2>路由器 → 外网主机</h2><p>用 ARP 解析下一跳路由器接口的 MAC 地址</p></article>
   </div>
-  <p class="foot" data-step="6" data-anim="spotlight">ARP 只解析((下一跳))的 MAC 地址，不解析最终目的主机；同一网段看目的 IP，不同网段看==默认网关==。</p>
+  <p class="foot" data-step="6" data-anim="spotlight">ARP 解析本链路的((下一跳))。直连时就是目的主机，跨网且采用默认路由时为==网关==。</p>
 </section>

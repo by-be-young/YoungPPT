@@ -4,12 +4,12 @@
   <div class="tree">
     <strong data-step="1" data-anim="zoom">子网划分</strong>
     <div>
-      <p data-step="2" data-anim="right">子网划分 · 从主机号借位作子网号，两级变三级；可用主机数 \(2^h-2\)</p>
-      <p data-step="3" data-anim="right">子网掩码 · 网络前缀位全 1、主机位全 0；IP 与掩码按位与得网络地址</p>
+      <p data-step="2" data-anim="right">子网划分 · 普通子网借高位，剩 h 个主机位时可用数为 \(2^h-2\)</p>
+      <p data-step="3" data-anim="right">子网掩码 · 网络前缀位全 1、主机位全 0；IP 与掩码==按位与==得网络地址</p>
       <p data-step="4" data-anim="right">网络与广播 · 主机位全 0 为网络地址，全 1 为直接广播地址，均不可分配</p>
       <p data-step="5" data-anim="right">CIDR · a.b.c.d/x 表示前 x 位为网络前缀；地址块大小为 \(2^{32-x}\)</p>
-      <p data-step="6" data-anim="right">路由聚合 · 合并相邻同前缀地址块；块大小取 2 的幂，起点须按块大小对齐</p>
-      <p data-step="7" data-anim="right">最长前缀匹配 · 在匹配路由中选前缀最长者转发；默认路由 0.0.0.0/0 兜底</p>
+      <p data-step="6" data-anim="right">路由聚合 · 同出口块精确聚合时，覆盖连续、块长为 2 的幂且起点对齐</p>
+      <p data-step="7" data-anim="right">最长前缀匹配 · 只在匹配项中选==最长前缀==。默认项为 0.0.0.0/0</p>
     </div>
   </div>
 </section>

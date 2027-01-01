@@ -1,10 +1,12 @@
-<section class="terms">
-  <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
-  <h1 data-step="1" data-anim="title">OSPF 协议——主要特点与适用场景</h1>
-  <div class="cards three">
-    <article data-step="2" data-anim="flip"><span>01</span><h2>刷新与收敛</h2><p>每隔 30 min 刷新一次链路状态；链路变化时立即洪泛更新，收敛速度快</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>无慢收敛问题</h2><p>OSPF 不存在 RIP 那种“坏消息传得慢”的问题</p></article>
-    <article data-step="4" data-anim="flip"><span>03</span><h2>适合大规模网络</h2><p>链路状态只涉及相邻路由器，与整个互联网规模无关；不必像 RIP 那样限制跳数</p></article>
+<section class="inquiry">
+  <small data-step="1" data-anim="fade">问题探究 / INQUIRY</small>
+  <h1 data-step="1" data-anim="title">OSPF 收敛——故障后的路径重算</h1>
+  <div class="reasoning">
+    <article data-step="1" data-anim="left"><b>先想一想</b><p>为何链路故障后，OSPF 通常比逐跳增加距离的 RIP 更快确定新路线？</p></article>
+    <ol>
+      <li data-step="2" data-anim="right"><b>更新内容</b><span>路由器直接通告==链路状态变化==，邻居继续传播这一变化。</span></li>
+      <li data-step="3" data-anim="right"><b>重算依据</b><span>各自修订拓扑，再运行最短路径算法，不必等待距离逐步涨到 16。</span></li>
+    </ol>
   </div>
-  <p class="foot" data-step="5" data-anim="spotlight">OSPF 的三张牌：==洪泛链路状态==、((SPF 算最短路径))、__支持区域划分__；链路变化触发更新，收敛快。</p>
+  <footer data-step="4" data-anim="spotlight"><b>结论</b><span>收敛仍需[[检测、传播与重算]]的时间。检测到故障后，旧表不会在全网同时消失。</span></footer>
 </section>

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" text-anchor="middle" font-family="Noto Sans SC, Microsoft YaHei, sans-serif" font-weight="600">
+<title>组播分支复制</title>
+<rect width="800" height="170" fill="#f8f5ee" rx="18"/>
+<g><rect x="25" y="22" width="220" height="126" rx="14" fill="#e2e9f0" stroke="#617b94" stroke-width="2"/><text x="135" y="69" font-size="22" fill="#40566b">源主机</text><text x="135" y="115" font-size="22" fill="#40566b">发送 1 份</text></g>
+<g><path d="M254 85h30m-12 -9l12 9 -12 9" stroke="#a5745f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /><rect x="290" y="22" width="220" height="126" rx="14" fill="#f2e4dd" stroke="#a5745f" stroke-width="2"/><text x="400" y="69" font-size="22" fill="#784f3e">共享链路</text><text x="400" y="115" font-size="22" fill="#784f3e">传输 1 份</text></g>
+<g><path d="M519 85h30m-12 -9l12 9 -12 9" stroke="#a5745f" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /><rect x="555" y="22" width="220" height="126" rx="14" fill="#e1ebe5" stroke="#5c7f70" stroke-width="2"/><text x="665" y="69" font-size="22" fill="#3d594d">两个接收分支</text><text x="665" y="115" font-size="22" fill="#3d594d">各转发 1 份</text><path d="M597 128h137" stroke="#a8616b" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></g>
+</svg>

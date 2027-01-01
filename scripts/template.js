@@ -3,7 +3,7 @@ import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import katex from 'katex'
 
-const templates=new Map(readdirSync('templates').map(file=>[file.slice(0,-5),parseFragment(readFileSync('templates/'+file,'utf8'))]))
+const templates=new Map(readdirSync('templates').filter(f=>f.endsWith('.html')).map(file=>[file.slice(0,-5),parseFragment(readFileSync('templates/'+file,'utf8'))]))
 const photos=readFileSync('docs/sources/photos.md','utf8')
 const diagrams=existsSync('docs/sources/diagrams.md')?readFileSync('docs/sources/diagrams.md','utf8'):''
 const children=n=>n.childNodes.filter(c=>c.nodeName!=='#text'||c.value.trim())

@@ -10,6 +10,6 @@
       <tr data-step="5" data-anim="wipe"><th scope="row">每网可用主机数</th><td>\(2^{24}-2\)</td><td>\(2^{16}-2\)</td><td>\(2^{8}-2\)</td></tr>
     </tbody>
   </table>
-  <p data-step="6" data-anim="spotlight">A、B、C 的网络号位数依次为 ==8、16、24==；网络号越短，网络越少而每个网络的主机越多；((每网可用主机数))都要在主机位全 0、全 1 之外再减 2。</p>
+  <p data-step="6" data-anim="spotlight">传统分类下先看==首字节==。普通子网要扣除[[网络地址与广播地址]]，给定前缀时按实际前缀算。</p>
   <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-ipv4-class.svg" alt="A 到 E 五类 IPv4 地址前缀与范围"><figcaption>看首字节前缀识别 A/B/C 类：默认前缀分别为 /8、/16、/24</figcaption></figure>
 </section>

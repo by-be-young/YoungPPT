@@ -14,6 +14,7 @@ function option(flag){
 }
 const before=option('--before')
 const teaching={}
+const cueFile=option('--cues')
 for(const key of ['needs','revisit']){
   const value=option('--'+key)
   if(value)teaching[key]=value.split(',')
@@ -54,6 +55,10 @@ if(action==='new'){
     assert(new Set(refs).size===refs.length&&refs.every(f=>earlier.has(f)),'先修与回访须引用插入位置之前的正文页，不可重复')
   }
   assert(!/[<>&]/.test(title),'请使用纯文本标题')
+  if(cueFile){
+    teaching.cues=JSON.parse(readFileSync(cueFile,'utf8'))
+    assert(Array.isArray(teaching.cues)&&teaching.cues.length,'--cues 需要非空 JSON 数组')
+  }
   copy(arg,file,{标题:title,章节标题:title,考点:title,术语:title})
   const page={type:arg,file,title,tone}
   if(Object.keys(teaching).length)page.teaching=teaching

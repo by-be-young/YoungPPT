@@ -1,0 +1,9 @@
+<section class="recall">
+  <small data-step="1" data-anim="fade">回忆核对 / RECALL</small>
+  <h1 data-step="1" data-anim="title">OSPF 区域——链路变化的影响</h1>
+  <div class="reasoning">
+    <article data-step="1" data-anim="left"><b>独立回忆</b><p>区域 1 中一条内部链路代价升高。区域 2 是否必须保存这条链路的全部细节？</p></article>
+    <article data-step="2" data-anim="spotlight"><b>核对判据</b><p>区域 1 同步新状态并重算。若跨区代价变化，==区域边界路由器==可更新摘要。区域 2 无需复制这条链路。</p></article>
+  </div>
+  <footer data-step="3" data-anim="note"><b>再试一次</b><span>若变化没有影响对外公布的前缀和代价，其他区域的选路可以[[保持不变]]。</span></footer>
+</section>

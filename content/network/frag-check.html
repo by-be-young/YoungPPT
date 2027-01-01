@@ -1,0 +1,11 @@
+<section class="practice">
+  <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
+  <h1 data-step="1" data-anim="title">IPv4 分片——非末片对齐</h1>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>无选项的 IPv4 数据报总长 1320 B，DF=0。若 MTU 为 ==623 B==，每片尽量装满，求片长和偏移。</span></p>
+  <ol>
+    <li data-step="2" data-anim="left"><strong>提示</strong><span>先减去 20 B 首部。603 B 能作为非末片的数据长吗？</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>向下对齐得 ==600 B==。1300 B 数据分成 600、600、100 B，起点为 0、600、1200 B。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>片长 620、620、120 B，偏移 [[0、75、150]]。验算末片起点加 100 B 得 1300 B。</span></li>
+  </ol>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-frac.svg" alt="按 8 B 对齐后，前两片各有 3 B 的空间不能用。"><figcaption>按 8 B 对齐后，前两片各有 3 B 的空间不能用。</figcaption></figure>
+</section>

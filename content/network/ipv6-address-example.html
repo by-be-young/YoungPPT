@@ -1,12 +1,12 @@
 <section class="example">
   <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
   <h1 data-step="1" data-anim="title">IPv6 地址——零压缩与展开的写法</h1>
-  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>把 4BF5:0000:0000:0000:BA5F:039A:000A:2176 与 FF05:0:0:0:0:0:0:B3 写成最简形式，并说明 :: 的使用规则。</span></p>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>按推荐格式压缩 2001:0db8:0000:0000:0000:0000:0005:00ab，并展开 ff05::b3。</span></p>
   <ol>
-    <li data-step="2" data-anim="left"><strong>分析</strong><span>每组 16 位，前导 0 可省略；连续多个全 0 组可用 :: 压缩，且整个地址只能出现一次 ::。</span></li>
-    <li data-step="3" data-anim="left"><strong>推导</strong><span>第一组可省前导 0 得 4BF5:0:0:0:BA5F:39A:A:2176；再把连续 3 组 0 压成 ::，得 4BF5::BA5F:39A:A:2176。FF05 后连续 7 组 0 压成 ::，得 FF05::B3。</span></li>
-    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>两个最简地址为 [[4BF5::BA5F:39A:A:2176]] 和 [[FF05::B3]]。</span></li>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>删每组前导零，用 ==::== 代替最长的连续全零组。并列选最左段，单个零组保留 0。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>第一题中间连续四组零。第二题只看见两组，需要补回 ==六组零==。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>压缩得 [[2001:db8::5:ab]]。展开得 ff05:0000:0000:0000:0000:0000:0000:00b3。</span></li>
   </ol>
-  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>:: 分别代表 3 组 0 与 7 组 0，补齐后仍是 8 组；只有连续的全 0 组才能压缩，且 :: 在一个地址中只能出现一次。</span></footer>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/ipv6-compress.svg" alt="IPv6 地址展开与压缩对照"><figcaption>展开时把 :: 补回足够多的 0000 组，使总组数恢复为 8 组</figcaption></figure>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>两题展开后均为 8 组。一个地址中若写两个双冒号，就无法唯一分配缺失组数。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-ipv6.svg" alt="按组数补零。ff05 和 b3 已占两组，中间还缺六组。"><figcaption>按组数补零。ff05 和 b3 已占两组，中间还缺六组。</figcaption></figure>
 </section>

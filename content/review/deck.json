@@ -396,6 +396,11 @@
       "type": "example",
       "tone": "clay",
       "teaching": {
+        "cues": [
+          {"at":1,"kind":"note","text":"先画出首个分组的路径"},
+          {"at":2,"kind":"move","from":"净荷","target":"整包","text":"两次除法用哪个长度？"},
+          {"at":3,"kind":"underline","target":"3T + 999T = 1002T","text":"从第二组开始只多等一段"}
+        ],
         "needs": [
           "pipeline.html"
         ],
@@ -606,6 +611,10 @@
       "type": "example",
       "tone": "blue",
       "teaching": {
+        "cues": [
+          {"at":2,"kind":"move","from":"20 dB","target":"S/N = 100","text":"先把分贝换成比值"},
+          {"at":3,"kind":"note","text":"统一单位后再取较小值"}
+        ],
         "needs": [
           "theorem-table.html"
         ],
@@ -888,6 +897,9 @@
       "type": "example",
       "tone": "teal",
       "teaching": {
+        "cues": [
+          {"at":2,"kind":"ring","target":"5 个连续的 1","text":"每次插零后重新计数"}
+        ],
         "needs": [
           "framing.html"
         ],
@@ -961,6 +973,10 @@
       "type": "example",
       "tone": "clay",
       "teaching": {
+        "cues": [
+          {"at":2,"kind":"ring","target":"最高次为 4","text":"除数和余数差一位"},
+          {"at":3,"kind":"note","text":"先保留余数前导零"}
+        ],
         "needs": [
           "crc.html"
         ],
@@ -1093,6 +1109,10 @@
       "type": "example",
       "tone": "clay",
       "teaching": {
+        "cues": [
+          {"at":1,"kind":"underline","target":"争用期 2τ","text":"图上标出往返方向"},
+          {"at":4,"kind":"note","text":"比特数除以八得到字节数"}
+        ],
         "needs": [
           "min-frame.html"
         ],
@@ -1186,6 +1206,9 @@
       "type": "figure",
       "tone": "sage",
       "teaching": {
+        "cues": [
+          {"at":3,"kind":"note","text":"学源地址，查目的地址"}
+        ],
         "needs": [
           "ethernet-frame.html",
           "ip-vs-mac.html"
@@ -1402,6 +1425,10 @@
       "type": "example",
       "tone": "clay",
       "teaching": {
+        "cues": [
+          {"at":1,"kind":"ring","target":"MTU = 120 B","text":"先标出每片总长的上限"},
+          {"at":3,"kind":"move","from":"MTU = 120 B","target":"96 B","text":"扣首部再向下对齐"}
+        ],
         "needs": [
           "ipv4-header.html"
         ],
@@ -1524,6 +1551,10 @@
       "type": "example",
       "tone": "clay",
       "teaching": {
+        "cues": [
+          {"at":1,"kind":"underline","target":"255.255.255.192","text":"试着写出末字节的二进制"},
+          {"at":4,"kind":"move","from":"202.168.12.64","target":"202.168.12.127","text":"可用范围去掉两端"}
+        ],
         "needs": [
           "subnet-mask.html"
         ],
@@ -1561,6 +1592,9 @@
       "type": "example",
       "tone": "ochre",
       "teaching": {
+        "cues": [
+          {"at":2,"kind":"note","text":"先给最大子网留连续空间"}
+        ],
         "needs": [
           "subnet-formula.html"
         ],
@@ -1631,6 +1665,9 @@
       "type": "example",
       "tone": "sage",
       "teaching": {
+        "cues": [
+          {"at":3,"kind":"note","text":"检查块首地址能否整除块长"}
+        ],
         "needs": [
           "aggregation.html"
         ],
@@ -1667,6 +1704,9 @@
       "type": "example",
       "tone": "mauve",
       "teaching": {
+        "cues": [
+          {"at":3,"kind":"move","from":"128.96.40.0/26","target":"40.66 落在 64～127","text":"先排除超出范围的前缀"}
+        ],
         "needs": [
           "forward-steps.html"
         ],
@@ -1778,6 +1818,10 @@
       "type": "example",
       "tone": "olive",
       "teaching": {
+        "cues": [
+          {"at":2,"kind":"underline","target":"下一跳相同无条件替换","text":"先查原表的下一跳"},
+          {"at":3,"kind":"ring","target":"F 为 5","text":"等长且来源不同，保留原项"}
+        ],
         "needs": [
           "routing-compare.html"
         ],
@@ -2004,6 +2048,9 @@
       "type": "figure",
       "tone": "blue",
       "teaching": {
+        "cues": [
+          {"at":4,"kind":"note","text":"检查确认号是否计入同步位"}
+        ],
         "needs": [
           "tcp-header.html"
         ],
@@ -2068,6 +2115,9 @@
       "type": "example",
       "tone": "blue",
       "teaching": {
+        "cues": [
+          {"at":3,"kind":"ring","target":"缺 1000～1499","text":"确认号停在第一个缺口"}
+        ],
         "needs": [
           "tcp-header.html"
         ],
@@ -2148,6 +2198,9 @@
       "type": "example",
       "tone": "clay",
       "teaching": {
+        "cues": [
+          {"at":3,"kind":"move","from":"rwnd = 2000 B","target":"1000 B 在途","text":"从窗口上限扣除未确认量"}
+        ],
         "needs": [
           "window.html"
         ],
@@ -2199,6 +2252,9 @@
       "type": "example",
       "tone": "teal",
       "teaching": {
+        "cues": [
+          {"at":3,"kind":"note","text":"逐轮核对增长和超时的位置"}
+        ],
         "needs": [
           "cwnd-curve.html"
         ],
@@ -2304,6 +2360,9 @@
       "type": "figure",
       "tone": "blue",
       "teaching": {
+        "cues": [
+          {"at":4,"kind":"move","from":"递归查询","target":"迭代查询","text":"注意是谁继续发出请求"}
+        ],
         "revisit": [
           "ports.html"
         ],
@@ -2356,6 +2415,9 @@
       "type": "table",
       "tone": "teal",
       "teaching": {
+        "cues": [
+          {"at":3,"kind":"move","from":"整个会话期间保持","target":"传完一个文件就关闭","text":"比较两条连接的存续时间"}
+        ],
         "revisit": [
           "handshake.html"
         ],
@@ -2456,6 +2518,9 @@
       "title": "跨网访问——首帧的目的地址",
       "tone": "blue",
       "teaching": {
+        "cues": [
+          {"at":2,"kind":"move","from":"网站服务器","target":"默认网关的 MAC","text":"分别核对终点和第一跳"}
+        ],
         "revisit": [
           "ip-vs-mac.html",
           "subnet-mask.html",
@@ -2604,6 +2669,9 @@
       "title": "可靠传输——发送窗口上限",
       "tone": "blue",
       "teaching": {
+        "cues": [
+          {"at":2,"kind":"move","from":"接收窗口为 1","target":"平分序号空间","text":"对照两种接收窗口"}
+        ],
         "revisit": [
           "dl-flow-control.html",
           "reliable-arq.html"
@@ -2621,6 +2689,9 @@
       "title": "地址转换——出站字段改写",
       "tone": "teal",
       "teaching": {
+        "cues": [
+          {"at":2,"kind":"underline","target":"源 IP 与源端口","text":"先固定报文的方向"}
+        ],
         "revisit": [
           "nat.html",
           "tcp-header.html"
@@ -2638,6 +2709,9 @@
       "title": "拥塞控制——超时后的窗口",
       "tone": "clay",
       "teaching": {
+        "cues": [
+          {"at":2,"kind":"move","from":"6 MSS","target":"1 MSS","text":"区分门限和重启窗口"}
+        ],
         "revisit": [
           "cwnd-curve.html",
           "cwnd-example.html",
@@ -2656,6 +2730,9 @@
       "title": "链路时延——发送速率的影响",
       "tone": "mauve",
       "teaching": {
+        "cues": [
+          {"at":3,"kind":"move","from":"4 ms","target":"2 ms","text":"沿时间轴接上传播过程"}
+        ],
         "revisit": [
           "delay.html",
           "metrics.html"

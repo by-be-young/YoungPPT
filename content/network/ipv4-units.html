@@ -1,7 +1,8 @@
 <section class="term">
   <small data-step="1" data-anim="fade">术语注解 / TERM</small>
   <h1 data-step="1" data-anim="title">IPv4 首部——长度与片偏移单位</h1>
-  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>首部长度以 ==4 B== 为 1 个单位（值 5 表示 20 B）；总长度以 __1 B__ 为单位；片偏移以 [[8 B]] 为单位。</p>
-  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>把首部长度想成“按 4 字节一格量”，片偏移是“按 8 字节一格数”；单位记混，长度和偏移都会算错。</aside>
-  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>首部长度字段 = 6 → 首部 6×4 = 24 B；片偏移 = 175 → 数据起点 175×8 = 1400 B；可选字段最长 40 B，首部最长 60 B。</p>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>首部长度每单位 ==4 B==，总长度每单位 ==1 B==，片偏移每单位 [[8 B]]。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>先把字段值还原为字节，再做减法。片偏移只从原数据的第一个字节起算。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>首部长度为 6、总长度为 124 时，数据长 \(124-6\times4=100\) B。偏移 175 对应起点 1400 B。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-len.svg" alt="先按字段单位换算，再用总长度减去本片首部。"><figcaption>先按字段单位换算，再用总长度减去本片首部。</figcaption></figure>
 </section>

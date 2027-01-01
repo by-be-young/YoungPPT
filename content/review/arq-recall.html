@@ -3,7 +3,7 @@
   <h1 data-step="1" data-anim="title">可靠传输——发送窗口上限</h1>
   <div class="reasoning">
     <article data-step="1" data-anim="left"><b>独立回忆</b><p>帧序号用 3 位二进制表示。GBN 最多能连续发出多少帧而不等确认？改用 SR 且收发窗口相等时，每个窗口最大是多少帧？</p></article>
-    <article data-step="2" data-anim="spotlight"><b>核对判据</b><p>共有 8 个序号。GBN 接收窗口为 1，发送窗口至多 \(2^3-1=7\) 帧。SR 两个窗口平分序号空间，各至多 \(2^{3-1}=4\) 帧。</p></article>
+    <article data-step="2" data-anim="spotlight"><b>核对判据</b><p>共有 8 个序号。GBN ==接收窗口为 1==，发送窗口至多 \(2^3-1=7\) 帧。SR 两个窗口==平分序号空间==，各至多 \(2^{3-1}=4\) 帧。</p></article>
   </div>
   <footer data-step="3" data-anim="note"><b>再试一次</b><span>序号改为 4 位，先写出 16 个序号的分配。GBN 最多 ==15 帧==，SR 收发各最多 [[8 帧]]。</span></footer>
 </section>

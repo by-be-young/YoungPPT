@@ -6,6 +6,6 @@
     <article data-step="3" data-anim="flip"><span>02</span><h2>172.16.0.0/12</h2><p>172.16.0.0～172.31.255.255，B 类私有地址，共 16 个 /16 网段</p></article>
     <article data-step="4" data-anim="flip"><span>03</span><h2>192.168.0.0/16</h2><p>192.168.0.0～192.168.255.255，C 类私有地址，共 256 个 /24 网段</p></article>
   </div>
-  <p class="foot" data-step="5" data-anim="spotlight">私有地址只能在内网使用，[[因特网路由器]]对目的地址为私有地址的数据报((一律不转发))；内网访问因特网要经过 ==NAT==。</p>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/private-ipv4.svg" alt="私有 IPv4 三段范围与地址区间"><figcaption>私有地址只在内网使用：10/8、172.16/12、192.168/16，出公网需 NAT</figcaption></figure>
+  <p class="foot" data-step="5" data-anim="spotlight">私有地址不在公网路由。==172.31.255.255== 在私有范围内，[[172.32.0.1]] 已超出。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-pri.svg" alt="判断 172 开头的地址时，再看第二字节是否在 16 到 31 之间。"><figcaption>判断 172 开头的地址时，再看第二字节是否在 16 到 31 之间。</figcaption></figure>
 </section>

@@ -230,3 +230,33 @@
 - 以 content/review 下的 HTML 和 deck.json 为准。先核对逐页 teaching，再运行 npm run outline -- review、npm run check、npm test、npm run build。不要用旧的本地生成脚本覆盖本稿。
 - 页级 teaching.svg 优先于 src/review-svg-order.js。19 页详图使用 after 穿插文字，另有一页为 banner-nat.svg 指定行序。修改 SVG 后核对顶层索引、图内分组和数据标注。
 - 公式页与例题页改数值时，须同步修改对应 SVG 图示中的标注，避免图文不一致。
+
+## 临时图形修订页表
+
+沿用原题与先修关系，按原始组提示，下一步撤去。第 55 页纠正比特换算方向。第 69 页明确对齐对象为数据。
+
+| 页 | 文件 | 母版 | 标题 | 步号、观察对象与动作 |
+|---|---|---|---|---|
+| 21 | pipeline-example.html | example | 交换与性能——分组交换流水线时延 | 1 · note  先画出首个分组的路径 / 2 · move 净荷 → 整包 两次除法用哪个长度？ / 3 · underline 3T + 999T = 1002T 从第二组开始只多等一段 |
+| 32 | both-example.html | example | 奈氏与香农——双重约束例题 | 2 · move 20 dB → S/N = 100 先把分贝换成比值 / 3 · note  统一单位后再取较小值 |
+| 46 | bit-stuffing-example.html | example | 封装成帧——零比特填充例题 | 2 · ring 5 个连续的 1 每次插零后重新计数 |
+| 49 | crc-example.html | example | 差错检测——CRC 码字计算 | 2 · ring 最高次为 4 除数和余数差一位 / 3 · note  先保留余数前导零 |
+| 55 | min-frame-example.html | example | 最小帧长——1 km 总线例题 | 1 · underline 争用期 2τ 图上标出往返方向 / 4 · note  比特数除以八得到字节数 |
+| 59 | switch.html | figure | 交换机与转发——自学习与转发 | 3 · note  学源地址，查目的地址 |
+| 69 | fragment-example.html | example | IPv4——分片计算与片偏移 | 1 · ring MTU = 120 B 先标出每片总长的上限 / 3 · move MTU = 120 B → 96 B 扣首部再向下对齐 |
+| 75 | subnet-example.html | example | 子网划分——子网地址与广播地址 | 1 · underline 255.255.255.192 试着写出末字节的二进制 / 4 · move 202.168.12.64 → 202.168.12.127 可用范围去掉两端 |
+| 77 | vlsm-example.html | example | 子网划分——按主机数规划子网 | 2 · note  先给最大子网留连续空间 |
+| 80 | aggregation-example.html | example | 路由聚合——八个 C 类最大聚合 | 3 · note  检查块首地址能否整除块长 |
+| 82 | lpm-example.html | example | 最长前缀匹配——下一跳选择 | 3 · move 128.96.40.0/26 → 40.66 落在 64～127 先排除超出范围的前缀 |
+| 87 | rip-example.html | example | 路由协议——RIP 路由表更新 | 2 · underline 下一跳相同无条件替换 先查原表的下一跳 / 3 · ring F 为 5 等长且来源不同，保留原项 |
+| 98 | handshake.html | figure | TCP 连接管理——三次握手 | 4 · note  检查确认号是否计入同步位 |
+| 100 | seq-example.html | example | 序号与窗口——TCP 序号与确认号 | 3 · ring 缺 1000～1499 确认号停在第一个缺口 |
+| 104 | window-example.html | example | 序号与窗口——发送窗口剩余量计算 | 3 · move rwnd = 2000 B → 1000 B 在途 从窗口上限扣除未确认量 |
+| 107 | cwnd-example.html | example | TCP 拥塞控制——超时后的拥塞窗口 | 3 · note  逐轮核对增长和超时的位置 |
+| 113 | dns.html | figure | DNS——递归查询与迭代查询 | 4 · move 递归查询 → 迭代查询 注意是谁继续发出请求 |
+| 115 | ftp.html | table | FTP——控制连接与数据连接 | 3 · move 整个会话期间保持 → 传完一个文件就关闭 比较两条连接的存续时间 |
+| 120 | gateway-recall.html | recall | 跨网访问——首帧的目的地址 | 2 · move 网站服务器 → 默认网关的 MAC 分别核对终点和第一跳 |
+| 128 | arq-recall.html | recall | 可靠传输——发送窗口上限 | 2 · move 接收窗口为 1 → 平分序号空间 对照两种接收窗口 |
+| 129 | napt-recall.html | recall | 地址转换——出站字段改写 | 2 · underline 源 IP 与源端口 先固定报文的方向 |
+| 130 | timeout-recall.html | recall | 拥塞控制——超时后的窗口 | 2 · move 6 MSS → 1 MSS 区分门限和重启窗口 |
+| 131 | delay-inquiry.html | inquiry | 链路时延——发送速率的影响 | 3 · move 4 ms → 2 ms 沿时间轴接上传播过程 |

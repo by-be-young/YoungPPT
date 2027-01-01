@@ -27,6 +27,7 @@ for(const [i,p] of pages.entries()){
     console.log('  回访',ref,k>=0&&k<i?'中间隔了 '+(i-k-1)+' 页':'检查引用')
   }
   if(t.beats)console.log('  原始组',t.beats.map(b=>b.show.join('+')+(b.ms?' ('+b.ms+'ms)':'')).join(' → '))
+  for(const c of t.cues||[])console.log('  临时提示',c.at,c.kind,c.from||'',c.target||'',c.text||'')
   if(file){
     const {groups,src}=inspectPage(dir+file)
     console.log('  母版步骤',groups.join(' → '))
