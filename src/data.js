@@ -37,9 +37,15 @@ for(const deck of decks){
 }
 export const animate=saved('animate',!matchMedia('(prefers-reduced-motion: reduce)').matches)
 const autoplay=saved('autoplay',true)
-// null 沿用文稿节奏，固定间隔以秒为单位在本机保存。
-export const stepSeconds=saved('stepSeconds',null)
-if(!Number.isFinite(stepSeconds.value)||stepSeconds.value<0.5||stepSeconds.value>60)stepSeconds.value=null
+export const animationOptions=[
+  {value:'click',label:'点击分步'},{value:'auto',label:'自动播放'},{value:'off',label:'关闭动画'}
+]
+export const speedOptions=[
+  {value:0.5,label:'很慢'},{value:0.75,label:'慢'},{value:1,label:'中'},
+  {value:1.5,label:'快'},{value:2,label:'很快'}
+].map(o=>({...o,detail:o.value+'×'}))
+export const playbackRate=saved('playbackRate',1)
+if(!speedOptions.some(o=>o.value===playbackRate.value))playbackRate.value=1
 export const animationMode=computed({
   get:()=>animate.value?(autoplay.value?'auto':'click'):'off',
   set:value=>{

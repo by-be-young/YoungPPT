@@ -1,3 +1,4 @@
+import {animation} from './menu.js'
 import {test,expect} from '@playwright/test'
 import {checkPlan,inspectPage} from '../scripts/teaching.js'
 import {timeline} from '../src/teaching.js'
@@ -20,7 +21,7 @@ test('依赖与教学步骤必须完整，反馈不能提前，图解索引必�
 })
 test('逐步演示支持先直观后定义、并排对照和图文穿插',async({page})=>{
  await page.goto('/#/template-guide/4')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  const slide=page.locator('.stage .slide')
  await slide.click()
  await expect(slide.locator('.plain')).toBeVisible()
@@ -59,6 +60,6 @@ test('回忆停顿、提前点击和减弱动态模式',async({page})=>{
  await expect(slide.locator('li').first()).toBeVisible()
  await page.emulateMedia({reducedMotion:'reduce'})
  await page.reload()
- await expect(page.getByLabel('动画模式')).toHaveValue('off')
+ await expect(page.getByRole('combobox',{name:'动画模式'})).toHaveText('关闭动画')
  await expect(slide.locator('.pending')).toHaveCount(0)
 })

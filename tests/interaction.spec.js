@@ -1,3 +1,4 @@
+import {animation} from './menu.js'
 import {test,expect} from '@playwright/test'
 
 test('全屏时隐藏目录与导航栏，点击黑边临时显示并自动收起',async({page})=>{
@@ -23,7 +24,7 @@ test('全屏时隐藏目录与导航栏，点击黑边临时显示并自动收�
 
 test('PC 右键菜单可上一步、上一页与下一步',async({page})=>{
  await page.goto('/#/focus/13')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  const slide=page.locator('.stage .slide')
  const progress=page.locator('.progress')
  await slide.click()
@@ -49,7 +50,7 @@ test('自动播放模式下菜单上一步回到当前步并暂停自动播放',
  await page.goto('/#/focus/13')
  const slide=page.locator('.stage .slide')
  const progress=page.locator('.progress')
- await expect(page.getByLabel('动画模式')).toHaveValue('auto')
+ await expect(page.getByRole('combobox',{name:'动画模式'})).toHaveText('自动播放')
  await expect(progress).toContainText('2 / 12 步',{timeout:3000})
  await slide.click({button:'right'})
  await page.getByRole('menuitem',{name:'上一步'}).click()
@@ -63,7 +64,7 @@ test('自动播放模式下菜单上一步回到当前步并暂停自动播放',
 test('移动端长按打开菜单，不误触翻页',async({browser})=>{
  const page=await browser.newPage({hasTouch:true,viewport:{width:844,height:390}})
  await page.goto('/#/focus/13')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  await page.locator('.stage .slide').tap()
  await expect(page.locator('.progress')).toContainText('2 / 12 步')
  const session=await page.context().newCDPSession(page)

@@ -1,3 +1,4 @@
+import {animation} from './menu.js'
 import {test,expect} from '@playwright/test'
 import {readdirSync,readFileSync} from 'node:fs'
 test('演示、目录、连续阅读和进度',async({page})=>{
@@ -10,7 +11,7 @@ test('演示、目录、连续阅读和进度',async({page})=>{
  await page.getByTitle('固定目录').click()
  await page.locator('.toc nav button').nth(5).click()
  await expect(num).toHaveValue('6')
- await page.getByLabel('动画模式').selectOption('off')
+ await animation(page,'off')
  await expect(page.locator('.stage .animated')).toHaveCount(0)
  await page.screenshot({path:'.local/example.png'})
  await page.getByTitle('切换连续阅读').click()

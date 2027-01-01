@@ -1,14 +1,15 @@
+import {animation} from './menu.js'
 import {test,expect} from '@playwright/test'
 
 test('默认动画模式为自动播放',async({page})=>{
  await page.goto('/#/focus/13')
- await expect(page.getByLabel('动画模式')).toHaveValue('auto')
+ await expect(page.getByRole('combobox',{name:'动画模式'})).toHaveText('自动播放')
  await expect(page.locator('.progress')).toContainText('1 / 12 步')
  await expect(page.locator('.progress')).toContainText('2 / 12 步',{timeout:3000})
 })
 test('按母版分组推进，完成后翻页，动画模式与连续阅读可切换',async({page})=>{
  await page.goto('/#/focus/13')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  const slide=page.locator('.stage .slide')
  const step=page.locator('.progress')
  const num=page.getByLabel('页码')
@@ -43,15 +44,15 @@ test('按母版分组推进，完成后翻页，动画模式与连续阅读可�
  await slide.click()
  await expect(step).toContainText('2 / 9 步')
  await page.keyboard.press('Home')
- await page.getByLabel('动画模式').selectOption('off')
+ await animation(page,'off')
  await expect(page.locator('.stage .animated')).toHaveCount(0)
  await slide.click()
  await expect(num).toHaveValue('2')
  await expect(slide.locator('.plain')).toBeVisible()
- await page.getByLabel('动画模式').selectOption('auto')
+ await animation(page,'auto')
  await expect(slide.locator('.plain')).toBeHidden()
  await expect(slide.locator('.plain')).toBeVisible({timeout:5000})
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  await expect(slide.locator('.plain')).toBeHidden()
  await page.keyboard.press('Space')
  await page.keyboard.press('Space')
@@ -66,7 +67,7 @@ test('按母版分组推进，完成后翻页，动画模式与连续阅读可�
 })
 test('页末图解在主内容动画结束后再逐逻辑步展开',async({page})=>{
  await page.goto('/#/focus/10')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  const progress=page.locator('.progress')
  await expect(progress).toContainText('1 / 9 步')
  const svg=page.locator('.stage .slide .svg-box svg').first()
@@ -142,7 +143,7 @@ test('页末图解在主内容动画结束后再逐逻辑步展开',async({page}
 })
 test('计网理论总复习的 SVG 按知识点顺序手动分步播放',async({page})=>{
  await page.goto('/#/review/106')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  const progress=page.locator('.progress')
  await expect(progress).toContainText('1 / 16 步')
  const svg=page.locator('.stage .slide .svg-box svg').first()
@@ -213,7 +214,7 @@ test('计网理论总复习的 SVG 按知识点顺序手动分步播放',async({
 })
 test('上一步会收回当前 SVG 逻辑步并支持再次播放',async({page})=>{
  await page.goto('/#/review/106')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  const progress=page.locator('.progress')
  await expect(progress).toContainText('1 / 16 步')
  for(let i=0;i<4;i++)await page.keyboard.press('Space')
@@ -267,7 +268,7 @@ test('自动播放时 SVG 每个逻辑步单独推进',async({page})=>{
 })
 test('上一页跳过 SVG 分步并完整显示整页',async({page})=>{
  await page.goto('/#/review/106')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  const progress=page.locator('.progress')
  await expect(progress).toContainText('1 / 16 步')
  await page.getByTitle('下一页').click()
@@ -285,7 +286,7 @@ test('上一页跳过 SVG 分步并完整显示整页',async({page})=>{
 })
 test('底部上一页按钮跳过动画并完整显示上一页',async({page})=>{
  await page.goto('/#/focus/13')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  await page.getByTitle('下一页').click()
  await expect(page.getByLabel('页码')).toHaveValue('14')
  await expect(page.locator('.progress')).toContainText('1 / 9 步')
@@ -302,7 +303,7 @@ test('底部上一页按钮跳过动画并完整显示上一页',async({page})=>
 })
 test('鼠标书写与擦除不触发演示',async({page})=>{
  await page.goto('/#/focus/6')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  await page.getByTitle('批注工具').click()
  await page.getByTitle('蓝色').click()
  const ink=page.locator('.stage .ink')
@@ -316,7 +317,7 @@ test('鼠标书写与擦除不触发演示',async({page})=>{
 test('触屏轻点推进，滑动跳页',async({browser})=>{
  const page=await browser.newPage({hasTouch:true,viewport:{width:844,height:390}})
  await page.goto('/#/focus/3')
- await page.getByLabel('动画模式').selectOption('click')
+ await animation(page,'click')
  await page.locator('.stage .slide').tap()
  await expect(page.locator('.progress')).toContainText('2 / 4 步')
  const session=await page.context().newCDPSession(page)

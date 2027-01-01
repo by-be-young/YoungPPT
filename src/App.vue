@@ -1,7 +1,8 @@
 <script setup>
 import {ref,computed,onMounted,onUnmounted,watch} from 'vue'
-import {Clock3,Star,Search,Settings,BookOpen,PanelLeft,ChevronLeft,ChevronRight,ChevronDown,Play,Layers,LayoutGrid,List,X,Sparkles,ArrowUpRight,SlidersHorizontal,SearchX,LibraryBig} from '@lucide/vue'
-import {decks,favorites,recent,animationMode,layout,mode,pinned,saved} from './data'
+import {Clock3,Star,Search,Settings,BookOpen,PanelLeft,ChevronLeft,ChevronRight,Play,Layers,LayoutGrid,List,X,Sparkles,ArrowUpRight,SlidersHorizontal,SearchX,LibraryBig} from '@lucide/vue'
+import {decks,favorites,recent,animationMode,animationOptions,playbackRate,speedOptions,layout,mode,pinned,saved} from './data'
+import ChoiceMenu from './ChoiceMenu.vue'
 import Slide from './Slide.vue'
 import Reader from './Reader.vue'
 import {TONES} from './palette.js'
@@ -17,10 +18,13 @@ const categories=[...new Set(decks.map(d=>d.category))]
 const featured=decks.filter(d=>d.featured).sort((a,b)=>a.featured-b.featured)
 const pick=ref(0)
 const hero=computed(()=>featured[pick.value])
-const tab=ref('文稿库'),query=ref(''),sort=ref('最近更新'),tag=ref(''),popup=ref(''),search=ref()
+const tab=ref('文稿库'),query=ref(''),sort=ref('最近更新'),tag=ref(''),search=ref()
 const dialog=ref(),modal=ref('')
 const collapsed=saved('collapse',false),drawer=ref(false)
 const tags=[...new Set(decks.flatMap(d=>d.tags))]
+const sortOptions=['最近更新','名称排序','页数最多','最近浏览'].map(value=>({value,label:value}))
+const tagOptions=['',...tags].map(value=>({value,label:value||'全部标签'}))
+const modeOptions=[{value:'single',label:'单页演示'},{value:'scroll',label:'连续阅读'}]
 const home=computed(()=>tab.value==='文稿库'&&!query.value.trim()&&!tag.value)
 const items=computed(()=>{
   let list=decks.filter(d=>(tab.value==='文稿库'||tab.value===d.category||
@@ -33,7 +37,7 @@ const items=computed(()=>{
 })
 function choose(t){
   tab.value=t
-  tag.value=query.value=popup.value=''
+  tag.value=query.value=''
   sort.value=t==='最近浏览'?t:'最近更新'
   drawer.value=false
   window.scrollTo(0,0)
@@ -52,7 +56,7 @@ function toggleMenu(){
 }
 function keys(e){
   if(activeDeck.value||dialog.value?.open)return
-  if(e.key==='Escape'){popup.value='';drawer.value=false;search.value?.blur()}
+  if(e.key==='Escape'){drawer.value=false;search.value?.blur()}
   if(e.key==='/'&&document.activeElement!==search.value&&!e.ctrlKey&&!e.metaKey){e.preventDefault();search.value?.focus()}
 }
 function openDeck(d,first=false){
@@ -63,7 +67,7 @@ onUnmounted(()=>window.removeEventListener('keydown',keys))
 </script>
 <template>
 <Reader v-if="activeDeck" :key="activeDeck.id" :deck="activeDeck" :url="url"/>
-<div v-show="!activeDeck" class="library" :class="{collapsed,drawer}" @click="popup=''">
+<div v-show="!activeDeck" class="library" :class="{collapsed,drawer}">
   <div class="veil" v-if="drawer" @click="drawer=false"></div>
   <aside class="sidebar">
     <button class="logo" @click="choose('文稿库')"><img src="/brand.svg" width="37" alt="">YoungPPT</button>
@@ -106,18 +110,8 @@ onUnmounted(()=>window.removeEventListener('keydown',keys))
     <div class="toolbar">
       <h2>{{query.trim()?'搜索结果':tab==='文稿库'?'全部文稿':tab}}</h2><span class="count">{{items.length}}</span>
       <div class="grow"></div>
-      <div class="relative">
-        <button class="sort" title="排序" @click.stop="popup=popup==='sort'?'':'sort'">{{sort}}<ChevronDown/></button>
-        <div class="dropdown" v-if="popup==='sort'">
-          <button v-for="s in ['最近更新','名称排序','页数最多','最近浏览']" :class="{active:s===sort}" @click="sort=s">{{s}}</button>
-        </div>
-      </div>
-      <div class="relative">
-        <button class="filter" title="筛选" :class="{active:tag}" @click.stop="popup=popup==='tag'?'':'tag'"><SlidersHorizontal/><span>筛选</span></button>
-        <div class="dropdown tags" v-if="popup==='tag'">
-          <button v-for="t in ['',...tags]" :class="{active:t===tag}" @click="tag=t">{{t||'全部标签'}}</button>
-        </div>
-      </div>
+      <ChoiceMenu class="sort" v-model="sort" label="排序" :options="sortOptions"/>
+      <ChoiceMenu class="filter" :class="{filtered:tag}" v-model="tag" label="筛选" caption="筛选" :options="tagOptions"><SlidersHorizontal/></ChoiceMenu>
       <div class="views">
         <button class="icon" title="网格视图" :class="{active:layout==='grid'}" @click="layout='grid'"><LayoutGrid/></button>
         <button class="icon" title="列表视图" :class="{active:layout==='list'}" @click="layout='list'"><List/></button>
@@ -144,8 +138,9 @@ onUnmounted(()=>window.removeEventListener('keydown',keys))
   <dialog ref="dialog" @click.self="dialog.close()">
     <div class="sheet"><header><h2>{{modal}}</h2><button class="icon" title="关闭" @click="dialog.close()"><X/></button></header>
     <template v-if="modal==='偏好设置'">
-      <label>打开文稿时<select v-model="mode"><option value="single">单页演示</option><option value="scroll">连续阅读</option></select></label>
-      <label>单页演示动画<select v-model="animationMode"><option value="click">点击分步</option><option value="auto">自动播放</option><option value="off">关闭动画</option></select></label>
+      <div class="preference">打开文稿时<ChoiceMenu v-model="mode" label="打开文稿时" :options="modeOptions"/></div>
+      <div class="preference">单页演示动画<ChoiceMenu v-model="animationMode" label="单页演示动画" :options="animationOptions"/></div>
+      <div class="preference">自动播放速度<ChoiceMenu v-model="playbackRate" label="自动播放速度" :options="speedOptions"/></div>
       <label>固定页面目录<input type="checkbox" v-model="pinned"></label>
       <p>偏好、阅读进度和收藏保存在当前浏览器。</p>
     </template>

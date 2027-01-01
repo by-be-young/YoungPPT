@@ -1,8 +1,9 @@
 <script setup>
 import {ref,reactive,computed,onMounted,onUnmounted,nextTick,watch} from 'vue'
 import {ChevronLeft,ChevronRight,ArrowLeft,PanelLeft,Pin,PinOff,Maximize,Minimize,Presentation,Rows2,WandSparkles,Timer,X,StepBack,StepForward} from '@lucide/vue'
+import ChoiceMenu from './ChoiceMenu.vue'
 import Slide from './Slide.vue'
-import {recent,pinned,mode,animate,animationMode,stepSeconds} from './data'
+import {recent,pinned,mode,animate,animationMode,playbackRate,animationOptions,speedOptions} from './data'
 import {timeline} from './teaching.js'
 import './reader.css'
 import Ink from './Ink.vue'
@@ -25,21 +26,7 @@ const stage=ref(),reader=ref(),toc=ref()
 const scrolling=computed(()=>mode.value==='scroll')
 const step=ref(1)
 const quiet=ref(false)
-const intervalDialog=ref(),editingInterval=ref(false),draftSeconds=ref('')
-function editInterval(){
- draftSeconds.value=stepSeconds.value??''
- editingInterval.value=true
- intervalDialog.value.showModal()
-}
-function closeInterval(){
- // 原生 close 事件会延后派发，当前步骤应从关闭操作开始重新计时。
- intervalDialog.value.close()
- editingInterval.value=false
-}
-function applyInterval(){
- stepSeconds.value=draftSeconds.value===''?null:draftSeconds.value
- closeInterval()
-}
+const choosing=ref(false)
 const settled=ref(false)
 const readyTotals=reactive({})
 const pageMeta=computed(()=>deck.pages[page.value-1])
@@ -59,9 +46,9 @@ watch(steps,total=>{
  if(settled.value)step.value=total
  else if(step.value>total)step.value=total
 })
-watch([page,step,animationMode,mode,armed,quiet,pageReady,editingInterval,stepSeconds],(_,__,cleanup)=>{
- if(!pageReady.value||animationMode.value!=='auto'||step.value>=steps.value||armed.value||quiet.value||editingInterval.value)return
- const delay=stepSeconds.value===null?sequence.value.delays[step.value-1]:stepSeconds.value*1000
+watch([page,step,animationMode,mode,armed,quiet,pageReady,choosing,playbackRate],(_,__,cleanup)=>{
+ if(!pageReady.value||animationMode.value!=='auto'||step.value>=steps.value||armed.value||quiet.value||choosing.value)return
+ const delay=sequence.value.delays[step.value-1]/playbackRate.value
  const timer=setTimeout(()=>step.value++,delay)
  cleanup(()=>clearTimeout(timer))
 },{immediate:true})
@@ -79,7 +66,7 @@ const visible=computed(()=>deck.pages.map((p,i)=>({...p,n:i+1})).filter(p=>scrol
 function clearChromeTimer(){clearTimeout(chromeTimer);chromeTimer=null}
 function scheduleChromeHide(){
  clearChromeTimer()
- if(!full.value||!chrome.value||palette.value||menuOpen.value||editingInterval.value)return
+ if(!full.value||!chrome.value||palette.value||menuOpen.value||choosing.value)return
  chromeTimer=setTimeout(()=>{if(full.value&&!palette.value&&!menuOpen.value)chrome.value=false},3500)
 }
 function showChrome(){
@@ -148,14 +135,14 @@ function toggleMenu(){
  open.value=!open.value
 }
 function closeMenu(){menuOpen.value=false}
-watch([palette,menuOpen,editingInterval],()=>{if(full.value&&chrome.value)scheduleChromeHide()})
+watch([palette,menuOpen,choosing],()=>{if(full.value&&chrome.value)scheduleChromeHide()})
 function openMenuAt(x,y){
  const w=Math.min(220,innerWidth-16),h=Math.min(286,innerHeight-16)
  menuPos.value={x:Math.max(8,Math.min(x,innerWidth-w-8)),y:Math.max(8,Math.min(y,innerHeight-h-8))}
  menuOpen.value=true
 }
 function contextMenu(e){
- if(e.target.closest('input,select,.ctx-menu,dialog'))return
+ if(e.target.closest('input,.ctx-menu,.choice'))return
  e.preventDefault()
  const touch=press
  cancelPress()
@@ -204,7 +191,7 @@ watch(full,isFull=>{
  nextTick(()=>{align();if(!isFull)locateToc()})
 })
 function keys(e){
- if(editingInterval.value||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select'))return
+ if(choosing.value||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('input,select'))return
  if(e.key==='Escape'){
    if(menuOpen.value)closeMenu()
    else if(palette.value)palette.value=false
@@ -227,6 +214,7 @@ function suppressNextClick(){
 }
 function start(e){
  swipe=null
+ if(choosing.value)return
  if(e.pointerType==='touch'&&e.isPrimary&&!armed.value&&e.button===0&&e.target.closest('.stage')){
    cancelPress()
    press={id:e.pointerId,x:e.clientX,y:e.clientY}
@@ -293,37 +281,10 @@ onUnmounted(()=>{
   <button class="tool" :title="scrolling?'切换单页演示':'切换连续阅读'" @click="mode=scrolling?'single':'scroll'">
    <Presentation v-if="scrolling"/><Rows2 v-else/><span>{{scrolling?'单页演示':'连续阅读'}}</span>
   </button>
-  <label v-if="!scrolling" class="animation-mode"><WandSparkles/>
-    <select aria-label="动画模式" v-model="animationMode" @change="$event.target.blur()">
-     <option value="click">点击分步</option><option value="auto">自动播放</option><option value="off">关闭动画</option>
-    </select>
-  </label>
-  <button v-if="!scrolling&&animationMode==='auto'" class="interval-trigger" title="自动播放间隔" aria-label="自动播放间隔" aria-haspopup="dialog" @click="editInterval">
-   <Timer/><span>{{stepSeconds===null?'间隔':stepSeconds+' 秒'}}</span>
-  </button>
+  <ChoiceMenu v-if="!scrolling" class="animation-mode" label="动画模式" v-model="animationMode" :options="animationOptions" @open="choosing=$event"><WandSparkles/></ChoiceMenu>
+  <ChoiceMenu v-if="!scrolling&&animationMode==='auto'" class="speed" label="自动播放速度" v-model="playbackRate" :options="speedOptions" @open="choosing=$event"><Timer/></ChoiceMenu>
   <button class="icon" :title="full?'退出全屏':'全屏演示'" @click="fullscreen"><Minimize v-if="full"/><Maximize v-else/></button>
  </header>
- <dialog ref="intervalDialog" class="interval-dialog" aria-labelledby="interval-title" @click.self="closeInterval" @cancel.prevent="closeInterval">
-  <form @submit.prevent="applyInterval">
-   <header>
-    <Timer/><h3 id="interval-title">自动播放间隔</h3>
-    <button type="button" class="icon" aria-label="关闭间隔设置" @click="closeInterval"><X/></button>
-   </header>
-   <div class="interval-presets">
-    <button type="button" :aria-pressed="draftSeconds===''" @click="draftSeconds=''">跟随文稿</button>
-    <button type="button" v-for="s in [1,2,3,5]" :key="s" :aria-pressed="draftSeconds===s" @click="draftSeconds=s">{{s}} 秒</button>
-   </div>
-   <label>每步间隔
-    <input v-model.number="draftSeconds" aria-label="每步间隔（秒）" type="number" min="0.5" max="60" step="0.01" inputmode="decimal" placeholder="0.5～60">
-    秒
-   </label>
-   <p>{{draftSeconds===''?'保留文稿原有的读题和讲解时间。':'固定间隔适用于所有文稿，包括图解和答题停顿。'}}播完一页后，请手动翻页。</p>
-   <footer>
-    <button type="button" class="tool" @click="closeInterval">取消</button>
-    <button type="submit" class="primary">应用</button>
-   </footer>
-  </form>
- </dialog>
  <div class="reader-body">
   <div class="veil" v-if="open&&!pinned&&!full" @click="open=false"></div>
   <aside class="toc" v-if="open&&!full" :class="{floating:!pinned}">

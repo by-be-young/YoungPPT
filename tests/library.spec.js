@@ -1,6 +1,31 @@
 import {test,expect} from '@playwright/test'
+import {choose} from './menu.js'
 import {readdirSync,readFileSync} from 'node:fs'
 const decks=readdirSync('content').map(id=>JSON.parse(readFileSync('content/'+id+'/deck.json')))
+test('窄屏排序、筛选与偏好下拉框保持在视口内',async({page})=>{
+ await page.setViewportSize({width:320,height:540})
+ await page.goto('/')
+ await choose(page,'排序','页数最多')
+ await expect(page.locator('.card h3')).toHaveText([...decks].sort((a,b)=>b.pages.length-a.pages.length).map(d=>d.title))
+ const list=page.getByRole('listbox')
+ async function checkMenu(name){
+   await page.getByRole('combobox',{name,exact:true}).click()
+   await expect(list).toBeVisible()
+   await expect(list.getByRole('option',{selected:true})).toHaveCount(1)
+   const box=await list.boundingBox()
+   expect(box.x).toBeGreaterThanOrEqual(0)
+   expect(box.y).toBeGreaterThanOrEqual(0)
+   expect(box.x+box.width).toBeLessThanOrEqual(320)
+   expect(box.y+box.height).toBeLessThanOrEqual(540)
+   await page.keyboard.press('Escape')
+   await expect(list).toBeHidden()
+ }
+ await checkMenu('筛选')
+ await page.getByTitle('切换侧边栏').click()
+ await page.getByRole('button',{name:'偏好设置'}).click()
+ for(const label of ['打开文稿时','单页演示动画','自动播放速度'])await checkMenu(label)
+ await expect(page.getByRole('dialog')).toBeVisible()
+})
 test('文稿库与组合筛选', async({page})=>{
  await page.goto('/')
  const cards=page.locator('.card')
