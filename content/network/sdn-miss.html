@@ -2,9 +2,9 @@
   <small data-step="1" data-anim="fade">问题探究 / INQUIRY</small>
   <h1 data-step="1" data-anim="title">软件定义网络——流表匹配</h1>
   <div class="reasoning">
-    <article data-step="1" data-anim="left"><b>先想一想</b><p>设备收到一个分组，是否一定要把它交给 SDN 控制器？</p></article>
+    <article data-step="1" data-anim="left"><b>先想一想</b><p>上一页说控制器负责决策、设备负责执行，可设备拿到下发的规则后怎么用还没回答：收到一个分组，是否一定要把它交给 SDN 控制器？</p></article>
     <ol>
-      <li data-step="2" data-anim="right"><b>已经命中</b><span>流表把==匹配条件==与动作配对。目的前缀匹配时，按表项从端口 2 发出。</span></li>
+      <li data-step="2" data-anim="right"><b>已经命中</b><span>流表由控制器下发，把==匹配条件==与动作配对。目的地址命中某条表项时，按动作从端口 2 发出。</span></li>
       <li data-step="3" data-anim="right"><b>没有命中</b><span>看未命中的处理规则。设备可以丢弃，也可按配置上送控制器。</span></li>
     </ol>
   </div>

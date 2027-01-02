@@ -2,6 +2,6 @@
   <img data-step="1" data-anim="photo" class="study-art" src="art/rack.jpg" alt="多条以太网链路接入机柜内的网络设备">
   <small data-step="1" data-anim="fade">情境导入 / CONCEPT</small>
   <h1 data-step="1" data-anim="title">网络层——跨网访问的地址变化</h1>
-  <p class="lead" data-step="2" data-anim="up">笔记本通过无线网络访问校外服务器。到达校园网出口时，无线帧已经拆掉，数据却还要继续走。路由器依据什么选出口？试着在纸上分两行记录每一跳的==目的 IP==和==目的 MAC==。</p>
-  <aside class="plain" data-step="3" data-anim="note"><b>通俗批注</b>先假定途中没有地址转换。每条链路要找本段的接收接口，整份数据报仍要送到校外服务器。</aside>
+  <p class="lead" data-step="2" data-anim="up">前两章只解决一条链路内的帧交付；跨多个异构网络时该按什么地址选出口？笔记本通过无线网络访问校外服务器：到达校园网出口，无线帧已拆掉，数据还要继续走。试着在纸上分两行记录每一跳的==目的 IP==（最终收件人的网络层地址，第 2 章细讲）和==目的 MAC==（这一跳接收接口的链路层地址）。</p>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗批注</b>先假定途中没有地址转换（改写地址的 NAT 第 2 章细讲）。每条链路只找本段的接收接口，整份数据报始终要送到校外服务器。</aside>
 </section>

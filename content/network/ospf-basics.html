@@ -1,8 +1,9 @@
 <section class="term">
   <small data-step="1" data-anim="fade">术语注解 / TERM</small>
   <h1 data-step="1" data-anim="title">OSPF 协议——链路状态路由协议</h1>
-  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>OSPF 是域内==链路状态==协议。路由器收集链路状态通告（LSA），在区域内同步链路状态数据库（LSDB）。</p>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>RIP 跳数上限 15 且慢收敛，大规模网络需要另一条链路状态路线：</p>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>开放最短路径优先（OSPF）是域内==链路状态==协议。路由器收集链路状态通告（LSA），在区域内同步链路状态数据库（LSDB）。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>同一区域的路由器拿到同一张拓扑图，各自从自己的位置出发算路，所以转发表可以不同。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>每台路由器以自己为根，运行 [[Dijkstra]] 算法，按沿途链路代价之和选择路径。</p>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-ospf.svg" alt="区域内拓扑一致，每台路由器计算时选取的根不同。"><figcaption>区域内拓扑一致，每台路由器计算时选取的根不同。</figcaption></figure>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-ospf.svg" alt="区域 0.0.0.1 内拓扑一致，路由器 R1 等各自以自己为根计算最短路径树"><figcaption>区域 0.0.0.1 内拓扑一致，路由器（如 R1）以自己为根计算最短路径树。</figcaption></figure>
 </section>

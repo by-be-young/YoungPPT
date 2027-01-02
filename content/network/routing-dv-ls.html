@@ -1,14 +1,15 @@
 <section class="comparison rows-4">
   <small data-step="1" data-anim="fade">对比表格 / TABLE</small>
   <h1 data-step="1" data-anim="title">路由算法——距离向量与链路状态</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>动态路由要让路由器自己学路线，信息怎么传、路线怎么算只有两条典型思路：</p>
   <table>
     <thead><tr><th scope="col">比较维度</th><th scope="col">距离向量</th><th scope="col">链路状态</th></tr></thead>
     <tbody>
       <tr data-step="2" data-anim="wipe"><th scope="row">获取的依据</th><td>邻居报告的距离</td><td>区域内的拓扑与代价</td></tr>
-      <tr data-step="3" data-anim="wipe"><th scope="row">传播方式</th><td>邻居间交换距离向量</td><td>洪泛本地链路状态</td></tr>
+      <tr data-step="3" data-anim="wipe"><th scope="row">传播方式</th><td>邻居间交换距离向量</td><td>向全网扩散（洪泛）链路状态</td></tr>
       <tr data-step="4" data-anim="wipe"><th scope="row">计算方法</th><td>Bellman-Ford 递推</td><td>Dijkstra 最短路径树</td></tr>
-      <tr data-step="5" data-anim="wipe"><th scope="row">典型协议</th><td>RIP</td><td>OSPF</td></tr>
+      <tr data-step="5" data-anim="wipe"><th scope="row">典型协议</th><td>RIP（第 7 章）</td><td>OSPF（第 8 章）</td></tr>
     </tbody>
   </table>
-  <p data-step="6" data-anim="spotlight">距离向量比较==到邻居的代价加邻居报价==。链路状态先收集[[拓扑]]，再独立选路。</p>
+  <p data-step="6" data-anim="spotlight">距离向量比较==到邻居的代价加邻居报价==；链路状态先收集[[拓扑]]，把本地链路状态洪泛给全网，再独立选路。Bellman-Ford 与 Dijkstra 是两种算法的名字，下面两页用例子演算。</p>
 </section>

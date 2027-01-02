@@ -1,9 +1,10 @@
 <section class="terms">
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">组播路由——源树与共享树</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页说组播转发树可按源建也可共享，两种树的根和适用场合差在哪？</p>
   <div class="cards two">
-    <article data-step="2" data-anim="flip"><span>01</span><h2>源树</h2><p>以发送源为根。可以沿反向最短路径检查入口，在无成员的分支剪枝。</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>共享树</h2><p>多个源共用指向核心或汇聚点的树，减少按源维护的状态。</p></article>
+    <article data-step="2" data-anim="flip"><span>01</span><h2>源树</h2><p>以发送源为根。从源到接收者的路径反查入口，剪掉没有成员的分支。</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>共享树</h2><p>多个源共用一棵以汇合点（核心）为根的树，减少按源维护的状态。</p></article>
   </div>
   <p class="foot" data-step="4" data-anim="spotlight">==源树==与[[共享树]]按根区分。穿越不支持组播的链路还可借助单播隧道。</p>
 </section>

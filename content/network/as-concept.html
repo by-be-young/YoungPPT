@@ -1,8 +1,9 @@
 <section class="term">
   <small data-step="1" data-anim="fade">术语注解 / TERM</small>
   <h1 data-step="1" data-anim="title">自治系统——内部网关与外部网关</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页两种算法都能算路，可整个因特网有几亿条路由，全塞进一张表算得过来吗？</p>
   <p class="def" data-step="2" data-anim="left"><b>规范定义</b>自治系统（AS）是一组对外呈现统一路由策略、由一个技术管理实体管理的网络。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>外部网络需要知道从哪里能到达这些前缀，不必掌握这个系统内部的每条链路。</aside>
-  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>域内用 ==IGP==，如 RIP、OSPF。域间用外部网关协议，典型代表为 [[BGP]]。</p>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-scope.svg" alt="域间策略选出口，域内算法计算到该出口的路线。"><figcaption>域间策略选出口，域内算法计算到该出口的路线。</figcaption></figure>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>域内用内部网关协议 ==IGP==（如路由信息协议 RIP、开放最短路径优先 OSPF）；域间用外部网关协议（EGP），代表是 [[BGP]]（边界网关协议）。RIP、OSPF、BGP 在第 7～9 章逐章细讲。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-scope.svg" alt="到 203.0.113.0/24 的域间策略选出口，域内算法计算到该出口的路线"><figcaption>到 203.0.113.0/24 的域间策略选出口，域内算法计算到该出口的路线。</figcaption></figure>
 </section>

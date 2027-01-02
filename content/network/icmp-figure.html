@@ -1,9 +1,10 @@
 <section class="figure">
   <small data-step="1" data-anim="fade">图解 / FIGURE</small>
   <h1 data-step="1" data-anim="title">ICMP 协议——报文格式与封装</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>IP 采用尽最大努力交付，分组被丢弃或出错时，谁来通知源主机？</p>
   <figure data-step="2" data-anim="zoom"><img src="art/network-icmp.svg" alt="ICMP 报文作为 IP 数据报的数据部分：ICMP 首部 4 B（类型 1 B、代码 1 B、检验和 2 B）加 4 B 其余部分（内容取决于类型），后面是 ICMP 数据部分"></figure>
   <ul class="points">
-    <li data-step="3" data-anim="right"><span>ICMP 是((网络层))协议，报文封装在 ==IP 数据报== 中传送，协议号 1</span></li>
+    <li data-step="3" data-anim="right"><span>网际控制报文协议 ICMP 是((网络层))协议，报文封装在 ==IP 数据报== 中传送，协议号 1</span></li>
     <li data-step="4" data-anim="right"><span>ICMP 报文首部前 4 B 固定为类型、代码、检验和；__类型决定报文种类__</span></li>
     <li data-step="5" data-anim="right"><span>ICMP 报告((差错))或探询状态。图中源点抑制为历史类型，已废弃</span></li>
   </ul>

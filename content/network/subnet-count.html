@@ -1,13 +1,14 @@
 <section class="formula">
   <small data-step="1" data-anim="fade">核心公式 / FORMULA</small>
   <h1 data-step="1" data-anim="title">子网划分——子网数与可用主机数</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页学会按位与求网络地址，可借 k 位能划出多少子网、每网剩多少台主机？</p>
   <div class="eq" data-step="2" data-anim="zoom">\[S=2^k,\quad H=2^h-2\]</div>
   <ul class="vars">
     <li data-step="3" data-anim="pop"><b>\(k\)</b><span>从原主机号借用的位数</span></li>
     <li data-step="4" data-anim="pop"><b>\(h\)</b><span>剩余主机位数，本题至少两位</span></li>
     <li data-step="5" data-anim="pop"><b>\(S,H\)</b><span>等长子网数、每个子网可用主机数</span></li>
   </ul>
-  <aside class="plain" data-step="6" data-anim="up"><b>通俗解释</b>普通广播子网需保留首尾两个地址。子网号本身可以全 0 或全 1。</aside>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗解释</b>需要广播时，主机位全 0 与全 1 的地址要保留，不能分配。子网号本身可以全 0 或全 1。</aside>
   <footer data-step="7" data-anim="spotlight"><b>口诀</b><span>算子网数看==借位==，算主机数看==剩余位==。</span></footer>
   <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-mask.svg" alt="每个 /26 有 64 个地址，普通子网可分配 62 个。"><figcaption>每个 /26 有 64 个地址，普通子网可分配 62 个。</figcaption></figure>
 </section>

@@ -1,6 +1,7 @@
 <section class="term">
   <small data-step="1" data-anim="fade">术语注解 / TERM</small>
   <h1 data-step="1" data-anim="title">IPv4 首部——长度与片偏移单位</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页只写了字段的位宽，字段里的数值要乘上单位才是字节数：</p>
   <p class="def" data-step="2" data-anim="left"><b>规范定义</b>首部长度每单位 ==4 B==，总长度每单位 ==1 B==，片偏移每单位 [[8 B]]。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>先把字段值还原为字节，再做减法。片偏移只从原数据的第一个字节起算。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>首部长度为 6、总长度为 124 时，数据长 \(124-6\times4=100\) B。偏移 175 对应起点 1400 B。</p>

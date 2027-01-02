@@ -1,6 +1,7 @@
 <section class="figure">
   <small data-step="1" data-anim="fade">图解 / FIGURE</small>
   <h1 data-step="1" data-anim="title">路由聚合——CIDR 构成超网</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>划分子网把大块拆小，路由表条目随之增加；把同出口的连续前缀反向合并成一条，就是路由聚合：</p>
   <figure data-step="2" data-anim="zoom"><img src="art/aggregation.svg" alt="四个 /21 网络 57.6.96.0/21、57.6.104.0/21、57.6.112.0/21、57.6.120.0/21 的第 3 字节前 3 位同为 011，共同前缀长度为 19，聚合为 57.6.96.0/19"></figure>
   <ul class="points">
     <li data-step="3" data-anim="right"><span>把多个网络前缀合并成一个更短前缀，称==路由聚合==（构成超网）</span></li>

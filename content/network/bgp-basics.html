@@ -1,7 +1,8 @@
 <section class="term">
   <small data-step="1" data-anim="fade">术语注解 / TERM</small>
   <h1 data-step="1" data-anim="title">BGP 协议——域间可达性</h1>
-  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>BGP 在自治系统之间交换==前缀可达性==和路径属性。域间选路要满足本地策略。</p>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>OSPF 解决 AS 内部的选路，可 AS 与 AS 之间该交换什么、按什么规则选路？</p>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>边界网关协议（BGP）在自治系统之间交换==前缀可达性==和路径属性（如经过了哪些 AS）。域间选路要满足本地策略。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>外部邻居通告能到哪些网络、要经过哪些 AS。内部的每条链路如何连接，可以留在域内。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>BGP 支持 CIDR。初始交换允许通告的路由，此后主要做[[增量更新]]。</p>
 </section>

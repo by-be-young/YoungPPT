@@ -1,11 +1,11 @@
 <section class="practice">
   <small data-step="1" data-anim="fade">随堂练习 / PRACTICE</small>
   <h1 data-step="1" data-anim="title">RIP 更新——不可达通告</h1>
-  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>R 到 N 的距离为 4，下一跳 X。X 通告 N 的距离为 16。随后 Y 通告距离为 5。按单位代价，R 先后怎样更新？</span></p>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>R1 到 10.2.0.0/16 的距离为 4，下一跳 R2。R2 通告该网络距离为 16。随后 R3 通告距离为 5。按单位代价，R1 先后怎样更新？</span></p>
   <ol>
     <li data-step="2" data-anim="left"><strong>提示</strong><span>分两次处理。先查第一条通告的来源。</span></li>
-    <li data-step="3" data-anim="left"><strong>解答</strong><span>X 是当前下一跳，旧项标为==不可达==。Y 提供可用路线，代价为 5+1。</span></li>
-    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>先置 16，再改为 [[6/Y]]。不能继续使用经 X 的距离 4。</span></li>
+    <li data-step="3" data-anim="left"><strong>解答</strong><span>R2 是当前下一跳，旧项标为==不可达==。R3 提供可用路线，代价为 5+1。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>先置 16，再改为 [[6/R3]]。不能继续使用经 R2 的距离 4。</span></li>
   </ol>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-rip.svg" alt="收到当前下一跳的不可达通告后，旧表项不能继续使用。"><figcaption>收到当前下一跳的不可达通告后，旧表项不能继续使用。</figcaption></figure>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-rip.svg" alt="R2 通告到 10.2.0.0/16 距离为 16 后旧表项失效，随后改经 R3，距离变为 6。"><figcaption>R2 通告到 10.2.0.0/16 距离 16 后旧表项失效，随后改经 R3（距离 6）。</figcaption></figure>
 </section>

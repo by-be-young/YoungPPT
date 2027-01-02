@@ -1,6 +1,7 @@
 <section class="term">
   <small data-step="1" data-anim="fade">术语注解 / TERM</small>
   <h1 data-step="1" data-anim="title">网络地址转换——NAT 的作用与局限</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页看懂了 NAT 怎样改写地址，可它为何能节省公网地址、又留下什么麻烦？</p>
   <p class="def" data-step="2" data-anim="left"><b>规范定义</b>基本 NAT 映射内外地址。NAPT 进一步借助==端口号==，让多个内网端点共享一个公网地址。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>如果外部发来一条新连接，网关没有匹配记录，也没有预设规则，就不知道该交给哪台主机。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>节省公网地址的代价是((维护映射状态))。要提供入站服务，可为指定端口配置静态映射。</p>

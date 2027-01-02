@@ -1,11 +1,12 @@
 <section class="figure">
   <small data-step="1" data-anim="fade">图解 / FIGURE</small>
   <h1 data-step="1" data-anim="title">网络层协议——TCP/IP 协议栈定位</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>前面确定了网络层负责跨网送分组，还要说清它依赖哪些协议分工完成：</p>
   <figure data-step="2" data-anim="zoom"><img src="art/network-stack.svg" alt="TCP/IP 协议栈中网络层的位置：IP 居中，ARP、ICMP、IGMP 辅助，向上承载 TCP/UDP，向下使用数据链路层与物理层"></figure>
   <ul class="points">
-    <li data-step="3" data-anim="right"><span>IP 接收 TCP 报文段或 UDP 用户数据报，下一跳可换用其他链路。</span></li>
-    <li data-step="4" data-anim="right"><span>ICMP 报告差错，IGMP 管理组播成员。两者都由 ==IP== 承载。</span></li>
-    <li data-step="5" data-anim="right"><span>ARP 查询本地链路的地址映射，请求直接放入[[链路层帧]]。</span></li>
+    <li data-step="3" data-anim="right"><span>IP 接收 TCP 报文段或 UDP 用户数据报（TCP、UDP 是传输层的两个协议，后续课程细讲），下一跳可换用其他链路。</span></li>
+    <li data-step="4" data-anim="right"><span>ICMP 报告差错，IGMP 管理组播成员（一对多发送）。两者都由 ==IP== 承载，第 4、11 章细讲。</span></li>
+    <li data-step="5" data-anim="right"><span>ARP 查询本地链路的地址映射，请求直接放入[[链路层帧]]，第 4 章细讲。</span></li>
   </ul>
-  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>判断封装时，从帧往里读。先找到 IP 首部，才有必要继续查它的协议字段。</aside>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>协议栈就是分层排好的一叠协议：数据从上往下逐层封装，每层只读自己那一层的首部。判断封装时，从帧往里读——先找到 IP 首部，才有必要继续查它的协议字段。</aside>
 </section>

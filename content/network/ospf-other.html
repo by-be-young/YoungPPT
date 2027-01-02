@@ -2,7 +2,7 @@
   <small data-step="1" data-anim="fade">问题探究 / INQUIRY</small>
   <h1 data-step="1" data-anim="title">OSPF 收敛——故障后的路径重算</h1>
   <div class="reasoning">
-    <article data-step="1" data-anim="left"><b>先想一想</b><p>为何链路故障后，OSPF 通常比逐跳增加距离的 RIP 更快确定新路线？</p></article>
+    <article data-step="1" data-anim="left"><b>先想一想</b><p>上一页看到区域划分能限制拓扑范围。那链路故障后，为什么 OSPF 通常比逐跳增加距离的 RIP 更快确定新路线？</p></article>
     <ol>
       <li data-step="2" data-anim="right"><b>更新内容</b><span>路由器直接通告==链路状态变化==，邻居继续传播这一变化。</span></li>
       <li data-step="3" data-anim="right"><b>重算依据</b><span>各自修订拓扑，再运行最短路径算法，不必等待距离逐步涨到 16。</span></li>

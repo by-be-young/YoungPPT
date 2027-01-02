@@ -61,6 +61,26 @@ test('可选 page-art 图解条接受合法附件并拦截非法改动',()=>{
  const concept=readFileSync('content/focus/look.html','utf8')
  expect(()=>validate('content/focus/look.html','concept',{},concept.replace('</section>',block+'</section>'))).toThrow()
 })
+test('可选承接问题栏位接受合法前置句并拦截非法改动',()=>{
+ for(const [type,file] of [['term','term.html'],['terms3','terms3.html'],['figure','model.html'],['table','serial-parallel.html'],['flow','flow.html'],['formula','rate.html']]){
+  const path=(type==='term'||type==='terms3')?'content/template-guide/'+file:'content/focus/'+file
+  const html=readFileSync(path,'utf8')
+  const lead='\n  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>【承接问题】上一页留下了什么问题，本页为什么需要它。</p>'
+  const withLead=html.replace('</h1>','</h1>'+lead)
+  expect(withLead).not.toBe(html)
+  expect(()=>validate(path,type,{},withLead)).not.toThrow()
+  for(const bad of [
+   withLead.replace('data-anim="up"','data-anim="left"'),
+   withLead.replace('data-step="1"','data-step="2"'),
+   withLead.replace('【承接问题】上一页留下了什么问题，本页为什么需要它。',''),
+   withLead.replace('class="precede"','class="precede" style="color:red"'),
+  ]) expect(()=>validate(path,type,{},bad)).toThrow()
+ }
+ const concept=readFileSync('content/focus/look.html','utf8')
+ const block='<p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页留下了什么问题。</p>'
+ expect(()=>validate('content/focus/look.html','concept',{},concept.replace('</h1>','</h1>'+block))).toThrow()
+})
+
 test('新建和插页命令不会覆盖同名文件，且可指定莫兰迪主色',()=>{
  const cwd=mkdtempSync(join(tmpdir(),'youngppt-'))
  try{

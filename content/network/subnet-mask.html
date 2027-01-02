@@ -1,6 +1,7 @@
 <section class="figure">
   <small data-step="1" data-anim="fade">图解 / FIGURE</small>
   <h1 data-step="1" data-anim="title">子网掩码——按位与求网络地址</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页借出子网号后，路由器怎样从 32 位地址里一眼分出网络位和主机位？</p>
   <figure data-step="2" data-anim="zoom"><img src="art/subnet-mask.svg" alt="202.168.12.72/26 的子网掩码：前 26 位为 1、后 6 位为 0；末字节 72 与掩码 192 按位与得 64，网络地址 202.168.12.64，广播地址 202.168.12.127"></figure>
   <ul class="points">
     <li data-step="3" data-anim="right"><span>子网掩码前 1 后 0：==1 对应网络前缀==，0 对应主机位；掩码与 IP 地址((逐位相与))得到网络地址</span></li>

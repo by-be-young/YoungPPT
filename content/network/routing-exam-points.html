@@ -2,7 +2,7 @@
   <small data-step="1" data-anim="fade">问题探究 / INQUIRY</small>
   <h1 data-step="1" data-anim="title">路由协议——周期报文辨析</h1>
   <div class="reasoning">
-    <article data-step="1" data-anim="left"><b>先想一想</b><p>某设备每隔一段时间向邻居发消息。只凭周期性能断定它运行 RIP 吗？</p></article>
+    <article data-step="1" data-anim="left"><b>先想一想</b><p>上一页知道 RIP 约 30 s 周期通告，但 OSPF 也定期发 Hello，BGP 还会发 KEEPALIVE。某设备每隔一段时间向邻居发消息，只凭周期性能断定它运行 RIP 吗？</p></article>
     <ol>
       <li data-step="2" data-anim="right"><b>反例</b><span>OSPF 定期发 Hello，BGP 也可以发送 ==KEEPALIVE==。</span></li>
       <li data-step="3" data-anim="right"><b>判据</b><span>继续看负载。距离向量、链路状态通告和 AS 路径提供不同证据。</span></li>

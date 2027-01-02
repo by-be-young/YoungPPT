@@ -1,7 +1,8 @@
 <section class="term">
   <small data-step="1" data-anim="fade">术语注解 / TERM</small>
   <h1 data-step="1" data-anim="title">ICMP 差错报文——数据字段的内容</h1>
-  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>经典 ICMPv4 差错报文引用原数据报的==IP 首部==与数据开头的 [[8 B]]。实际设备可引用更多。</p>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页只说 ICMP 报告差错，可差错报文里还要带回什么，源主机才认得出是哪次通信出错？</p>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>IPv4 中的 ICMP 差错报文引用原数据报的==IP 首部==与数据开头的 [[8 B]]。实际设备可引用更多。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>只说转发失败，发送端无法判断哪次通信受影响。带回原报的开头，就能查到原来的两个端点。</aside>
-  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>原报若承载 UDP，前 8 B 已包含整个 UDP 首部。对于 TCP，只能看到端口和序号等起始字段。</p>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>原报若承载 UDP，前 8 B 已包含整个 UDP 首部。对于 TCP，只能看到端口等起始字段。</p>
 </section>

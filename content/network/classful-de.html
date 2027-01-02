@@ -1,10 +1,11 @@
 <section class="terms">
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">分类 IPv4 地址——D 类与 E 类</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页只讲完 A、B、C 三类单播地址，首字节 224 以后开头的地址留给谁？</p>
   <div class="cards two">
     <article data-step="2" data-anim="flip"><span>01</span><h2>D 类地址</h2><p>前缀 1110，范围 224.0.0.0～239.255.255.255，用作((组播))地址</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>E 类地址</h2><p>前四位 1111，240.0.0.0/4 为保留空间，全 1 地址另有广播用途</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>E 类地址</h2><p>前四位 1111，240 开头的地址段留作保留，全 1 地址另有广播用途</p></article>
   </div>
-  <p class="foot" data-step="4" data-anim="spotlight">A、B、C 是单播地址；==D 类用于组播==，((E 类保留))；判断类别只看第一个字节的前几位。</p>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-ipv4-class.svg" alt="A 到 E 五类地址前缀与范围"><figcaption>D 类前缀 1110 用于组播，E 类前缀 1111 保留，不划分网络号与主机号</figcaption></figure>
+  <p class="foot" data-step="4" data-anim="spotlight">A、B、C 是单播地址（一对一）；==D 类用于组播==（一对多，第 11 章细讲），((E 类保留))；判断类别只看第一个字节的前几位。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-ipv4-class.svg" alt="A 到 E 五类地址前缀与范围"><figcaption>D 类前缀 1110 用作组播（一对多）地址，E 类前缀 1111 保留</figcaption></figure>
 </section>

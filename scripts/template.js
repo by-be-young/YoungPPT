@@ -3,7 +3,8 @@ import {readFileSync,readdirSync,existsSync} from 'node:fs'
 import assert from 'node:assert/strict'
 import katex from 'katex'
 
-const templates=new Map(readdirSync('templates').filter(f=>f.endsWith('.html')).map(file=>[file.slice(0,-5),parseFragment(readFileSync('templates/'+file,'utf8'))]))
+const templates=new Map(readdirSync('templates').filter(f=>f.endsWith('.html')).map(file=>[file.slice(0,-5),readFileSync('templates/'+file,'utf8')]))
+const LEAD=/[ \t]*<p class="precede"[\s\S]*?<\/p>[ \t]*\n?/
 const photos=readFileSync('docs/sources/photos.md','utf8')
 const diagrams=existsSync('docs/sources/diagrams.md')?readFileSync('docs/sources/diagrams.md','utf8'):''
 const children=n=>n.childNodes.filter(c=>c.nodeName!=='#text'||c.value.trim())
@@ -71,10 +72,11 @@ function extractPageArt(doc,path,type){
 const keysEmpty=n=>Object.keys(attributes(n)).length===0
 
 export function validate(path,type,deck,source=readFileSync(path,'utf8')){
- const expected=templates.get(type)
- const fields={}
+ const template=templates.get(type)
  const ok=(v,msg)=>assert(v,path+' ['+type+'] '+msg)
- ok(expected,'未知模板')
+ const fields={}
+ ok(template,'未知模板')
+ const expected=parseFragment(source.includes('class="precede"')?template:template.replace(LEAD,''))
  ok(!/\{\{[^{}]+\}\}/.test(source)&&!source.includes('{{'),'存在未填占位符')
  function match(pattern,value){
    const slots=pattern.match(/{{.+?}}/g)||[]

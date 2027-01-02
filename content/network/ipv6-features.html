@@ -1,14 +1,15 @@
 <section class="terms">
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">IPv6 主要特点——地址、首部与分片</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页只说明 IPv6 用 128 位地址解决耗尽，它在首部、分片和配置上还改了什么？</p>
   <div class="cards six">
     <article data-step="2" data-anim="flip"><span>01</span><h2>地址扩展</h2><p>每个地址由 32 位扩为 ==128 位==</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>定长首部</h2><p>基本首部固定 40 B，选项移入扩展首部</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>定长首部</h2><p>基本首部固定 40 B，选项移入扩展首部（基本首部后的可选部分）</p></article>
     <article data-step="4" data-anim="flip"><span>03</span><h2>校验变化</h2><p>基本首部取消首部检验和</p></article>
     <article data-step="5" data-anim="flip"><span>04</span><h2>分片位置</h2><p>只有[[源主机]]能分片，路由器不再分片</p></article>
-    <article data-step="6" data-anim="flip"><span>05</span><h2>地址配置</h2><p>可结合前缀通告自动生成地址</p></article>
-    <article data-step="7" data-anim="flip"><span>06</span><h2>流量标记</h2><p>通信量类与流标签帮助区分流量</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>地址配置</h2><p>支持自动配置地址，做到即插即用</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>流量标记</h2><p>用通信量类与流标签区分流量类型与优先级</p></article>
   </div>
-  <p class="foot" data-step="8" data-anim="spotlight">路由器遇到过大的 IPv6 分组会丢弃，并通过 ICMPv6 通知源端调整。</p>
+  <p class="foot" data-step="8" data-anim="spotlight">路由器遇到过大的 IPv6 分组会丢弃，并通过 ICMPv6（IPv6 的差错报告协议）通知源端调整。</p>
   <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-ipv6.svg" alt="IPv6 基本首部 40 B 字段布局"><figcaption>IPv6 首部固定 40 B、地址 128 位，去掉首部检验和，分片交给源主机</figcaption></figure>
 </section>

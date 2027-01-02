@@ -1,6 +1,7 @@
 <section class="figure">
   <small data-step="1" data-anim="fade">图解 / FIGURE</small>
   <h1 data-step="1" data-anim="title">移动 IP 通信——归属网络与外部网络</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页给出五个角色，主机进入外部网络后具体怎样注册、封装转发和解封？</p>
   <figure data-step="2" data-anim="zoom"><img src="art/network-mobile-ip.svg" alt="归属网络 131.8.0.0/16 中的移动结点 A 永久地址 131.8.6.7 移入外部网络 15.0.0.0/8，获得转交地址 15.5.6.7；归属代理把发往永久地址的数据报封装成隧道发往转交地址，由外部代理解封交付"></figure>
   <ul class="points">
     <li data-step="3" data-anim="right"><span>采用外部代理模式时，移动结点进入外部网络后，通过外部代理发送==注册报文==，把永久地址与转交地址绑定在归属代理</span></li>

@@ -74,7 +74,7 @@
 | 31 | nat-limit.html | term | 网络地址转换——NAT 的作用与局限 | 入站新连接为什么可能无法交付？ | 说明 NAT 节省地址的作用与破坏端到端透明性的局限 | nat-example | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
 | 32 | nat-return.html | practice | 地址转换——回包的目的端口 | 两个内网端点共用公网地址，回包交给谁？ | 按端口逆查映射 | nat-example | 独立答案与验算 | 1(18s) → 2(6.5s) → 3(6.5s) → 4 |  |
 | 33 | summary-02.html | map5 | IPv4 地址——考点梳理 | 32 位 IPv4 地址如何划分为网络号与主机号，特殊地址各有何用途？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6 |  |
-| 34 | chapter-cover-03.html | divider | 子网划分与 CIDR | 借用主机位划分子网后，怎样用掩码、前缀与最长前缀匹配确定网络？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
+| 34 | chapter-cover-03.html | divider | 子网划分与 CIDR | 把主机位借出一部分划分子网后，怎样用掩码和前缀判断一个地址属于哪个网络？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
 | 35 | chapter-03.html | map4 | 子网划分与 CIDR：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 地址块 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
 | 36 | subnet-need.html | term | 子网划分——三级 IPv4 地址结构 | 子网号从哪几位借来？ | 说明子网号插入位置与子网划分的对外透明性 | ipv4-address | nw-mask.svg | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4(6.4s) |  |
 | 37 | subnet-mask.html | figure | 子网掩码——按位与求网络地址 | 前缀与主机号的分界在哪里？ | 沿 `art/subnet-mask.svg` 完成 202.168.12.72/26 的按位与 | subnet-need | subnet-mask.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
@@ -92,7 +92,7 @@
 | 49 | longest-prefix-example.html | example | 最长前缀匹配——下一跳路由选择例题 | 为什么更长的 /22 不能入选？ | 对 132.19.237.5 逐项匹配并选 R2 | subnet-forward | banner-cidr-match-network.svg | 1(16s) → 2(6.5s) → 3(6.5s) → 4(6.5s) → 5(6.5s) | 3 先排除没有命中的长前缀 / 4 只在命中项里比较长度 |
 | 50 | lpm-check.html | practice | 最长前缀匹配——边界地址 | 相邻两个地址会从不同出口转发吗？ | 列出两个地址分别命中的全部前缀 | longest-prefix-example | nw-lpm.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) |  |
 | 51 | summary-03.html | map6 | 子网划分与 CIDR——考点梳理 | 借用主机位划分子网后，怎样用掩码、前缀与最长前缀匹配确定网络？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6(3.3s) → 7 |  |
-| 52 | chapter-cover-04.html | divider | 地址解析与辅助协议 | IP 地址如何解析为 MAC 地址，DHCP 与 ICMP 又各自解决什么问题？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
+| 52 | chapter-cover-04.html | divider | 地址解析与辅助协议 | IP 地址怎样找到对应的 MAC 地址，主机又怎样自动取得地址、网络怎样报告差错？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
 | 53 | chapter-04.html | map4 | 地址解析与辅助协议：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 辅助协议 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
 | 54 | gateway.html | recall | 跨网交付——首帧的接收者 | 目标在另一子网，先找谁的地址？ | 回访掩码和逐跳换帧 | 回访 subnet-mask、frame-hop | 判据与迁移 | 1(13s) → 2(6.5s) → 3 |  |
 | 55 | arp-figure.html | figure | ARP 协议——广播请求与单播应答 | 为什么请求用广播而应答通常用单播？ | 沿 `art/arp.svg` 复述请求广播、应答单播、写入缓存 | gateway | arp.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
@@ -110,7 +110,7 @@
 | 67 | protocol-compare.html | table3 | 辅助协议——ARP、DHCP、ICMP | 地址解析、配置和报错各由谁承担？ | 对照所属层次、封装方式与主要作用 | arp-figure、dhcp-term、icmp-figure | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
 | 68 | ttl-check.html | practice | ICMP 诊断——超时位置 | TTL 为 2 的报文在哪一跳终止？ | 给每个接口旁标注剩余跳数 | ipv4-fields-b、icmp-errors | nw-ttl.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) |  |
 | 69 | summary-04.html | map6 | 地址解析与辅助协议——考点梳理 | IP 地址如何解析为 MAC 地址，DHCP 与 ICMP 又各自解决什么问题？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6(3.3s) → 7 |  |
-| 70 | chapter-cover-05.html | divider | IPv6 | IPv6 怎样用 128 位地址与简化首部应对 IPv4 地址耗尽？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
+| 70 | chapter-cover-05.html | divider | IPv6 | 下一代 IP 协议 IPv6 怎样用 128 位地址与简化首部应对 IPv4 地址耗尽？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
 | 71 | chapter-05.html | map4 | IPv6：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 IPv6 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
 | 72 | ipv6-need.html | terms2 | IPv6——IPv4 地址耗尽的应对 | 地址扩展与地址复用有什么差别？ | 比较地址复用与扩大地址空间 | nat-limit、cidr-term | 并列要点 | 1(1.6s) → 2+3(6.4s) → 4 |  |
 | 73 | ipv6-features.html | terms6 | IPv6 主要特点——地址、首部与分片 | 地址、基本首部和分片位置怎样变化？ | 说出 128 位地址、40 B 固定首部、只在源主机分片 | ipv6-need | banner-ipv6.svg | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7(4.2s) → 8(4.2s) |  |
@@ -178,7 +178,7 @@
 | 135 | routing-metric.html | table | 路由协议——度量与交换范围对比 | 跳数与总代价会选出不同路径吗？ | 对比 RIP 跳数与 OSPF 链路代价、交换范围与收敛 | routing-compare | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
 | 136 | routing-exam-points.html | inquiry | 路由协议——周期报文辨析 | 周期报文能唯一确定协议吗？ | 给出一个反例并补充判据 | routing-encap | 理由与结论 | 1(9s) → 2(6.5s) → 3(6.5s) → 4 |  |
 | 137 | summary-10.html | map | 路由协议比较——考点梳理 | RIP、OSPF 与 BGP 在作用范围、封装方式、度量和更新上如何区分？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4 |  |
-| 138 | chapter-cover-11.html | divider | IP 组播 | 组播地址与 IGMP 如何确定本地有哪些组需要接收数据，组播路由怎样构造转发树？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
+| 138 | chapter-cover-11.html | divider | IP 组播 | 一台主机向一组接收者发送数据时，组播地址怎样表示这一组，成员关系与转发路径又由谁管理？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
 | 139 | chapter-11.html | map4 | IP 组播：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 IP 组播 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
 | 140 | transmission-modes.html | table3 | IP 传输方式——单播、广播与组播 | 三种交付方式的接收集合有什么区别？ | 从发送对象、地址类型、复制位置比较三种方式 | classful-de | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
 | 141 | multicast-concept.html | term | IP 组播——一对多的高效传输 | 组播的共享链路需要传几份？ | 解释源只发一份、分叉处复制与组播路由器作用 | transmission-modes | nw-cast.svg | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4(6.4s) |  |
@@ -191,7 +191,7 @@
 | 148 | multicast-routing-methods.html | terms2 | 组播路由——源树与共享树 | 源树与共享树如何区分？ | 指出根与共享范围 | multicast-routing-tree | 并列要点 | 1(1.6s) → 2+3(6.4s) → 4 |  |
 | 149 | igmp-vs-routing.html | table | 组播协议——IGMP 与组播路由协议 | 发现成员后还需要谁计算跨网路径？ | 对比作用范围、主要任务与实现方式 | igmp-role、multicast-routing-methods | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
 | 150 | summary-11.html | map5 | IP 组播——考点梳理 | 组播地址与 IGMP 如何确定本地有哪些组需要接收数据，组播路由怎样构造转发树？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6 |  |
-| 151 | chapter-cover-12.html | divider | 移动 IP 与网络设备 | 移动 IP 如何把数据报转交到外部网络，路由器又怎样完成查表与分组转发？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
+| 151 | chapter-cover-12.html | divider | 移动 IP 与网络设备 | 主机搬到另一个网络后，原来的 IP 地址还能收到数据报吗？路由器又怎样完成查表与转发？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
 | 152 | chapter-12.html | map4 | 移动 IP 与网络设备：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 移动交付 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
 | 153 | mobile-concepts.html | terms5 | 移动 IP——五个基本概念 | 哪个地址表示身份，哪个反映位置？ | 区分移动结点、归属代理、外部代理、永久地址、转交地址 | ipv6-transition | banner-mobile-ip.svg | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7(4.2s) |  |
 | 154 | mobile-figure.html | figure | 移动 IP 通信——归属网络与外部网络 | 报文怎样到达外部网络？ | 沿 `art/network-mobile-ip.svg` 指认归属网络、外部网络、隧道与注册 | mobile-concepts | network-mobile-ip.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
@@ -206,3 +206,23 @@
 | 163 | joint.html | practice | 跨网转发——前缀、帧与跳数 | 给出路由和 TTL，如何填写出口帧？ | 联立查表、地址解析与 TTL 递减 | longest-prefix-example、arp-cases、routing-table-term | nw-joint.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) | 3 从命中前缀查下一跳 |
 | 164 | summary-12.html | map5 | 移动 IP 与网络设备——考点梳理 | 移动 IP 如何把数据报转交到外部网络，路由器又怎样完成查表与分组转发？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6 |  |
 | 165 | end.html | end | 网络层——综合计算与转发自测 | 如何用边界、长度守恒与最长匹配验算三题？ | 独立完成子网划分、分片、最长前缀匹配三题并验算 |  | 三题答题纸 | 1(1.6s) → 2 |  |
+
+## 先修边界修订（2027-01-02）
+
+按 AGENTS.md「先修边界」与内容规范第 11 节逐页回查术语第一次出现的位置，只改页面文字与图注，未增删页面、未改文件名与步骤钩子。主要调整：
+
+- 导入与总览：`concept` 首次给出「目的 IP」「目的 MAC」的含义并注明 NAT 第 2 章细讲；总览与章首导图把纯缩写改为「中文功能 + 缩写」；`frame-hop` 给网关、下一跳、地址转换补一句定位。
+- 第 1 章：`network-functions` 定义 IP；`sdn` 补控制平面/数据平面与南北向接口的说明；`protocol-stack`、`ipv4-fields-a/b`、`protocol-numbers`、`fragmentation` 对 ICMP、IGMP、TCP、UDP、OSPF、IPv6 等以后才学的协议只给一句话功能并写明第几章细讲；`ipv4-header` 不再提前断言首部检验和与 TTL 的结论，改为说明后页逐个展开。
+- 第 2 章：`ipv4-address`、`classful-address`、`classful-de`、`special-addresses`、`private-address` 对单播、组播、斜线前缀写法、默认表项等提前出现的说法补白话解释或改写为不依赖后续记法；`nat-figure`、`nat-example` 首次使用端口号时说明它属于传输层、后续细讲；`summary-02` 不再使用「前缀」「子网广播」等后续章节用语。
+- 第 3 章：`subnet-need`、`subnet-count` 去掉「地址块」「普通广播子网」等未讲术语；`longest-prefix` 首次出现路由表项时补一句定位，并解释默认路由；`subnet-forward`、`lpm-check` 对报错（ICMP）与转发表补一句话说明。
+- 第 4 章：章封面问题改为现象式提问；`arp-figure`、`icmp-figure` 给协议中文全称；`dhcp-term` 首次提到 UDP、端口与 DNS 时给出简明说明；`icmp-no-send`、`icmp-error-data` 去掉「端口和序号」等未学细节。
+- 第 5–12 章：`ipv6-need`、`ipv6-features`、`ipv6-types` 去掉服务质量、前缀通告、路由度量等未讲说法；`routing-static-dynamic` 首次出现收敛时间时给释义；`routing-dv-ls` 对洪泛与 Bellman-Ford/Dijkstra 等名字说明身份；`dv-vector-example`、`as-concept`、`routing-table-basic` 注明 RIP 上限、IGP/EGP/BGP、转发表将后文细讲；`rip-basics`、`rip-questions`、`ospf-basics`、`bgp-basics`、`bgp-questions` 补全称并去掉提前使用的术语；`chapter-cover-11`、`chapter-cover-12` 与 `multicast-routing-tree/methods`、`mobile-concepts`、`router-figure` 等页对组播、共享树、绑定、交叉开关等补白话定位；`summary-09` 统一写「本地优先级」。
+
+## 知识点承接与图例举例修订（2027-01-02）
+
+按 AGENTS.md「知识点承接与图例举例」与内容规范第 12 节逐页补齐遗留问题承接并检查图例数值，未增删页面、未改文件名与步骤钩子：
+
+- 承接问题：全部 98 个新知识页（`term` 24、`terms*` 28、`figure*` 21、`table*` 12、`flow`/`steps*` 6、`formula*` 1、`inquiry*` 5、`concept` 1）中，除 `concept` 与 `inquiry*` 写在段首外，其余 92 页在 `h1` 下写入 `<p class="precede" data-step="1" data-anim="up"><b>承接问题</b>…</p>`，用一句话回扣上一页遗留的局限、矛盾或缺失条件；例如 `frame-hop` 先问“上一页说要互连异构网络，跨链路时地址怎么变？”。练习、例题、回忆、导图与总结页不加强制承接。
+- 图例数值：为 15 张偏抽象的图解补上合理且前后一致的地址、编号与数值，包括 `banner-arp`（192.168.1.10/20/30 与 MAC）、`arp`（补全主机 B 的 MAC 与主机 C 地址）、`banner-mobile-ip`（131.8.6.7 与 15.5.6.7）、`nw-cast`（源 198.51.100.10、组播组 239.1.1.1）、`nw-ospf`（区域 0.0.0.1、路由器 R1）、`nw-rip`（R2 通告 16、R3 通告 5、网络 10.2.0.0/16）、`nw-scope`（203.0.113.0/24）、`nw-sdn`（192.168.1.10 → 203.0.113.5）、`banner-bgp`（203.0.113.0/24）、`network-bgp`（N1–N4 的具体网段）、`banner-ospf-area`（其他 AS 65010）、`banner-network-router` 与 `network-router`（192.168.1.10、203.0.113.0/24、10.0.0.0/8 → 192.168.1.1）、`network-rip-slow`（网 1 为 192.168.1.0/24）、`nw-mask`（原前缀 192.0.2.0/24）。同步更新对应页 `alt`、`figcaption` 与练习 `rip-fail` 的题干和答案。
+- 模板与样式：上述 23 个新知识类母版加入可选 `承接问题` 栏位，`scripts/template.js` 允许整行省略，新增 `src/slides.css` 的 `.precede` 样式与 `term`/`terms`/`figure`/对比表/流程/公式布局适配；原有 5 份文稿无承接栏的页面仍按原结构校验。
+- 停留时间：含承接栏的 92 个新知识页首组停留由 1.6 / 1.8 s 统一调到 4.2 s，留出读承接句的时间；`concept` 与 `inquiry*` 页原有停留已足够，未改。

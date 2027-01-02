@@ -2,7 +2,7 @@
   <small data-step="1" data-anim="fade">问题探究 / INQUIRY</small>
   <h1 data-step="1" data-anim="title">BGP 策略——本地优先级</h1>
   <div class="reasoning">
-    <article data-step="1" data-anim="left"><b>先想一想</b><p>两条路都能到达同一前缀。经过两个 AS 的路径是否一定优于经过三个 AS 的路径？</p></article>
+    <article data-step="1" data-anim="left"><b>先想一想</b><p>上一页知道 BGP 收到多条路径时要挑一条，可“经过两个 AS 的路径”一定比“经过三个 AS 的路径”更好吗？</p></article>
     <ol>
       <li data-step="2" data-anim="right"><b>过滤</b><span>先排除含本 AS 号的环路，再检查导入策略。</span></li>
       <li data-step="3" data-anim="right"><b>偏好</b><span>若本地优先级不同，通常优先选择==数值较高==的一条。</span></li>

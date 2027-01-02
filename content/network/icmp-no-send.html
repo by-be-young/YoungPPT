@@ -1,10 +1,11 @@
 <section class="terms">
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">ICMP 差错报告——不发送的四种情形</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页列出五类差错，但有些报文再报错只会添乱；ICMP 规定以下四种情形不发差错报告：</p>
   <div class="cards">
     <article data-step="2" data-anim="flip"><span>01</span><h2>差错报文</h2><p>对 ICMP 差错报文不再发送差错报文</p></article>
     <article data-step="3" data-anim="flip"><span>02</span><h2>非首片</h2><p>对片偏移非零的分片不发差错报文</p></article>
-    <article data-step="4" data-anim="flip"><span>03</span><h2>广播或组播</h2><p>对 IP 广播、组播或链路层广播、组播不报错</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>广播或组播</h2><p>对 IP 广播、组播（一对多）或链路层广播、组播不报错</p></article>
     <article data-step="5" data-anim="flip"><span>04</span><h2>无效源地址</h2><p>源地址不能唯一标识可回送的主机，例如全 0</p></article>
   </div>
   <p class="foot" data-step="6" data-anim="spotlight">先看==原报类型==和[[能否回送]]。回送请求属于询问报文，不属于差错报文。</p>

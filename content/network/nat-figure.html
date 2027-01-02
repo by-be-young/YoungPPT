@@ -1,9 +1,10 @@
 <section class="figure">
   <small data-step="1" data-anim="fade">图解 / FIGURE</small>
   <h1 data-step="1" data-anim="title">网络地址转换——NAT 与 NAPT</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页的私有地址不能在公网转发，内网主机访问因特网时靠什么出入？</p>
   <figure data-step="2" data-anim="zoom"><img src="art/network-nat.svg" alt="专用网 192.168.0.0/24 内的主机 A、B 经 NAT 路由器访问因特网：源地址与端口 192.168.0.3:30000、192.168.0.4:30001 分别转换为 172.38.1.5:40001、172.38.1.5:40002"></figure>
   <ul class="points">
-    <li data-step="3" data-anim="right"><span>基本 NAT 改写 IP 地址。图中两台主机共享公网地址，采用端口转换 NAPT。</span></li>
+    <li data-step="3" data-anim="right"><span>基本 NAT 只改写 IP 地址。图中两台主机共享一个公网地址，改用不同端口号区分（端口号是主机内不同应用的编号，传输层细讲），称为 NAPT。</span></li>
     <li data-step="4" data-anim="right"><span>出站改写==源 IP 与源端口==，为每条映射保留记录。</span></li>
     <li data-step="5" data-anim="right"><span>回包还原==目的 IP 与目的端口==。</span></li>
   </ul>

@@ -1,14 +1,15 @@
 <section class="terms">
   <small data-step="1" data-anim="fade">概念卡片 / TERMS</small>
   <h1 data-step="1" data-anim="title">IPv4 首部——协议字段常见取值</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页知道协议字段指出数据交给谁，常见取值有哪些、各代表什么协议？</p>
   <div class="cards six">
-    <article data-step="2" data-anim="flip"><span>01</span><h2>ICMP：1</h2><p>网络层差错报告与网络探询报文</p></article>
-    <article data-step="3" data-anim="flip"><span>02</span><h2>IGMP：2</h2><p>网际组管理协议，管理本地组播成员</p></article>
-    <article data-step="4" data-anim="flip"><span>03</span><h2>TCP：6</h2><p>面向连接的传输层协议，数据部分为 TCP 报文段</p></article>
-    <article data-step="5" data-anim="flip"><span>04</span><h2>UDP：17</h2><p>无连接的传输层协议，数据部分为 UDP 用户数据报</p></article>
-    <article data-step="6" data-anim="flip"><span>05</span><h2>IPv6：41</h2><p>数据部分为封装在 IPv4 中的 IPv6 分组</p></article>
-    <article data-step="7" data-anim="flip"><span>06</span><h2>OSPF：89</h2><p>OSPF 报文直接封装在 IP 数据报中传送</p></article>
+    <article data-step="2" data-anim="flip"><span>01</span><h2>ICMP：1</h2><p>网际控制报文协议：网络层差错报告与探询，第 4 章细讲</p></article>
+    <article data-step="3" data-anim="flip"><span>02</span><h2>IGMP：2</h2><p>网际组管理协议：管理本地组播（一对多）成员，第 11 章细讲</p></article>
+    <article data-step="4" data-anim="flip"><span>03</span><h2>TCP：6</h2><p>传输控制协议：面向连接的传输层协议，后续传输层细讲</p></article>
+    <article data-step="5" data-anim="flip"><span>04</span><h2>UDP：17</h2><p>用户数据报协议：无连接的传输层协议，后续传输层细讲</p></article>
+    <article data-step="6" data-anim="flip"><span>05</span><h2>IPv6：41</h2><p>下一代 IP：IPv6 分组封装在 IPv4 数据报中传送，第 5 章细讲</p></article>
+    <article data-step="7" data-anim="flip"><span>06</span><h2>OSPF：89</h2><p>开放最短路径优先：路由协议，报文直接装入 IP 数据报，第 8 章细讲</p></article>
   </div>
-  <p class="foot" data-step="8" data-anim="spotlight">协议字段指出((数据部分))交给谁：==1 ICMP、2 IGMP、6 TCP、17 UDP、41 IPv6、89 OSPF==。</p>
+  <p class="foot" data-step="8" data-anim="spotlight">协议字段指出((数据部分))交给谁：==1 ICMP、2 IGMP、6 TCP、17 UDP、41 IPv6、89 OSPF==。这些协议后面逐章细讲，这里先记编号和名字。</p>
   <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-ipv4-protocols.svg" alt="TCP/IP 协议栈与协议字段常见取值"><figcaption>首部协议字段指出数据部分交给谁：ICMP 1、IGMP 2、TCP 6、UDP 17</figcaption></figure>
 </section>

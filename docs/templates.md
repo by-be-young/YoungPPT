@@ -35,6 +35,16 @@
 
 > 字段名 `结论与来源`、`数据口径及来源` 是模板占位名：填写时只写结论、口诀或数据口径（统计对象、时间与算法），不写“来源：……”等出处；出处、许可与核验记录写入 `docs/sources/`（见 [内容规范](content-spec.md) 第 8 节）。
 
+### 可选承接问题栏位
+
+`term`、`terms`、`terms2`、`terms3`、`terms5`、`terms6`、`figure`、`figure2`、`figure4`、`table`、`table3`、`table-4r`、`table3-4r`、`table4`、`table4-4r`、`flow`、`steps2`、`steps3`、`steps5`、`steps6`、`formula`、`formula3`、`formula5` 这些新知识类母版在 `h1` 后内置一行可选承接栏：
+
+```html
+<p class="precede" data-step="1" data-anim="up"><b>承接问题</b>{{承接问题}}</p>
+```
+
+填写时只替换 `{{承接问题}}`，不改标签、属性与固定文案；内容是一句承接上一页遗留问题的纯文本（建议 25–55 字，随标题同时出现，不写“下面学习……”）。整行省略时模板校验自动按“无承接栏”处理，旧稿与《文稿模板》不受影响；正式文稿的新知识页按 [内容规范](content-spec.md) 第 12 节填写。`concept`、`inquiry*`、`divider` 不设此栏，承接分别写进场景与解释开头、先想一想开头与章封面引导问题。栏位样式由 `src/slides.css` 的 `.precede` 统一控制，禁止内联样式。
+
 ## 点数变体
 
 同一母版只改变点数与对应栅格，不改变视觉语言；字段按 `一、二、三、四、五、六` 连续编号，`data-step` 随点数顺延。

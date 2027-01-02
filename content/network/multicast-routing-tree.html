@@ -1,7 +1,8 @@
 <section class="term">
   <small data-step="1" data-anim="fade">术语注解 / TERM</small>
   <h1 data-step="1" data-anim="title">组播路由——组播转发树的构造</h1>
-  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>连接发送端与各接收网段的无环分发结构称为==组播转发树==。可按源建树，也可使用共享树。</p>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>IGMP 只管本楼有没有成员；跨多个网络时，组播数据凭什么走哪些链路、在哪分叉？</p>
+  <p class="def" data-step="2" data-anim="left"><b>规范定义</b>连接发送端与各接收网段的无环分发结构称为==组播转发树==。可按源建树，也可使用共享树（两种树的区别下一页细讲）。</p>
   <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>把几个接收点共用的路段画成一条线，只在分叉时复制。没有接收者的末端无需继续发送。</aside>
   <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>两个分支各有一台接收主机时，入口链路只有一份，分叉后两个出口[[各发一份]]。</p>
 </section>

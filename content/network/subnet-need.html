@@ -1,8 +1,9 @@
 <section class="term">
   <small data-step="1" data-anim="fade">术语注解 / TERM</small>
   <h1 data-step="1" data-anim="title">子网划分——三级 IPv4 地址结构</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>分类地址只能按整块分配，块太大就浪费；为把大网络按需切小，从主机号高位借出子网号：</p>
   <p class="def" data-step="2" data-anim="left"><b>规范定义</b>从原主机号的高位借出若干位作==子网号==，余下的位继续标识子网内的接口。</p>
-  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>原来的地址块大小不变。每借一位，等长子网数量翻倍，单个子网容量减半。</aside>
-  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>把 /24 划为 /26，借出 2 位。子网号 00、01、10、11 对应[[四个子网]]。</p>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-mask.svg" alt="借两位后，原来的 256 个地址分为四个等长块。"><figcaption>借两位后，原来的 256 个地址分为四个等长块。</figcaption></figure>
+  <aside class="plain" data-step="3" data-anim="note"><b>通俗解释</b>原来整个网络的地址总数不变。每借一位，等长子网数量翻倍，单个子网容量减半。</aside>
+  <p class="eg" data-step="4" data-anim="up"><b>例子与要点</b>把 /24 划为 /26 借出 2 位（斜线后的数字表示前缀位数，下一页讲）。子网号 00、01、10、11 对应[[四个子网]]。</p>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-mask.svg" alt="原前缀 192.0.2.0/24 借两位后，256 个地址分为四个等长块，每网 62 台"><figcaption>原前缀 192.0.2.0/24 借两位后，原来的 256 个地址分为四个等长块。</figcaption></figure>
 </section>

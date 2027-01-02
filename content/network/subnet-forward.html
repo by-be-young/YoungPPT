@@ -1,8 +1,9 @@
 <section class="process six">
   <small data-step="1" data-anim="fade">六步流程 / STEPS</small>
   <h1 data-step="1" data-anim="title">分组转发——使用子网时的转发步骤</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页定下“选最长前缀”，实际转发时按这六步查表：</p>
   <div class="flow">
     <b data-step="1" data-anim="flip">读取目的 IP</b> <b data-step="2" data-anim="flip">逐项取掩码</b> <b data-step="3" data-anim="flip">计算按位与</b> <b data-step="4" data-anim="flip">筛选匹配项</b> <b data-step="5" data-anim="flip">选最长前缀</b> <b data-step="6" data-anim="flip">确定下一跳</b>
   </div>
-  <p data-step="7" data-anim="spotlight">默认路由 ==0.0.0.0/0== 也参与匹配。直连时交付目标，否则交给下一跳。没有匹配项则((丢弃))并按条件报错。</p>
+  <p data-step="7" data-anim="spotlight">默认路由 ==0.0.0.0/0== 也参与匹配。直连时交付目标，否则交给下一跳。没有匹配项则((丢弃))并返回差错报告（ICMP，第 4 章细讲）。</p>
 </section>
