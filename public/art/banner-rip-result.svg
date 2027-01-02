@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">
+<rect width="800" height="170" rx="18" fill="#f8f5ee"/>
+<text x="22" y="23" font-size="15" font-weight="700" fill="#3a4542">R6 更新后的路由表：三条目的网络的新距离与新下一跳</text>
+<rect x="20" y="30" width="450" height="28" rx="6" fill="#40566b"/>
+<text x="36" y="49" font-size="12.5" font-weight="700" fill="#ffffff">目的网络</text>
+<text x="338" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">距离</text>
+<text x="423" y="49" text-anchor="middle" font-size="12.5" font-weight="700" fill="#ffffff">下一跳</text>
+<rect x="20" y="60" width="450" height="33" rx="7" fill="#eef5f5" stroke="#4d7579" stroke-width="1.3"/>
+<text x="36" y="82" font-size="13.5" font-weight="700" fill="#335254">10.1.0.0/16</text>
+<text x="338" y="82" text-anchor="middle" font-size="15" font-weight="800" fill="#335254">4</text>
+<text x="423" y="82" text-anchor="middle" font-size="13.5" font-weight="700" fill="#335254">R4</text>
+<rect x="20" y="93" width="450" height="33" rx="7" fill="#faf0f0" stroke="#a8616b" stroke-width="1.3"/>
+<text x="36" y="115" font-size="13.5" font-weight="700" fill="#77414a">10.2.0.0/16</text>
+<text x="338" y="115" text-anchor="middle" font-size="15" font-weight="800" fill="#77414a">5</text>
+<text x="423" y="115" text-anchor="middle" font-size="13.5" font-weight="700" fill="#77414a">R4</text>
+<rect x="20" y="126" width="450" height="33" rx="7" fill="#f1f6f2" stroke="#5c7f70" stroke-width="1.3"/>
+<text x="36" y="148" font-size="13.5" font-weight="700" fill="#3d594d">10.3.0.0/16</text>
+<text x="338" y="148" text-anchor="middle" font-size="15" font-weight="800" fill="#3d594d">2</text>
+<text x="423" y="148" text-anchor="middle" font-size="13.5" font-weight="700" fill="#3d594d">R4</text>
+<text x="486" y="81" font-size="13" font-weight="700" fill="#335254">① 新增：旧表无此项，取 4/R4</text>
+<text x="486" y="114" font-size="13" font-weight="700" fill="#77414a">② 原下一跳是 R4：变差也接受</text>
+<text x="486" y="147" font-size="13" font-weight="700" fill="#3d594d">③ 原经 R5，经 R4 更短：改用 R4</text>
+</svg>

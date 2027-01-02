@@ -1,11 +1,12 @@
 <section class="example">
   <small data-step="1" data-anim="fade">例题精讲 / EXAMPLE</small>
   <h1 data-step="1" data-anim="title">RIP 路由更新——R6 与 R4 例题</h1>
-  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>R6 旧表中 Net2 为 3/R4，Net3 为 4/R5。R4 对 Net1、Net2、Net3 分别通告 3、4、1。按单位代价更新。</span></p>
+  <p class="quiz" data-step="1" data-anim="up"><strong>题目</strong><span>R6 旧路由表中 10.1.0.0/16 无表项，10.2.0.0/16 为 3/R4，10.3.0.0/16 为 4/R5。R4 通告到这三个目的网络的距离依次为 3、4、1。按单位代价更新 R6 的路由表。</span></p>
   <ol>
-    <li data-step="2" data-anim="left"><strong>分析</strong><span>经 R4 的候选距离依次为 4、5、2，候选下一跳均为 R4。</span></li>
-    <li data-step="3" data-anim="left"><strong>推导</strong><span>Net1 新增。Net2 的==原下一跳为 R4==，须接受变差。Net3 经 R4 更短，改走 R4。</span></li>
-    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>Net1 为 4/R4，Net2 为 [[5/R4]]，Net3 为 2/R4。</span></li>
+    <li data-step="2" data-anim="left"><strong>分析</strong><span>经 R4 的候选距离为 3+1=4、4+1=5、1+1=2，候选下一跳都是 R4。</span></li>
+    <li data-step="3" data-anim="left"><strong>推导</strong><span>10.1.0.0/16 旧表没有，新增为 4/R4。10.2.0.0/16 的==原下一跳为 R4==，须接受变差为 5/R4。10.3.0.0/16 经 R4 候选 2 更短，改为 2/R4。</span></li>
+    <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>新表三行：10.1.0.0/16 为 4/R4，10.2.0.0/16 为 [[5/R4]]，10.3.0.0/16 为 2/R4。</span></li>
   </ol>
-  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>若保留 Net2 的旧距离 3，就仍在使用 R4 已撤回的旧信息。</span></footer>
+  <footer data-step="5" data-anim="up"><strong>易错点</strong><span>若保留 10.2.0.0/16 的旧距离 3，就仍在使用 R4 已撤回的旧信息。</span></footer>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/banner-rip-result.svg" alt="R6 更新后的路由表三行：10.1.0.0/16 距离 4 下一跳 R4，属新增；10.2.0.0/16 距离 5 下一跳 R4，原下一跳是 R4 所以变差也接受；10.3.0.0/16 距离 2 下一跳 R4，原经 R5、经 R4 更短所以改用 R4。"><figcaption>R6 新表：三个目的网络的下一跳都变为 R4，距离为 4、5、2。</figcaption></figure>
 </section>

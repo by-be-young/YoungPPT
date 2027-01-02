@@ -7,5 +7,5 @@
     <li data-step="3" data-anim="left"><strong>解答</strong><span>R2 是当前下一跳，旧项标为==不可达==。R3 提供可用路线，代价为 5+1。</span></li>
     <li data-step="4" data-anim="spotlight"><strong>答案</strong><span>先置 16，再改为 [[6/R3]]。不能继续使用经 R2 的距离 4。</span></li>
   </ol>
-  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-rip.svg" alt="R2 通告到 10.2.0.0/16 距离为 16 后旧表项失效，随后改经 R3，距离变为 6。"><figcaption>R2 通告到 10.2.0.0/16 距离 16 后旧表项失效，随后改经 R3（距离 6）。</figcaption></figure>
+  <figure class="page-art" data-step="1" data-anim="zoom"><img src="art/nw-rip.svg" alt="R1 路由表中 10.2.0.0/16 的表项原为距离 4、下一跳 R2；收到 R2 通告 16 后距离变为 16、下一跳为空；随后收到 R3 通告 5，距离变为 6（5+1）、下一跳 R3。"><figcaption>R1 的 10.2.0.0/16 表项：4/R2 → 16/— → 6（5+1）/R3。</figcaption></figure>
 </section>

@@ -1,6 +1,6 @@
 # 计算机网络网络层 · 2027 考研 408
 
-文稿 ID 为 network。共 165 页，含 12 章、61 页插图、11 道例题、11 道独立练习、6 次跨页回忆和 5 页探究。保留原有短名和阅读版本。按已学帧、MAC、二进制和按位与的考生设计。建议分四次，每次约 50 分钟，含手算和讲评。时长为备课估计。
+文稿 ID 为 network。共 167 页，含 12 章、65 页插图、11 道例题、11 道独立练习、6 次跨页回忆和 5 页探究。保留原有短名和阅读版本。按已学帧、MAC、二进制和按位与的考生设计。建议分四次，每次约 50 分钟，含手算和讲评。时长为备课估计。
 
 ## 教学路径与考纲核对
 
@@ -12,10 +12,10 @@
 | 路由算法 | 06，第 82–93 页 | 说明静态与动态路由，比较邻居距离和拓扑信息。手算距离向量及最短路径树，改权重后重算首跳，解释为何按 AS 分层。 |
 | IPv4 | 01–04，第 13–69 页 | 数据报与分片、地址与端口映射、掩码与聚合、CIDR 查表、ARP、DHCP 和 ICMP。验算数据总量和地址边界。 |
 | IPv6 | 05，第 70–81 页 | 还原八组地址并按 IP 版本判断 MTU 超限处理。 |
-| 路由协议 | 06–10，第 90–137 页 | 先分域内与域间，再判断 RIP 表项更新、OSPF 区域同步、BGP 环路和路由策略。分清协议号与端口。 |
-| IP 组播 | 11，第 138–150 页 | 给出地址范围，指出复制点。低 23 位映射、IGMP 与组播树用于解释机制。 |
-| 移动 IP | 12，第 151–156 页 | 标注归属代理注册绑定和隧道封装，区分永久地址与转交地址。 |
-| 网络层设备 | 12，第 157–165 页 | 画出路由器查表与交换路径，写出出口帧目的、目的 IP 和 TTL。 |
+| 路由协议 | 06–10，第 90–139 页 | 先分域内与域间，再判断 RIP 表项更新、OSPF 区域同步、BGP 环路和路由策略。分清协议号与端口。 |
+| IP 组播 | 11，第 140–152 页 | 给出地址范围，指出复制点。低 23 位映射、IGMP 与组播树用于解释机制。 |
+| 移动 IP | 12，第 153–158 页 | 标注归属代理注册绑定和隧道封装，区分永久地址与转交地址。 |
+| 网络层设备 | 12，第 159–167 页 | 画出路由器查表与交换路径，写出出口帧目的、目的 IP 和 TTL。 |
 
 第 1 次课从换帧到分片与地址转换，第 2 次课从前缀推到地址解析和版本差异，第 3 次课从一般算法推到 RIP、OSPF、BGP，第 4 次课做协议辨析、特殊交付和综合查表。协议报文细节、组播树和变长子网题用于解释或迁移，不单列为新增考纲要求。
 
@@ -31,9 +31,9 @@
 - 第 30、32 页把回包 40002 逆查到 .4:30001，正向代回恢复同一公网端点。
 - 第 38–49 页核对地址端点。第三字节 72 同时落在 64–127 与 64–95。/22 的 77 落在 76–79。/20 共 4096 个地址，/27 共 32 个。VLSM 块长 128 + 64 + 32 + 32 = 256。四个 /21 恰好覆盖第三字节 32–63。237 超出 232–235，回到 /11。普通广播子网按去首尾计算，不外推到 /31 点对点或 /32 主机路由。
 - 第 58 页五台中间路由器对应六段以太网，缓存为空，各一次。第 77 页 ff05::b3 的零组数为 8 − 2 = 6。
-- 第 87–89 页枚举 A 到 D 的简单路径，原代价为 9、8、5、14，改 BC 后为 9、8、13、22。距离向量例题经 B、D、E 分别加 6、3、5，逐列取小且自身置零，得到 (11,6,0,3,5,8)。第 101 页同源 Net2 变为 5，异源 Net3 变为 2。RIP 简化为直连 1、单路径，等长异源保留原项。
-- 第 128 页先排除含本地 AS20 的路径。150 高于 100，因此选 C。第 144 页首字节差异不进入低 23 位，两个组均映到 01-00-5E-01-02-03。第 163 页 /16 优先于 /8，查到 R2 的 M2，余下两跳计数。
-- 第 165 页验收答案为 /27，掩码 255.255.255.224，末字节从 0 起每 32 一块至 224。分片数据为 1480、1480、40 B，总长为 1500、1500、60 B，偏移为 0、185、370，MF 为 1、1、0。10.1.2.3 选 B，10.2.3.4 选 A，均优先于默认路由。
+- 第 87–89 页枚举 A 到 D 的简单路径，原代价为 9、8、5、14，改 BC 后为 9、8、13、22。距离向量例题经 B、D、E 分别加 6、3、5，逐列取小且自身置零，得到 (11,6,0,3,5,8)。第 102 页同源 10.2.0.0/16 变为 5，异源 10.3.0.0/16 变为 2。RIP 简化为直连 1、单路径，等长异源保留原项。
+- 第 130 页先排除含本地 AS20 的路径。150 高于 100，因此选 C。第 146 页首字节差异不进入低 23 位，两个组均映到 01-00-5E-01-02-03。第 165 页 /16 优先于 /8，查到 R2 的 M2，余下两跳计数。
+- 第 167 页验收答案为 /27，掩码 255.255.255.224，末字节从 0 起每 32 一块至 224。分片数据为 1480、1480、40 B，总长为 1500、1500、60 B，偏移为 0、185、370，MF 为 1、1、0。10.1.2.3 选 B，10.2.3.4 选 A，均优先于默认路由。
 
 ## 逐页教学表
 
@@ -138,74 +138,76 @@
 | 95 | chapter-07.html | map4 | RIP 协议：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 RIP 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
 | 96 | rip-basics.html | term | RIP 协议——距离向量路由选择协议 | RIP 用什么度量比较到同一前缀的路线？ | 说出域内距离向量和 UDP 520 | routing-dv-ls、as-concept | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
 | 97 | rip-distance.html | term | RIP 度量——跳数与不可达距离 | 直连起算值和不可达值各是多少？ | 解释直连网络距离 1、最大 15、16 表示不可达 | rip-basics | banner-rip.svg | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4(6.4s) |  |
-| 98 | rip-questions.html | terms3 | RIP 协议——通告范围与更新周期 | 周期通告与失效计时有何不同？ | 比较约 30 秒的更新和 180 秒的路由超时 | rip-distance | 并列要点 | 1(1.6s) → 2+3+4(6.4s) → 5 |  |
-| 99 | dv-algorithm.html | flow | 距离向量算法——RIP 路由表更新步骤 | 何时接受变差的更新？ | 逐项比较来源与候选距离 | rip-questions | 流程判据 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
-| 100 | dv-recall.html | recall | 距离向量——链路代价与跳数 | 如何把邻居距离换成本地距离？ | 对照一般代价和单位代价 | 回访 routing-dv-ls、rip-distance | 判据与迁移 | 1(13s) → 2(6.5s) → 3 |  |
-| 101 | rip-update-example.html | example | RIP 路由更新——R6 与 R4 例题 | 哪一条旧路要接受更大距离？ | 完成 R6 收到 R4 报文后的路由表更新 | dv-recall | 推导与反算 | 1(16s) → 2(6.5s) → 3(6.5s) → 4(6.5s) → 5 | 3 先判断更新是否来自原下一跳 / 4 同一来源也可能变远 |
-| 102 | rip-packet.html | figure | RIP 报文——首部与路由项格式 | 一个响应能携带多少个普通路由项？ | 沿 `art/network-rip-packet.svg` 指认 4 B 首部与 20 B 路由项 | rip-questions | network-rip-packet.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
-| 103 | rip-slow.html | figure | RIP 慢收敛——环路与计数上升 | 为什么故障后的距离反而逐轮增大？ | 沿 `art/network-rip-slow.svg` 复述距离从 2 循环升到 16 | rip-update-example | network-rip-slow.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
-| 104 | rip-convergence.html | term | RIP 协议——慢收敛的抑制措施 | 如何避免把旧路线再报给原邻居？ | 说出水平分割、毒性逆转、触发更新与最大距离 15 | rip-slow | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
-| 105 | rip-fail.html | practice | RIP 更新——不可达通告 | 原下一跳报告 16 时能否保留旧值？ | 写出失效项和备选项 | rip-update-example、rip-convergence | nw-rip.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) |  |
-| 106 | summary-07.html | map4 | RIP 协议——考点梳理 | RIP 如何与邻居交换距离向量、更新路由表，又为什么会出现慢收敛？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
-| 107 | chapter-cover-08.html | divider | OSPF 协议 | OSPF 怎样通过链路状态洪泛同步区域拓扑，并利用区域结构适应大规模网络？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
-| 108 | chapter-08.html | map4 | OSPF 协议：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 OSPF 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
-| 109 | ospf-basics.html | term | OSPF 协议——链路状态路由协议 | 同一区域内的路由器为何算出不同的树？ | 说明以自己为根计算最短路径树的理由 | spf、as-concept | nw-ospf.svg | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4(6.4s) |  |
-| 110 | ospf-questions.html | terms3 | OSPF 协议——链路状态通告 | 哪些状态需要在本区继续传播？ | 区分区域内洪泛、变化触发和周期刷新 | ospf-basics | 并列要点 | 1(1.6s) → 2+3+4(6.4s) → 5 |  |
-| 111 | link-state-steps.html | steps6 | OSPF 协议——邻接同步与路径计算 | 从建立邻居到计算路径需要哪些信息？ | 按 Hello、DD、LSR、LSU、LSAck、SPF 复述 | ospf-questions | 流程判据 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7 |  |
-| 112 | ospf-packet-types.html | terms5 | OSPF 协议——五种分组类型 | 摘要、请求和更新分别用哪种分组？ | 区分 Hello、DD、LSR、LSU、LSAck 的职责 | link-state-steps | 并列要点 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7 |  |
-| 113 | ospf-encap.html | term | OSPF 协议——IP 数据报直接封装 | 在 IP 首部哪个字段识别 OSPF？ | 记住 OSPF 直接用 IP、协议号 89 | protocol-numbers、ospf-packet-types | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
-| 114 | ospf-area-figure.html | figure4 | OSPF 区域——主干区域与区域划分 | 为什么区域划分能减少拓扑同步开销？ | 沿 `art/network-ospf-area.svg` 指认主干区域、ABR、ASBR 与区域 | ospf-basics | network-ospf-area.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7 | 4 从区域边界找到主干 |
-| 115 | ospf-router-roles.html | terms | OSPF 路由器——四类角色划分 | ABR 与 ASBR 可以是同一台设备吗？ | 区分内部、主干、ABR、ASBR | ospf-area-figure | banner-ospf-area.svg | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) |  |
-| 116 | ospf-other.html | inquiry | OSPF 收敛——故障后的路径重算 | 故障后为何仍需收敛时间？ | 区分检测、传播和重算 | rip-convergence、ospf-area-figure | 理由与结论 | 1(9s) → 2(6.5s) → 3(6.5s) → 4 |  |
-| 117 | area-check.html | recall | OSPF 区域——链路变化的影响 | 一区的链路代价改变，二区要同步哪些信息？ | 判断重算与区域摘要的范围 | 回访 ospf-basics、ospf-area-figure | 判据与迁移 | 1(13s) → 2(6.5s) → 3 |  |
-| 118 | summary-08.html | map5 | OSPF 协议——考点梳理 | OSPF 怎样通过链路状态洪泛同步区域拓扑，并利用区域结构适应大规模网络？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6 |  |
-| 119 | chapter-cover-09.html | divider | BGP 协议 | BGP 为什么采用路径向量与策略路由，并在 TCP 上交换四种报文？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
-| 120 | chapter-09.html | map4 | BGP 协议：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 BGP 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
-| 121 | bgp-basics.html | term | BGP 协议——域间可达性 | 邻居需要知道另一个 AS 的全部拓扑吗？ | 解释 BGP 是 EGP、交换路径向量、按策略选路 | hier-routing-figure | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
-| 122 | bgp-questions.html | terms3 | BGP 协议——对等体与增量更新 | 建邻之后还需定期发送整表吗？ | 说出与邻站发言人换、换 AS 路径、变化时增量更新 | bgp-basics | 并列要点 | 1(1.6s) → 2+3+4(6.4s) → 5 |  |
-| 123 | bgp-speaker-figure.html | figure | BGP 发言人——跨自治系统的路由交换 | 对等体如何建立可靠会话？ | 沿 `art/network-bgp.svg` 指认 IGP 与 BGP 会话、TCP 179 | bgp-questions | network-bgp.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
-| 124 | bgp-path.html | term | BGP 路径向量——AS 路径的通告 | 哪个路径属性有助于发现跨域环路？ | 解释通告时在路径前加自身 AS 号与防环作用 | bgp-speaker-figure | banner-bgp.svg | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4(6.4s) |  |
-| 125 | bgp-encap.html | term | BGP 协议——TCP 连接与报文首部 | 通用首部的三个字段总长多少？ | 记住 TCP 179 与 19 B 通用首部 | bgp-speaker-figure | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
-| 126 | bgp-messages.html | terms | BGP 报文——四种基本类型 | 如何撤销已通告的路径？ | 区分 OPEN、UPDATE、KEEPALIVE、NOTIFICATION | bgp-encap | 并列要点 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
-| 127 | bgp-features.html | inquiry | BGP 策略——本地优先级 | 最短的 AS 路径一定入选吗？ | 先比较本地优先级 | bgp-path | 理由与结论 | 1(9s) → 2(6.5s) → 3(6.5s) → 4 |  |
-| 128 | bgp-loop.html | practice | BGP 选路——环路与策略 | 策略优先级高就能绕过环路检查吗？ | 先排环，再比策略优先级 | bgp-path、bgp-features | nw-bgp.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) | 3 先排除返回本域的路由 |
-| 129 | summary-09.html | map4 | BGP 协议——考点梳理 | BGP 为什么采用路径向量与策略路由，并在 TCP 上交换四种报文？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
-| 130 | chapter-cover-10.html | divider | 路由协议比较 | RIP、OSPF 与 BGP 在作用范围、封装方式、度量和更新上如何区分？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
-| 131 | chapter-10.html | map4 | 路由协议比较：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 路由协议比较 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
-| 132 | protocol-check.html | recall | 路由协议——封装字段识别 | 89、179、520 应分别在哪一层读？ | 指出字段与协议的对应关系 | 回访 rip-packet、ospf-encap、bgp-encap | 判据与迁移 | 1(13s) → 2(6.5s) → 3 | 2 核对数字所在的首部 |
-| 133 | routing-compare.html | table3-4r | 路由协议——RIP、OSPF 与 BGP | 如何从交换范围区分三种协议？ | 从协议类型、算法度量、交换方式、封装四维比较 | protocol-check | banner-routing-compare.svg | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) |  |
-| 134 | routing-encap.html | terms3 | 路由协议——报文封装层次 | 哪些报文需要传输层封装？ | 记住 RIP 用 UDP、OSPF 直接用 IP、BGP 用 TCP | routing-compare | banner-routing-encap.svg | 1(1.6s) → 2+3+4(6.4s) → 5(4.2s) |  |
-| 135 | routing-metric.html | table | 路由协议——度量与交换范围对比 | 跳数与总代价会选出不同路径吗？ | 对比 RIP 跳数与 OSPF 链路代价、交换范围与收敛 | routing-compare | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
-| 136 | routing-exam-points.html | inquiry | 路由协议——周期报文辨析 | 周期报文能唯一确定协议吗？ | 给出一个反例并补充判据 | routing-encap | 理由与结论 | 1(9s) → 2(6.5s) → 3(6.5s) → 4 |  |
-| 137 | summary-10.html | map | 路由协议比较——考点梳理 | RIP、OSPF 与 BGP 在作用范围、封装方式、度量和更新上如何区分？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4 |  |
-| 138 | chapter-cover-11.html | divider | IP 组播 | 一台主机向一组接收者发送数据时，组播地址怎样表示这一组，成员关系与转发路径又由谁管理？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
-| 139 | chapter-11.html | map4 | IP 组播：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 IP 组播 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
-| 140 | transmission-modes.html | table3 | IP 传输方式——单播、广播与组播 | 三种交付方式的接收集合有什么区别？ | 从发送对象、地址类型、复制位置比较三种方式 | classful-de | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
-| 141 | multicast-concept.html | term | IP 组播——一对多的高效传输 | 组播的共享链路需要传几份？ | 解释源只发一份、分叉处复制与组播路由器作用 | transmission-modes | nw-cast.svg | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4(6.4s) |  |
-| 142 | multicast-address.html | term | IP 组播地址——D 类地址范围 | 哪些地址可以标识 IPv4 组播组？ | 记住 224.0.0.0～239.255.255.255 与只作目的地址 | multicast-concept | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
-| 143 | multicast-mac.html | figure | 硬件组播——IP 组播到 MAC 映射 | 为什么网卡接收后还要核对组地址？ | 沿 `art/network-multicast-mac.svg` 指认 01-00-5E 与低 23 位映射 | multicast-address | network-multicast-mac.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 | 4 只保留组标识中的低位 |
-| 144 | mac-check.html | practice | IPv4 组播——地址映射冲突 | 两个不同组地址能否映到同一 MAC？ | 按位保留低 23 位再核对 IP | multicast-mac | nw-mac.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) |  |
-| 145 | igmp-role.html | term | IGMP 协议——本地组播成员管理 | 本地路由器需要知道所有成员数量吗？ | 说明 IGMP 只对本地局域网有效、协议号 2 | multicast-address | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
-| 146 | igmp-stages.html | terms2 | IGMP 成员关系——报告与查询 | 报告与查询各由谁发起？ | 区分主机主动报告与路由器周期探询 | igmp-role | 并列要点 | 1(1.6s) → 2+3(6.4s) → 4 |  |
-| 147 | multicast-routing-tree.html | term | 组播路由——组播转发树的构造 | 多个接收点如何共享上游链路？ | 指出分叉点与树根 | multicast-concept | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
-| 148 | multicast-routing-methods.html | terms2 | 组播路由——源树与共享树 | 源树与共享树如何区分？ | 指出根与共享范围 | multicast-routing-tree | 并列要点 | 1(1.6s) → 2+3(6.4s) → 4 |  |
-| 149 | igmp-vs-routing.html | table | 组播协议——IGMP 与组播路由协议 | 发现成员后还需要谁计算跨网路径？ | 对比作用范围、主要任务与实现方式 | igmp-role、multicast-routing-methods | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
-| 150 | summary-11.html | map5 | IP 组播——考点梳理 | 组播地址与 IGMP 如何确定本地有哪些组需要接收数据，组播路由怎样构造转发树？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6 |  |
-| 151 | chapter-cover-12.html | divider | 移动 IP 与网络设备 | 主机搬到另一个网络后，原来的 IP 地址还能收到数据报吗？路由器又怎样完成查表与转发？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
-| 152 | chapter-12.html | map4 | 移动 IP 与网络设备：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 移动交付 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
-| 153 | mobile-concepts.html | terms5 | 移动 IP——五个基本概念 | 哪个地址表示身份，哪个反映位置？ | 区分移动结点、归属代理、外部代理、永久地址、转交地址 | ipv6-transition | banner-mobile-ip.svg | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7(4.2s) |  |
-| 154 | mobile-figure.html | figure | 移动 IP 通信——归属网络与外部网络 | 报文怎样到达外部网络？ | 沿 `art/network-mobile-ip.svg` 指认归属网络、外部网络、隧道与注册 | mobile-concepts | network-mobile-ip.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
-| 155 | mobile-flow.html | flow | 移动 IP 通信——获取转交地址到交付 | 注册完成后由谁封装，谁解封？ | 按获取转交地址、注册、隧道转发、外部交付复述 | mobile-figure | 流程判据 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
-| 156 | tunnel-check.html | recall | 移动 IP——隧道内外层目的地址 | 跨网漫游时哪个地址发生改变？ | 从隧道出口倒推两层首部 | 回访 ipv6-transition、mobile-figure | 判据与迁移 | 1(13s) → 2(6.5s) → 3 | 2 从内层终点移到隧道出口 |
-| 157 | router-figure.html | figure4 | 路由器——组成部件与分组转发路径 | 哪个部件负责选路，哪个部件传送分组？ | 沿 `art/network-router.svg` 指认处理机、路由表、转发表、端口与交换结构 | sdn | network-router.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7 |  |
-| 158 | router-ports.html | terms3 | 路由器——输入端口、交换结构与输出端口 | 哪些位置可能排队或丢包？ | 说明各部件职责与队列溢出丢包 | router-figure | banner-router-ports.svg | 1(1.6s) → 2+3+4(6.4s) → 5(4.2s) |  |
-| 159 | routing-vs-forwarding.html | table | 路由选择与分组转发——两个过程的区别 | 控制平面与数据平面的工作依据有何不同？ | 从依据、工作内容、实现方式区分控制与执行 | router-ports | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
-| 160 | routing-table-term.html | terms2 | 路由表与转发表——表项与关系 | 为什么两张表的表项可以不同？ | 比较两者表项并说明转发表由路由表派生 | routing-vs-forwarding | 并列要点 | 1(1.6s) → 2+3(6.4s) → 4 |  |
-| 161 | layer-devices.html | table3-4r | 网络层设备——集线器、网桥与路由器 | 三个设备按什么依据转发？ | 核对工作层次、冲突域和广播域 | router-figure | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
-| 162 | forwarding-practice.html | practice | 分组转发——直接交付与默认网关判断 | .190 和 .200 在主机的直连范围内吗？ | 判断 192.168.1.130/26 发往 .190 与 .200 的路径 | arp-cases、routing-table-term | 独立答案与验算 | 1(18s) → 2(6.5s) → 3(6.5s) → 4 |  |
-| 163 | joint.html | practice | 跨网转发——前缀、帧与跳数 | 给出路由和 TTL，如何填写出口帧？ | 联立查表、地址解析与 TTL 递减 | longest-prefix-example、arp-cases、routing-table-term | nw-joint.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) | 3 从命中前缀查下一跳 |
-| 164 | summary-12.html | map5 | 移动 IP 与网络设备——考点梳理 | 移动 IP 如何把数据报转交到外部网络，路由器又怎样完成查表与分组转发？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6 |  |
-| 165 | end.html | end | 网络层——综合计算与转发自测 | 如何用边界、长度守恒与最长匹配验算三题？ | 独立完成子网划分、分片、最长前缀匹配三题并验算 |  | 三题答题纸 | 1(1.6s) → 2 |  |
+| 98 | rip-table.html | figure | RIP 路由表——表项字段与读法 | 目的网络、距离与下一跳在一张表里怎样对应？ | 沿 `art/network-rip-table.svg` 读出三行表项，指出直连与经 R2 的距离和下一跳 | rip-distance | network-rip-table.svg | 1+2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
+| 99 | rip-questions.html | terms3 | RIP 协议——通告范围与更新周期 | 周期通告与失效计时有何不同？ | 比较约 30 秒的更新和 180 秒的路由超时 | rip-distance、rip-table | 并列要点 | 1(1.6s) → 2+3+4(6.4s) → 5 |  |
+| 100 | dv-algorithm.html | flow | 距离向量算法——RIP 路由表更新步骤 | 何时接受变差的更新？ | 逐项比较来源与候选距离 | rip-questions | 流程判据；banner-rip-update.svg | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
+| 101 | dv-recall.html | recall | 距离向量——链路代价与跳数 | 如何把邻居距离换成本地距离？ | 对照一般代价和单位代价 | 回访 routing-dv-ls、rip-distance | 判据与迁移 | 1(13s) → 2(6.5s) → 3 |  |
+| 102 | rip-update-example.html | example | RIP 路由更新——R6 与 R4 例题 | 哪一条旧路要接受更大距离？ | 完成 R6 收到 R4 报文后的路由表更新 | dv-recall | 推导与反算；banner-rip-result.svg | 1(16s) → 2(6.5s) → 3(6.5s) → 4(6.5s) → 5 | 3 先判断更新是否来自原下一跳 / 4 同一来源也可能变远 |
+| 103 | rip-update-table.html | figure | RIP 路由更新——R6 路由表对照 | 旧表、R4 通告与新表逐行怎样对应？ | 沿 `art/network-rip-update-table.svg` 对照三张表，说明每行新增、变差接受或改走更短 | rip-update-example | network-rip-update-table.svg | 1+2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
+| 104 | rip-packet.html | figure | RIP 报文——首部与路由项格式 | 一个响应能携带多少个普通路由项？ | 沿 `art/network-rip-packet.svg` 指认 4 B 首部与 20 B 路由项 | rip-questions、rip-update-table | network-rip-packet.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
+| 105 | rip-slow.html | figure | RIP 慢收敛——环路与计数上升 | 为什么故障后的距离反而逐轮增大？ | 沿 `art/network-rip-slow.svg` 对照 R1、R2 路由表的网 1 表项，复述距离轮流加 1 升至 16 | rip-update-example、rip-update-table | network-rip-slow.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
+| 106 | rip-convergence.html | term | RIP 协议——慢收敛的抑制措施 | 如何避免把旧路线再报给原邻居？ | 说出水平分割、毒性逆转、触发更新与最大距离 15 | rip-slow | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
+| 107 | rip-fail.html | practice | RIP 更新——不可达通告 | 原下一跳报告 16 时能否保留旧值？ | 写出失效项和备选项 | rip-update-example、rip-convergence | nw-rip.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) |  |
+| 108 | summary-07.html | map4 | RIP 协议——考点梳理 | RIP 如何与邻居交换距离向量、更新路由表，又为什么会出现慢收敛？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
+| 109 | chapter-cover-08.html | divider | OSPF 协议 | OSPF 怎样通过链路状态洪泛同步区域拓扑，并利用区域结构适应大规模网络？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
+| 110 | chapter-08.html | map4 | OSPF 协议：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 OSPF 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
+| 111 | ospf-basics.html | term | OSPF 协议——链路状态路由协议 | 同一区域内的路由器为何算出不同的树？ | 说明以自己为根计算最短路径树的理由 | spf、as-concept | nw-ospf.svg | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4(6.4s) |  |
+| 112 | ospf-questions.html | terms3 | OSPF 协议——链路状态通告 | 哪些状态需要在本区继续传播？ | 区分区域内洪泛、变化触发和周期刷新 | ospf-basics | 并列要点 | 1(1.6s) → 2+3+4(6.4s) → 5 |  |
+| 113 | link-state-steps.html | steps6 | OSPF 协议——邻接同步与路径计算 | 从建立邻居到计算路径需要哪些信息？ | 按 Hello、DD、LSR、LSU、LSAck、SPF 复述 | ospf-questions | 流程判据 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7 |  |
+| 114 | ospf-packet-types.html | terms5 | OSPF 协议——五种分组类型 | 摘要、请求和更新分别用哪种分组？ | 区分 Hello、DD、LSR、LSU、LSAck 的职责 | link-state-steps | 并列要点 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7 |  |
+| 115 | ospf-encap.html | term | OSPF 协议——IP 数据报直接封装 | 在 IP 首部哪个字段识别 OSPF？ | 记住 OSPF 直接用 IP、协议号 89 | protocol-numbers、ospf-packet-types | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
+| 116 | ospf-area-figure.html | figure4 | OSPF 区域——主干区域与区域划分 | 为什么区域划分能减少拓扑同步开销？ | 沿 `art/network-ospf-area.svg` 指认主干区域、ABR、ASBR 与区域 | ospf-basics | network-ospf-area.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7 | 4 从区域边界找到主干 |
+| 117 | ospf-router-roles.html | terms | OSPF 路由器——四类角色划分 | ABR 与 ASBR 可以是同一台设备吗？ | 区分内部、主干、ABR、ASBR | ospf-area-figure | banner-ospf-area.svg | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) |  |
+| 118 | ospf-other.html | inquiry | OSPF 收敛——故障后的路径重算 | 故障后为何仍需收敛时间？ | 区分检测、传播和重算 | rip-convergence、ospf-area-figure | 理由与结论 | 1(9s) → 2(6.5s) → 3(6.5s) → 4 |  |
+| 119 | area-check.html | recall | OSPF 区域——链路变化的影响 | 一区的链路代价改变，二区要同步哪些信息？ | 判断重算与区域摘要的范围 | 回访 ospf-basics、ospf-area-figure | 判据与迁移 | 1(13s) → 2(6.5s) → 3 |  |
+| 120 | summary-08.html | map5 | OSPF 协议——考点梳理 | OSPF 怎样通过链路状态洪泛同步区域拓扑，并利用区域结构适应大规模网络？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6 |  |
+| 121 | chapter-cover-09.html | divider | BGP 协议 | BGP 为什么采用路径向量与策略路由，并在 TCP 上交换四种报文？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
+| 122 | chapter-09.html | map4 | BGP 协议：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 BGP 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
+| 123 | bgp-basics.html | term | BGP 协议——域间可达性 | 邻居需要知道另一个 AS 的全部拓扑吗？ | 解释 BGP 是 EGP、交换路径向量、按策略选路 | hier-routing-figure | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
+| 124 | bgp-questions.html | terms3 | BGP 协议——对等体与增量更新 | 建邻之后还需定期发送整表吗？ | 说出与邻站发言人换、换 AS 路径、变化时增量更新 | bgp-basics | 并列要点 | 1(1.6s) → 2+3+4(6.4s) → 5 |  |
+| 125 | bgp-speaker-figure.html | figure | BGP 发言人——跨自治系统的路由交换 | 对等体如何建立可靠会话？ | 沿 `art/network-bgp.svg` 指认 IGP 与 BGP 会话、TCP 179 | bgp-questions | network-bgp.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
+| 126 | bgp-path.html | term | BGP 路径向量——AS 路径的通告 | 哪个路径属性有助于发现跨域环路？ | 解释通告时在路径前加自身 AS 号与防环作用 | bgp-speaker-figure | banner-bgp.svg | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4(6.4s) |  |
+| 127 | bgp-encap.html | term | BGP 协议——TCP 连接与报文首部 | 通用首部的三个字段总长多少？ | 记住 TCP 179 与 19 B 通用首部 | bgp-speaker-figure | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
+| 128 | bgp-messages.html | terms | BGP 报文——四种基本类型 | 如何撤销已通告的路径？ | 区分 OPEN、UPDATE、KEEPALIVE、NOTIFICATION | bgp-encap | 并列要点 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
+| 129 | bgp-features.html | inquiry | BGP 策略——本地优先级 | 最短的 AS 路径一定入选吗？ | 先比较本地优先级 | bgp-path | 理由与结论 | 1(9s) → 2(6.5s) → 3(6.5s) → 4 |  |
+| 130 | bgp-loop.html | practice | BGP 选路——环路与策略 | 策略优先级高就能绕过环路检查吗？ | 先排环，再比策略优先级 | bgp-path、bgp-features | nw-bgp.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) | 3 先排除返回本域的路由 |
+| 131 | summary-09.html | map4 | BGP 协议——考点梳理 | BGP 为什么采用路径向量与策略路由，并在 TCP 上交换四种报文？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
+| 132 | chapter-cover-10.html | divider | 路由协议比较 | RIP、OSPF 与 BGP 在作用范围、封装方式、度量和更新上如何区分？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
+| 133 | chapter-10.html | map4 | 路由协议比较：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 路由协议比较 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
+| 134 | protocol-check.html | recall | 路由协议——封装字段识别 | 89、179、520 应分别在哪一层读？ | 指出字段与协议的对应关系 | 回访 rip-packet、ospf-encap、bgp-encap | 判据与迁移 | 1(13s) → 2(6.5s) → 3 | 2 核对数字所在的首部 |
+| 135 | routing-compare.html | table3-4r | 路由协议——RIP、OSPF 与 BGP | 如何从交换范围区分三种协议？ | 从协议类型、算法度量、交换方式、封装四维比较 | protocol-check | banner-routing-compare.svg | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) |  |
+| 136 | routing-encap.html | terms3 | 路由协议——报文封装层次 | 哪些报文需要传输层封装？ | 记住 RIP 用 UDP、OSPF 直接用 IP、BGP 用 TCP | routing-compare | banner-routing-encap.svg | 1(1.6s) → 2+3+4(6.4s) → 5(4.2s) |  |
+| 137 | routing-metric.html | table | 路由协议——度量与交换范围对比 | 跳数与总代价会选出不同路径吗？ | 对比 RIP 跳数与 OSPF 链路代价、交换范围与收敛 | routing-compare | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
+| 138 | routing-exam-points.html | inquiry | 路由协议——周期报文辨析 | 周期报文能唯一确定协议吗？ | 给出一个反例并补充判据 | routing-encap | 理由与结论 | 1(9s) → 2(6.5s) → 3(6.5s) → 4 |  |
+| 139 | summary-10.html | map | 路由协议比较——考点梳理 | RIP、OSPF 与 BGP 在作用范围、封装方式、度量和更新上如何区分？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4 |  |
+| 140 | chapter-cover-11.html | divider | IP 组播 | 一台主机向一组接收者发送数据时，组播地址怎样表示这一组，成员关系与转发路径又由谁管理？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
+| 141 | chapter-11.html | map4 | IP 组播：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 IP 组播 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
+| 142 | transmission-modes.html | table3 | IP 传输方式——单播、广播与组播 | 三种交付方式的接收集合有什么区别？ | 从发送对象、地址类型、复制位置比较三种方式 | classful-de | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
+| 143 | multicast-concept.html | term | IP 组播——一对多的高效传输 | 组播的共享链路需要传几份？ | 解释源只发一份、分叉处复制与组播路由器作用 | transmission-modes | nw-cast.svg | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4(6.4s) |  |
+| 144 | multicast-address.html | term | IP 组播地址——D 类地址范围 | 哪些地址可以标识 IPv4 组播组？ | 记住 224.0.0.0～239.255.255.255 与只作目的地址 | multicast-concept | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
+| 145 | multicast-mac.html | figure | 硬件组播——IP 组播到 MAC 映射 | 为什么网卡接收后还要核对组地址？ | 沿 `art/network-multicast-mac.svg` 指认 01-00-5E 与低 23 位映射 | multicast-address | network-multicast-mac.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 | 4 只保留组标识中的低位 |
+| 146 | mac-check.html | practice | IPv4 组播——地址映射冲突 | 两个不同组地址能否映到同一 MAC？ | 按位保留低 23 位再核对 IP | multicast-mac | nw-mac.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) |  |
+| 147 | igmp-role.html | term | IGMP 协议——本地组播成员管理 | 本地路由器需要知道所有成员数量吗？ | 说明 IGMP 只对本地局域网有效、协议号 2 | multicast-address | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
+| 148 | igmp-stages.html | terms2 | IGMP 成员关系——报告与查询 | 报告与查询各由谁发起？ | 区分主机主动报告与路由器周期探询 | igmp-role | 并列要点 | 1(1.6s) → 2+3(6.4s) → 4 |  |
+| 149 | multicast-routing-tree.html | term | 组播路由——组播转发树的构造 | 多个接收点如何共享上游链路？ | 指出分叉点与树根 | multicast-concept | 定义与例证 | 1(1.6s) → 2(6.4s) → 3(6.4s) → 4 |  |
+| 150 | multicast-routing-methods.html | terms2 | 组播路由——源树与共享树 | 源树与共享树如何区分？ | 指出根与共享范围 | multicast-routing-tree | 并列要点 | 1(1.6s) → 2+3(6.4s) → 4 |  |
+| 151 | igmp-vs-routing.html | table | 组播协议——IGMP 与组播路由协议 | 发现成员后还需要谁计算跨网路径？ | 对比作用范围、主要任务与实现方式 | igmp-role、multicast-routing-methods | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
+| 152 | summary-11.html | map5 | IP 组播——考点梳理 | 组播地址与 IGMP 如何确定本地有哪些组需要接收数据，组播路由怎样构造转发树？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6 |  |
+| 153 | chapter-cover-12.html | divider | 移动 IP 与网络设备 | 主机搬到另一个网络后，原来的 IP 地址还能收到数据报吗？路由器又怎样完成查表与转发？ | 先预测答案，章末按证据核对 |  | 引导问题 | 1(1.6s) → 2(2.3s) → 3 |  |
+| 154 | chapter-12.html | map4 | 移动 IP 与网络设备：本章思维导图 | 本章将用哪些依据回答引导问题？ | 依次指出 移动交付 的分支 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5 |  |
+| 155 | mobile-concepts.html | terms5 | 移动 IP——五个基本概念 | 哪个地址表示身份，哪个反映位置？ | 区分移动结点、归属代理、外部代理、永久地址、转交地址 | ipv6-transition | banner-mobile-ip.svg | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7(4.2s) |  |
+| 156 | mobile-figure.html | figure | 移动 IP 通信——归属网络与外部网络 | 报文怎样到达外部网络？ | 沿 `art/network-mobile-ip.svg` 指认归属网络、外部网络、隧道与注册 | mobile-concepts | network-mobile-ip.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
+| 157 | mobile-flow.html | flow | 移动 IP 通信——获取转交地址到交付 | 注册完成后由谁封装，谁解封？ | 按获取转交地址、注册、隧道转发、外部交付复述 | mobile-figure | 流程判据 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
+| 158 | tunnel-check.html | recall | 移动 IP——隧道内外层目的地址 | 跨网漫游时哪个地址发生改变？ | 从隧道出口倒推两层首部 | 回访 ipv6-transition、mobile-figure | 判据与迁移 | 1(13s) → 2(6.5s) → 3 | 2 从内层终点移到隧道出口 |
+| 159 | router-figure.html | figure4 | 路由器——组成部件与分组转发路径 | 哪个部件负责选路，哪个部件传送分组？ | 沿 `art/network-router.svg` 指认处理机、路由表、转发表、端口与交换结构 | sdn | network-router.svg | 1+2(1.8s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6(4.2s) → 7 |  |
+| 160 | router-ports.html | terms3 | 路由器——输入端口、交换结构与输出端口 | 哪些位置可能排队或丢包？ | 说明各部件职责与队列溢出丢包 | router-figure | banner-router-ports.svg | 1(1.6s) → 2+3+4(6.4s) → 5(4.2s) |  |
+| 161 | routing-vs-forwarding.html | table | 路由选择与分组转发——两个过程的区别 | 控制平面与数据平面的工作依据有何不同？ | 从依据、工作内容、实现方式区分控制与执行 | router-ports | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5 |  |
+| 162 | routing-table-term.html | terms2 | 路由表与转发表——表项与关系 | 为什么两张表的表项可以不同？ | 比较两者表项并说明转发表由路由表派生 | routing-vs-forwarding | 并列要点 | 1(1.6s) → 2+3(6.4s) → 4 |  |
+| 163 | layer-devices.html | table3-4r | 网络层设备——集线器、网桥与路由器 | 三个设备按什么依据转发？ | 核对工作层次、冲突域和广播域 | router-figure | 同维度对照 | 1(1.6s) → 2(4.2s) → 3(4.2s) → 4(4.2s) → 5(4.2s) → 6 |  |
+| 164 | forwarding-practice.html | practice | 分组转发——直接交付与默认网关判断 | .190 和 .200 在主机的直连范围内吗？ | 判断 192.168.1.130/26 发往 .190 与 .200 的路径 | arp-cases、routing-table-term | 独立答案与验算 | 1(18s) → 2(6.5s) → 3(6.5s) → 4 |  |
+| 165 | joint.html | practice | 跨网转发——前缀、帧与跳数 | 给出路由和 TTL，如何填写出口帧？ | 联立查表、地址解析与 TTL 递减 | longest-prefix-example、arp-cases、routing-table-term | nw-joint.svg | 1(18s) → 2(6.5s) → 3(6.5s) → 4(6.5s) | 3 从命中前缀查下一跳 |
+| 166 | summary-12.html | map5 | 移动 IP 与网络设备——考点梳理 | 移动 IP 如何把数据报转交到外部网络，路由器又怎样完成查表与分组转发？ | 遮住分支，复述判据并解释一个易错点 |  | 导图分支 | 1(1.6s) → 2(3.3s) → 3(3.3s) → 4(3.3s) → 5(3.3s) → 6 |  |
+| 167 | end.html | end | 网络层——综合计算与转发自测 | 如何用边界、长度守恒与最长匹配验算三题？ | 独立完成子网划分、分片、最长前缀匹配三题并验算 |  | 三题答题纸 | 1(1.6s) → 2 |  |
 
 ## 先修边界修订（2027-01-02）
 
@@ -226,3 +228,14 @@
 - 图例数值：为 15 张偏抽象的图解补上合理且前后一致的地址、编号与数值，包括 `banner-arp`（192.168.1.10/20/30 与 MAC）、`arp`（补全主机 B 的 MAC 与主机 C 地址）、`banner-mobile-ip`（131.8.6.7 与 15.5.6.7）、`nw-cast`（源 198.51.100.10、组播组 239.1.1.1）、`nw-ospf`（区域 0.0.0.1、路由器 R1）、`nw-rip`（R2 通告 16、R3 通告 5、网络 10.2.0.0/16）、`nw-scope`（203.0.113.0/24）、`nw-sdn`（192.168.1.10 → 203.0.113.5）、`banner-bgp`（203.0.113.0/24）、`network-bgp`（N1–N4 的具体网段）、`banner-ospf-area`（其他 AS 65010）、`banner-network-router` 与 `network-router`（192.168.1.10、203.0.113.0/24、10.0.0.0/8 → 192.168.1.1）、`network-rip-slow`（网 1 为 192.168.1.0/24）、`nw-mask`（原前缀 192.0.2.0/24）。同步更新对应页 `alt`、`figcaption` 与练习 `rip-fail` 的题干和答案。
 - 模板与样式：上述 23 个新知识类母版加入可选 `承接问题` 栏位，`scripts/template.js` 允许整行省略，新增 `src/slides.css` 的 `.precede` 样式与 `term`/`terms`/`figure`/对比表/流程/公式布局适配；原有 5 份文稿无承接栏的页面仍按原结构校验。
 - 停留时间：含承接栏的 92 个新知识页首组停留由 1.6 / 1.8 s 统一调到 4.2 s，留出读承接句的时间；`concept` 与 `inquiry*` 页原有停留已足够，未改。
+
+
+## 路由表图解修订（2027-01-02）
+
+针对 RIP 一章只用文字叙述更新过程、没有画出路由表的问题，新增两页并以路由表重绘相关图示，未改原有文件名与步骤钩子：
+
+- 新增第 98 页 `rip-table`：用 R1—R2—R3 拓扑与 R1 路由表三行（192.168.1.0/24 为 1/直接、192.168.2.0/24 为 2/R2、192.168.3.0/24 为 3/R2）说明目的网络、距离、下一跳三列。
+- 新增第 103 页 `rip-update-table`：把 `rip-update-example` 的 R6 例题改写为 10.1.0.0/16、10.2.0.0/16、10.3.0.0/16 三个具体前缀，并用旧表、R4 通告（含 +1 候选）、新表三列对照。
+- `dv-algorithm` 增加 `banner-rip-update.svg`（10.8.0.0/16 原 4/R3，R2 通告 2，加 1 得 3，改为 3/R2）；`rip-update-example` 增加 `banner-rip-result.svg` 展示 R6 新表三行。
+- 重绘 `network-rip-slow.svg`，把 R1、R2 的距离状态改为两张路由表的 192.168.1.0/24 表项变化（R1：1/直接→16/—→3/R2→3→5→…→15→16；R2：2/R1→2/R1→4/R1→4→6→…→14→16）；重绘 `nw-rip.svg`，把 `rip-fail` 的 10.2.0.0/16 表项画成 4/R2 → 16/— → 6（5+1）/R3。
+- 同步更新 `docs/sources/diagrams.md` 登记；现共 167 页、65 页插图。

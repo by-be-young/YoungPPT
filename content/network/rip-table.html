@@ -1,0 +1,12 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">RIP 路由表——表项字段与读法</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页说 RIP 每项记录目的网络、距离与下一跳，这三项在一张表里怎样读？</p>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-rip-table.svg" alt="R1 与网 1（192.168.1.0/24）直连，经 R2 可到网 2（192.168.2.0/24），再经 R3 可到网 3（192.168.3.0/24）；R1 路由表三行依次为 192.168.1.0/24 距离 1、下一跳直接，192.168.2.0/24 距离 2、下一跳 R2，192.168.3.0/24 距离 3、下一跳 R2"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>每行一个目的网络，三列依次是==目的网络==、距离、下一跳</span></li>
+    <li data-step="4" data-anim="right"><span>直连网络的距离记为 ==1==，下一跳写“直接”，从直连接口发出</span></li>
+    <li data-step="5" data-anim="right"><span>非直连网络的下一跳填((第一个路由器))：去网 2、网 3 都先经 R2，距离分别为 2、3</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>把路由表想成一张转车表：每行写去哪个网络、还要几站、下一站先上哪辆车；下一跳只写第一程，不写全程。</aside>
+</section>

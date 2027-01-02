@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 170" role="img" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif">
+<rect width="800" height="170" rx="18" fill="#f8f5ee"/>
+<text x="24" y="25" font-size="15.5" font-weight="700" fill="#3a4542">R1 收到 R2 的通告：10.8.0.0/16 这一行的更新</text>
+<rect x="18" y="38" width="262" height="116" rx="12" fill="#ffffff" stroke="#617b94" stroke-width="1.6"/>
+<text x="30" y="60" font-size="13.5" font-weight="700" fill="#40566b">R1 原表项</text>
+<text x="30" y="82" font-size="12.5" fill="#66736e">目的网络</text>
+<text x="178" y="82" text-anchor="middle" font-size="12.5" fill="#66736e">距离</text>
+<text x="241" y="82" text-anchor="middle" font-size="12.5" fill="#66736e">下一跳</text>
+<rect x="24" y="90" width="250" height="40" rx="8" fill="#e2e9f0"/>
+<text x="30" y="116" font-size="14" font-weight="700" fill="#40566b">10.8.0.0/16</text>
+<text x="178" y="116" text-anchor="middle" font-size="17" font-weight="800" fill="#40566b">4</text>
+<text x="241" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#40566b">R3</text>
+<path d="M284 96H302 M296 90L303 96L296 102" fill="none" stroke="#a5745f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="310" y="38" width="210" height="116" rx="12" fill="#f9f4e9" stroke="#a5884f" stroke-width="1.6"/>
+<text x="322" y="60" font-size="13.5" font-weight="700" fill="#755f37">R2 发来的通告</text>
+<text x="322" y="86" font-size="13.5" fill="#6b5a35">10.8.0.0/16 距离 2</text>
+<text x="322" y="112" font-size="15.5" font-weight="800" fill="#755f37">候选 2 + 1 = 3</text>
+<text x="322" y="137" font-size="13.5" font-weight="700" fill="#3d594d">3 &lt; 4，更短</text>
+<path d="M524 96H542 M536 90L543 96L536 102" fill="none" stroke="#a5745f" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="550" y="38" width="232" height="116" rx="12" fill="#ffffff" stroke="#5c7f70" stroke-width="1.6"/>
+<text x="562" y="60" font-size="13.5" font-weight="700" fill="#3d594d">更新后的表项</text>
+<text x="562" y="82" font-size="12.5" fill="#66736e">目的网络</text>
+<text x="692" y="82" text-anchor="middle" font-size="12.5" fill="#66736e">距离</text>
+<text x="748" y="82" text-anchor="middle" font-size="12.5" fill="#66736e">下一跳</text>
+<rect x="556" y="90" width="220" height="40" rx="8" fill="#e1ebe5"/>
+<text x="562" y="116" font-size="14" font-weight="700" fill="#3d594d">10.8.0.0/16</text>
+<text x="692" y="116" text-anchor="middle" font-size="17" font-weight="800" fill="#3d594d">3</text>
+<text x="748" y="116" text-anchor="middle" font-size="15" font-weight="700" fill="#3d594d">R2</text>
+</svg>

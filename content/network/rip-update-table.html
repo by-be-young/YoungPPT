@@ -1,0 +1,12 @@
+<section class="figure">
+  <small data-step="1" data-anim="fade">图解 / FIGURE</small>
+  <h1 data-step="1" data-anim="title">RIP 路由更新——R6 路由表对照</h1>
+  <p class="precede" data-step="1" data-anim="up"><b>承接问题</b>上一页用文字推完了 R6 的更新，旧表、通告与新表并排看，每条依据落在哪一行？</p>
+  <figure data-step="2" data-anim="zoom"><img src="art/network-rip-update-table.svg" alt="左列 R6 旧路由表：10.1.0.0/16 无距离与下一跳，10.2.0.0/16 距离 3 下一跳 R4，10.3.0.0/16 距离 4 下一跳 R5；中列 R4 通告三个目的网络的距离 3、4、1，加 1 后的候选为 4、5、2；右列 R6 更新后的路由表：10.1.0.0/16 距离 4 下一跳 R4，10.2.0.0/16 距离 5 下一跳 R4，10.3.0.0/16 距离 2 下一跳 R4"></figure>
+  <ul class="points">
+    <li data-step="3" data-anim="right"><span>10.1.0.0/16 旧表没有：收到通告后==新增表项==，候选 3+1=4，下一跳 R4</span></li>
+    <li data-step="4" data-anim="right"><span>10.2.0.0/16 的==原下一跳就是 R4==：候选 5 虽比 3 大，仍接受变差</span></li>
+    <li data-step="5" data-anim="right"><span>10.3.0.0/16 原经 R5、距离 4：经 R4 候选 1+1=2 更短，((改走 R4))</span></li>
+  </ul>
+  <aside class="plain" data-step="6" data-anim="up"><b>通俗批注</b>对照三张表看：候选距离都是 R4 的通告值加 1；去留要看原表项的下一跳是不是 R4，而不是只看距离变大还是变小。</aside>
+</section>
