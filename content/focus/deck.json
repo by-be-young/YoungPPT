@@ -14,385 +14,1017 @@
   "description": "把比特流送过网线与光纤：从编码调制、奈氏与香农定理，到传输介质、时延与数据交换。",
   "accent": "#416c5c",
   "pages": [
-    {
+      {
       "file": "cover.html",
       "title": "计算机网络物理层",
       "type": "cover",
       "tone": "teal"
     },
-    {
+      {
       "file": "look.html",
       "title": "比特流与物理信号",
       "type": "concept",
       "tone": "blue"
     },
-    {
+      {
       "file": "map.html",
       "title": "物理层知识地图",
       "type": "map",
       "tone": "sage"
     },
-    {
+      {
       "file": "interfaces.html",
       "title": "物理层的四大接口特性",
       "type": "terms",
       "tone": "clay"
     },
-    {
+      {
       "file": "divider-01.html",
       "title": "数据通信基础",
       "type": "divider",
       "tone": "blue"
     },
-    {
-      "file": "model.html",
-      "title": "数据通信系统模型",
-      "type": "figure",
-      "tone": "blue"
-    },
-    {
+      {
+        "file": "model.html",
+        "title": "数据通信系统模型",
+        "type": "figure",
+        "tone": "blue",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                12,
+                13,
+                5,
+                4,
+                14,
+                15
+              ],
+              [
+                7,
+                6,
+                16,
+                17,
+                22,
+                1,
+                2,
+                3
+              ],
+              [
+                9,
+                8,
+                18,
+                19
+              ],
+              [
+                11,
+                10,
+                20,
+                21
+              ],
+              [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "terms-basic.html",
       "title": "数据、信号与两类信号",
       "type": "terms",
       "tone": "sage"
     },
-    {
+      {
       "file": "symbol.html",
       "title": "码元",
       "type": "term",
       "tone": "mauve"
     },
-    {
+      {
       "file": "communication-map.html",
       "title": "通信方式的分类框架",
       "type": "map",
       "tone": "olive"
     },
-    {
+      {
       "file": "duplex.html",
       "title": "单工、半双工与全双工",
       "type": "table3",
       "tone": "rose"
     },
-    {
+      {
       "file": "serial-parallel.html",
       "title": "串行传输与并行传输",
       "type": "table",
       "tone": "ochre"
     },
-    {
+      {
       "file": "sync-async.html",
       "title": "同步传输与异步传输",
       "type": "table",
       "tone": "teal"
     },
-    {
+      {
       "file": "rate.html",
       "title": "码元速率与信息速率",
       "type": "formula",
       "tone": "mauve"
     },
-    {
+      {
       "file": "rate-example.html",
       "title": "码元速率与信息速率换算",
       "type": "example",
       "tone": "blue"
     },
-    {
+      {
       "file": "rate-practice.html",
       "title": "进制变换下的速率换算",
       "type": "practice",
       "tone": "clay"
     },
-    {
+      {
       "file": "rate-chart.html",
       "title": "三种进制方案的比特率对比",
       "type": "chart",
       "tone": "olive"
     },
-    {
+      {
       "file": "bandwidth.html",
       "title": "带宽的两种含义",
       "type": "table",
       "tone": "ochre"
     },
-    {
+      {
       "file": "summary-01.html",
       "title": "数据通信基础——考点梳理",
       "type": "map5",
       "tone": "blue"
     },
-    {
+      {
       "file": "divider-02.html",
       "title": "编码与调制",
       "type": "divider",
       "tone": "clay"
     },
-    {
-      "file": "conversions.html",
-      "title": "数据与信号的四种转换",
-      "type": "terms",
-      "tone": "sage"
-    },
-    {
-      "file": "encoding-figure.html",
-      "title": "基带编码的波形对照",
-      "type": "figure",
-      "tone": "blue"
-    },
-    {
+      {
+        "file": "conversions.html",
+        "title": "数据与信号的四种转换",
+        "type": "terms",
+        "tone": "sage",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
+              ],
+              [
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "encoding-figure.html",
+        "title": "基带编码的波形对照",
+        "type": "figure",
+        "tone": "blue",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                22
+              ],
+              [
+                23,
+                24,
+                19
+              ],
+              [
+                25,
+                26,
+                20
+              ],
+              [
+                27,
+                28,
+                21
+              ],
+              [
+                29
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "encoding-rules.html",
       "title": "常用数字编码规则",
       "type": "terms",
       "tone": "mauve"
     },
-    {
+      {
       "file": "b45b.html",
       "title": "4B/5B 编码",
       "type": "term",
       "tone": "ochre"
     },
-    {
-      "file": "modulation-figure.html",
-      "title": "数字调制的基本波形",
-      "type": "figure",
-      "tone": "rose"
-    },
-    {
+      {
+        "file": "modulation-figure.html",
+        "title": "数字调制的基本波形",
+        "type": "figure",
+        "tone": "rose",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18
+            ],
+            "steps": [
+              [
+                22,
+                23,
+                19
+              ],
+              [
+                24,
+                25,
+                20
+              ],
+              [
+                26,
+                27,
+                21
+              ],
+              [
+                28
+              ]
+            ],
+            "after": [
+              3,
+              4,
+              5,
+              5
+            ]
+          }
+        }
+      },
+      {
       "file": "modulation-table.html",
       "title": "三种基本调制方式",
       "type": "table3",
       "tone": "rose"
     },
-    {
+      {
       "file": "qam.html",
       "title": "QAM 正交振幅调制",
       "type": "term",
       "tone": "mauve"
     },
-    {
+      {
       "file": "pcm-formula.html",
       "title": "PCM 采样定理",
       "type": "formula",
       "tone": "teal"
     },
-    {
-      "file": "pcm-steps.html",
-      "title": "PCM 模数转换三步",
-      "type": "steps3",
-      "tone": "teal"
-    },
-    {
-      "file": "pcm-example.html",
-      "title": "PCM 语音速率计算",
-      "type": "example",
-      "tone": "blue"
-    },
-    {
+      {
+        "file": "pcm-steps.html",
+        "title": "PCM 模数转换三步",
+        "type": "steps3",
+        "tone": "teal",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              [
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              [
+                15
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "pcm-example.html",
+        "title": "PCM 语音速率计算",
+        "type": "example",
+        "tone": "blue",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              [
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              [
+                15
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "baseband.html",
       "title": "基带信号与频带信号",
       "type": "table",
       "tone": "olive"
     },
-    {
+      {
       "file": "summary-02.html",
       "title": "编码与调制——考点梳理",
       "type": "map5",
       "tone": "clay"
     },
-    {
+      {
       "file": "divider-03.html",
       "title": "奈氏准则与香农定理",
       "type": "divider",
       "tone": "ochre"
     },
-    {
-      "file": "isi.html",
-      "title": "码间串扰",
-      "type": "term",
-      "tone": "blue"
-    },
-    {
+      {
+        "file": "isi.html",
+        "title": "码间串扰",
+        "type": "term",
+        "tone": "blue",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              1,
+              2
+            ],
+            "steps": [
+              [
+                3
+              ],
+              [
+                4,
+                6,
+                9
+              ],
+              [
+                5,
+                10,
+                7,
+                8
+              ],
+              [
+                11
+              ],
+              [
+                12,
+                13
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "nyquist.html",
       "title": "奈氏准则",
       "type": "formula",
       "tone": "blue"
     },
-    {
+      {
       "file": "shannon.html",
       "title": "香农定理",
       "type": "formula",
       "tone": "rose"
     },
-    {
-      "file": "theorem-table.html",
-      "title": "奈氏准则与香农定理",
-      "type": "table",
-      "tone": "ochre"
-    },
-    {
+      {
+        "file": "theorem-table.html",
+        "title": "奈氏准则与香农定理",
+        "type": "table",
+        "tone": "ochre",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7
+              ],
+              [
+                8,
+                9,
+                10,
+                11
+              ],
+              [
+                12,
+                13,
+                14
+              ],
+              [
+                15,
+                16
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "nyquist-example.html",
       "title": "奈氏准则下的最大数据率",
       "type": "example",
       "tone": "blue"
     },
-    {
+      {
       "file": "shannon-example.html",
       "title": "香农定理下的极限数据率",
       "type": "example",
       "tone": "teal"
     },
-    {
-      "file": "both-example.html",
-      "title": "两个定理共同约束数据率",
-      "type": "example",
-      "tone": "rose"
-    },
-    {
+      {
+        "file": "both-example.html",
+        "title": "两个定理共同约束数据率",
+        "type": "example",
+        "tone": "rose",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7
+              ],
+              [
+                8,
+                9,
+                10,
+                11
+              ],
+              [
+                12,
+                13,
+                14
+              ],
+              [
+                15,
+                16
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "snr-practice.html",
       "title": "分贝信噪比与速率估算",
       "type": "practice",
       "tone": "clay"
     },
-    {
+      {
       "file": "summary-03.html",
       "title": "奈氏准则与香农定理——考点梳理",
       "type": "map5",
       "tone": "ochre"
     },
-    {
+      {
       "file": "divider-04.html",
       "title": "传输介质与设备",
       "type": "divider",
       "tone": "sage"
     },
-    {
+      {
       "file": "media-map.html",
       "title": "传输介质的分类",
       "type": "map",
       "tone": "blue"
     },
-    {
-      "file": "wired.html",
-      "title": "双绞线、同轴电缆与光纤",
-      "type": "table3",
-      "tone": "blue"
-    },
-    {
-      "file": "fiber-figure.html",
-      "title": "光纤的全反射与传输模式",
-      "type": "figure",
-      "tone": "teal"
-    },
-    {
+      {
+        "file": "wired.html",
+        "title": "双绞线、同轴电缆与光纤",
+        "type": "table3",
+        "tone": "blue",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              [
+                5,
+                11,
+                15
+              ],
+              [
+                6,
+                12,
+                16
+              ],
+              [
+                7,
+                13,
+                17
+              ],
+              [
+                8,
+                9,
+                10,
+                14,
+                18
+              ],
+              [
+                19,
+                20,
+                21
+              ],
+              [
+                22,
+                23,
+                24
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "fiber-figure.html",
+        "title": "光纤的全反射与传输模式",
+        "type": "figure",
+        "tone": "teal",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              10
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              [
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              [
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "fiber-table.html",
       "title": "单模光纤与多模光纤",
       "type": "table",
       "tone": "mauve"
     },
-    {
+      {
       "file": "wireless.html",
       "title": "四种非导向传输介质",
       "type": "terms",
       "tone": "ochre"
     },
-    {
+      {
       "file": "devices.html",
       "title": "中继器与集线器",
       "type": "table",
       "tone": "clay"
     },
-    {
+      {
       "file": "rule543.html",
       "title": "5-4-3 规则",
       "type": "term",
       "tone": "rose"
     },
-    {
+      {
       "file": "summary-04.html",
       "title": "传输介质与设备——考点梳理",
       "type": "map5",
       "tone": "sage"
     },
-    {
+      {
       "file": "divider-05.html",
       "title": "传输时延与数据交换",
       "type": "divider",
       "tone": "mauve"
     },
-    {
-      "file": "delay.html",
-      "title": "发送时延与传播时延",
-      "type": "formula",
-      "tone": "blue"
-    },
-    {
-      "file": "worked.html",
-      "title": "发送时延的字节换算",
-      "type": "example",
-      "tone": "clay"
-    },
-    {
+      {
+        "file": "delay.html",
+        "title": "发送时延与传播时延",
+        "type": "formula",
+        "tone": "blue",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "worked.html",
+        "title": "发送时延的字节换算",
+        "type": "example",
+        "tone": "clay",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "chart.html",
       "title": "速率提升与发送时延减半",
       "type": "chart",
       "tone": "olive"
     },
-    {
+      {
       "file": "exchange-map.html",
       "title": "数据交换方式谱系",
       "type": "map",
       "tone": "ochre"
     },
-    {
+      {
       "file": "circuit-steps.html",
       "title": "电路交换的三阶段",
       "type": "steps3",
       "tone": "blue"
     },
-    {
-      "file": "exchange-figure.html",
-      "title": "三种交换方式的时序对比",
-      "type": "figure",
-      "tone": "clay"
-    },
-    {
+      {
+        "file": "exchange-figure.html",
+        "title": "三种交换方式的时序对比",
+        "type": "figure",
+        "tone": "clay",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              55,
+              56
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              [
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32
+              ],
+              [
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "exchange-table.html",
       "title": "电路、报文与分组交换",
       "type": "table3",
       "tone": "rose"
     },
-    {
+      {
       "file": "datagram.html",
       "title": "数据报与虚电路",
       "type": "table",
       "tone": "teal"
     },
-    {
+      {
       "file": "flow.html",
       "title": "数据报方式的转发流程",
       "type": "flow",
       "tone": "olive"
     },
-    {
-      "file": "exchange-practice.html",
-      "title": "分组交换的存储转发时延",
-      "type": "practice",
-      "tone": "clay"
-    },
-    {
+      {
+        "file": "exchange-practice.html",
+        "title": "分组交换的存储转发时延",
+        "type": "practice",
+        "tone": "clay",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                13,
+                14
+              ],
+              [
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              [
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22
+              ],
+              [
+                23
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "summary-05.html",
       "title": "传输时延与数据交换——考点梳理",
       "type": "map5",
       "tone": "mauve"
     },
-    {
+      {
       "file": "end.html",
       "title": "最后一比特的到达时刻",
       "type": "end",
       "tone": "teal"
     }
-  ],
+    ],
   "image": "art/hills.webp",
   "featured": 1,
   "edition": "network"

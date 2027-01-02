@@ -13,761 +13,2543 @@
   "description": "按 408 考研考纲整理数据链路层：从组帧、差错控制、流量控制到介质访问控制、局域网、广域网与链路层设备，配手绘图解、圈点勾画与随堂例题。",
   "accent": "#416c5c",
   "pages": [
-    {
+      {
       "file": "cover.html",
       "title": "计算机网络数据链路层",
       "type": "cover",
       "tone": "teal"
     },
-    {
+      {
       "file": "concept.html",
       "title": "数据链路层——相邻结点间的帧传输",
       "type": "concept",
       "tone": "blue"
     },
-    {
+      {
       "file": "map.html",
       "title": "数据链路层知识地图",
       "type": "map6",
       "tone": "sage"
     },
-    {
+      {
       "file": "chapter-cover-01.html",
       "title": "功能与组帧",
       "type": "divider",
       "tone": "blue"
     },
-    {
+      {
       "file": "chapter-01.html",
       "title": "功能与组帧：本章思维导图",
       "type": "map5",
       "tone": "blue"
     },
-    {
+      {
       "file": "link-data-link.html",
       "title": "基本概念——链路与数据链路",
       "type": "terms2",
       "tone": "clay"
     },
-    {
+      {
       "file": "dll-functions.html",
       "title": "数据链路层——五项基本功能",
       "type": "terms5",
       "tone": "sage"
     },
-    {
+      {
       "file": "service-types.html",
       "title": "链路层服务——三种服务类型",
       "type": "table3-4r",
       "tone": "mauve"
     },
-    {
+      {
       "file": "channels.html",
       "title": "链路信道——点对点信道与广播信道",
       "type": "table",
       "tone": "ochre"
     },
-    {
-      "file": "framing-term.html",
-      "title": "组帧——帧定界与透明传输",
-      "type": "term",
-      "tone": "teal"
-    },
-    {
+      {
+        "file": "framing-term.html",
+        "title": "组帧——帧定界与透明传输",
+        "type": "term",
+        "tone": "teal",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2
+              ],
+              [
+                3,
+                4,
+                5
+              ],
+              [
+                6
+              ],
+              [
+                7,
+                8,
+                9,
+                15,
+                10,
+                11
+              ],
+              [
+                12,
+                13,
+                14
+              ],
+              [
+                16,
+                17,
+                18
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "framing-methods.html",
       "title": "组帧方法——四种帧定界方法",
       "type": "terms",
       "tone": "blue"
     },
-    {
-      "file": "bit-stuffing-figure.html",
-      "title": "组帧方法——零比特填充过程",
-      "type": "figure",
-      "tone": "clay"
-    },
-    {
+      {
+        "file": "bit-stuffing-figure.html",
+        "title": "组帧方法——零比特填充过程",
+        "type": "figure",
+        "tone": "clay",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18
+              ],
+              [
+                19,
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80,
+                81,
+                82,
+                83,
+                84,
+                85,
+                86,
+                87,
+                88,
+                89,
+                90,
+                91
+              ],
+              [
+                92,
+                93,
+                94,
+                95
+              ],
+              [
+                96
+              ],
+              [
+                97,
+                98,
+                99,
+                100
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "bit-stuffing-example.html",
       "title": "组帧方法——零比特填充例题",
       "type": "example",
       "tone": "mauve"
     },
-    {
+      {
       "file": "byte-stuffing-example.html",
       "title": "组帧方法——字符填充例题",
       "type": "example",
       "tone": "ochre"
     },
-    {
+      {
       "file": "framing-compare.html",
       "title": "组帧方法——四种方法对比",
       "type": "table4",
       "tone": "teal"
     },
-    {
+      {
       "file": "summary-01.html",
       "title": "功能与组帧——考点梳理",
       "type": "map5",
       "tone": "blue"
     },
-    {
+      {
       "file": "chapter-cover-02.html",
       "title": "差错控制",
       "type": "divider",
       "tone": "clay"
     },
-    {
+      {
       "file": "chapter-02.html",
       "title": "差错控制：本章思维导图",
       "type": "map4",
       "tone": "rose"
     },
-    {
+      {
       "file": "error-sources.html",
       "title": "差错控制——差错来源",
       "type": "terms2",
       "tone": "blue"
     },
-    {
+      {
       "file": "error-types.html",
       "title": "差错控制——差错类型",
       "type": "terms3",
       "tone": "clay"
     },
-    {
+      {
       "file": "redundancy.html",
       "title": "差错控制——冗余编码",
       "type": "term",
       "tone": "mauve"
     },
-    {
+      {
       "file": "encoding-overview.html",
       "title": "差错控制——三种常用编码",
       "type": "terms3",
       "tone": "sage"
     },
-    {
+      {
       "file": "parity.html",
       "title": "奇偶校验码——校验位与检错",
       "type": "term",
       "tone": "ochre"
     },
-    {
-      "file": "crc-term.html",
-      "title": "循环冗余码——CRC 校验原理",
-      "type": "term",
-      "tone": "teal"
-    },
-    {
-      "file": "crc-figure.html",
-      "title": "差错检测——CRC 模 2 除法",
-      "type": "figure",
-      "tone": "sage"
-    },
-    {
+      {
+        "file": "crc-term.html",
+        "title": "循环冗余码——CRC 校验原理",
+        "type": "term",
+        "tone": "teal",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              [
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              [
+                15,
+                16,
+                17,
+                18,
+                19
+              ],
+              [
+                20
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "crc-figure.html",
+        "title": "差错检测——CRC 模 2 除法",
+        "type": "figure",
+        "tone": "sage",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ],
+              [
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35
+              ],
+              [
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49
+              ],
+              [
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57,
+                58,
+                59,
+                60,
+                61,
+                62,
+                63
+              ],
+              [
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75,
+                76,
+                77
+              ],
+              [
+                78,
+                79,
+                80,
+                81,
+                82,
+                83,
+                84,
+                85,
+                86,
+                87,
+                88,
+                89,
+                90,
+                91
+              ],
+              [
+                92,
+                93,
+                94,
+                95,
+                96,
+                97,
+                98,
+                99,
+                100,
+                101,
+                102,
+                103,
+                104,
+                105
+              ],
+              [
+                106,
+                107,
+                108,
+                109,
+                110,
+                111,
+                112,
+                113,
+                114,
+                115,
+                116,
+                117,
+                118,
+                119,
+                120,
+                121,
+                122
+              ],
+              [
+                123,
+                124,
+                125,
+                126,
+                127,
+                128,
+                129,
+                130,
+                131,
+                132,
+                133,
+                134,
+                135,
+                136,
+                137,
+                138
+              ],
+              [
+                139,
+                140
+              ]
+            ],
+            "after": [
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              5,
+              6
+            ]
+          },
+          "cues": [
+            {
+              "at": 5,
+              "kind": "note",
+              "text": "对照右侧读图要点"
+            }
+          ]
+        }
+      },
+      {
       "file": "crc-example.html",
       "title": "差错检测——CRC 码字计算",
       "type": "example",
       "tone": "clay"
     },
-    {
+      {
       "file": "crc-practice.html",
       "title": "差错检测——CRC 随堂练习",
       "type": "practice",
       "tone": "blue"
     },
-    {
+      {
       "file": "encoding-compare.html",
       "title": "差错控制——三种编码对比",
       "type": "table3-4r",
       "tone": "mauve"
     },
-    {
+      {
       "file": "summary-02.html",
       "title": "差错控制——考点梳理",
       "type": "map5",
       "tone": "clay"
     },
-    {
+      {
       "file": "chapter-cover-03.html",
       "title": "纠错编码",
       "type": "divider",
       "tone": "ochre"
     },
-    {
+      {
       "file": "chapter-03.html",
       "title": "纠错编码：本章思维导图",
       "type": "map4",
       "tone": "blue"
     },
-    {
-      "file": "hamming-flow.html",
-      "title": "海明码——编码与纠错流程",
-      "type": "flow",
-      "tone": "rose"
-    },
-    {
-      "file": "hamming-formula.html",
-      "title": "海明码——海明不等式",
-      "type": "formula3",
-      "tone": "teal"
-    },
-    {
+      {
+        "file": "hamming-flow.html",
+        "title": "海明码——编码与纠错流程",
+        "type": "flow",
+        "tone": "rose",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35
+              ],
+              [
+                36,
+                37,
+                38
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "hamming-formula.html",
+        "title": "海明码——海明不等式",
+        "type": "formula3",
+        "tone": "teal",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              [
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35
+              ],
+              [
+                36,
+                37,
+                38
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "hamming-encode.html",
       "title": "海明码——信息位 1100 的编码",
       "type": "example",
       "tone": "sage"
     },
-    {
+      {
       "file": "hamming-decode.html",
       "title": "海明码——接收端检错纠错",
       "type": "example",
       "tone": "clay"
     },
-    {
+      {
       "file": "hamming-distance.html",
       "title": "海明距离——码距与纠错能力",
       "type": "term",
       "tone": "mauve"
     },
-    {
+      {
       "file": "summary-03.html",
       "title": "纠错编码——考点梳理",
       "type": "map5",
       "tone": "ochre"
     },
-    {
+      {
       "file": "chapter-cover-04.html",
       "title": "流量控制",
       "type": "divider",
       "tone": "sage"
     },
-    {
+      {
       "file": "chapter-04.html",
       "title": "流量控制：本章思维导图",
       "type": "map4",
       "tone": "sage"
     },
-    {
+      {
       "file": "flow-control.html",
       "title": "流量控制——流量控制与可靠传输",
       "type": "terms3",
       "tone": "clay"
     },
-    {
-      "file": "stop-wait-flow.html",
-      "title": "停止-等待协议——工作流程",
-      "type": "flow",
-      "tone": "mauve"
-    },
-    {
-      "file": "stop-wait-errors.html",
-      "title": "停止-等待协议——三种差错情形",
-      "type": "table3-4r",
-      "tone": "ochre"
-    },
-    {
+      {
+        "file": "stop-wait-flow.html",
+        "title": "停止-等待协议——工作流程",
+        "type": "flow",
+        "tone": "mauve",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              1,
+              2
+            ],
+            "steps": [
+              [
+                3
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                8,
+                9
+              ],
+              [
+                10,
+                11
+              ],
+              [
+                16,
+                17
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                14,
+                15
+              ],
+              [
+                18,
+                19,
+                20
+              ],
+              [
+                21
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "stop-wait-errors.html",
+        "title": "停止-等待协议——三种差错情形",
+        "type": "table3-4r",
+        "tone": "ochre",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              1,
+              2
+            ],
+            "steps": [
+              [
+                3
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                8,
+                9
+              ],
+              [
+                10,
+                11
+              ],
+              [
+                16,
+                17
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                14,
+                15
+              ],
+              [
+                18,
+                19,
+                20
+              ],
+              [
+                21
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "stop-wait-formula.html",
       "title": "停止-等待协议——信道利用率",
       "type": "formula",
       "tone": "teal"
     },
-    {
+      {
       "file": "stop-wait-example.html",
       "title": "停止-等待协议——最短帧长计算",
       "type": "example",
       "tone": "blue"
     },
-    {
+      {
       "file": "summary-04.html",
       "title": "流量控制——考点梳理",
       "type": "map5",
       "tone": "sage"
     },
-    {
+      {
       "file": "chapter-cover-05.html",
       "title": "滑动窗口协议",
       "type": "divider",
       "tone": "mauve"
     },
-    {
+      {
       "file": "chapter-05.html",
       "title": "滑动窗口协议：本章思维导图",
       "type": "map6",
       "tone": "blue"
     },
-    {
-      "file": "sliding-window.html",
-      "title": "滑动窗口——发送窗口与接收窗口",
-      "type": "term",
-      "tone": "sage"
-    },
-    {
+      {
+        "file": "sliding-window.html",
+        "title": "滑动窗口——发送窗口与接收窗口",
+        "type": "term",
+        "tone": "sage",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17
+              ],
+              [
+                18,
+                19
+              ],
+              [
+                20
+              ],
+              [
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              [
+                28,
+                29
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "window-protocols.html",
       "title": "滑动窗口协议——三种协议概览",
       "type": "table3",
       "tone": "clay"
     },
-    {
+      {
       "file": "gbn-sender.html",
       "title": "GBN 协议——发送方的三种事件",
       "type": "terms3",
       "tone": "mauve"
     },
-    {
+      {
       "file": "gbn-receiver.html",
       "title": "GBN 协议——接收方的按序接收",
       "type": "term",
       "tone": "teal"
     },
-    {
+      {
       "file": "gbn-window.html",
       "title": "GBN 协议——发送窗口上限",
       "type": "formula3",
       "tone": "ochre"
     },
-    {
+      {
       "file": "gbn-example.html",
       "title": "GBN 协议——超时重传帧数",
       "type": "example",
       "tone": "rose"
     },
-    {
+      {
       "file": "sr-sender.html",
       "title": "SR 协议——发送方的三种事件",
       "type": "terms3",
       "tone": "blue"
     },
-    {
+      {
       "file": "sr-receiver.html",
       "title": "SR 协议——接收方的缓存与交付",
       "type": "term",
       "tone": "sage"
     },
-    {
+      {
       "file": "sr-window.html",
       "title": "SR 协议——滑动窗口上限",
       "type": "formula3",
       "tone": "mauve"
     },
-    {
+      {
       "file": "sr-example.html",
       "title": "SR 协议——超时重传帧数",
       "type": "example",
       "tone": "clay"
     },
-    {
+      {
       "file": "window-compare.html",
       "title": "滑动窗口协议——三种协议对比",
       "type": "table3-4r",
       "tone": "teal"
     },
-    {
+      {
       "file": "gbn-throughput-example.html",
       "title": "GBN 协议——平均数据率计算",
       "type": "example",
       "tone": "ochre"
     },
-    {
-      "file": "window-figure.html",
-      "title": "滑动窗口——GBN 与 SR 重传对比",
-      "type": "figure",
-      "tone": "rose"
-    },
-    {
+      {
+        "file": "window-figure.html",
+        "title": "滑动窗口——GBN 与 SR 重传对比",
+        "type": "figure",
+        "tone": "rose",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7,
+                8,
+                32,
+                33,
+                34,
+                35
+              ],
+              [
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              [
+                14
+              ],
+              [
+                15,
+                16,
+                17,
+                18
+              ],
+              [
+                19,
+                20,
+                21,
+                22,
+                23
+              ],
+              [
+                24,
+                25,
+                26
+              ],
+              [
+                27,
+                28
+              ],
+              [
+                29,
+                30,
+                31
+              ],
+              [
+                36,
+                37
+              ],
+              [
+                38,
+                39
+              ],
+              [
+                40
+              ],
+              [
+                41,
+                42,
+                43,
+                44
+              ],
+              [
+                45,
+                46,
+                47,
+                48,
+                49
+              ],
+              [
+                50,
+                51,
+                52
+              ],
+              [
+                53,
+                54
+              ],
+              [
+                55,
+                56
+              ],
+              [
+                57,
+                58,
+                59
+              ],
+              [
+                60
+              ]
+            ],
+            "after": [
+              2,
+              2,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              4,
+              5,
+              5
+            ]
+          },
+          "cues": [
+            {
+              "at": 4,
+              "kind": "note",
+              "text": "对照右侧 SR 面板"
+            }
+          ]
+        }
+      },
+      {
       "file": "summary-05.html",
       "title": "滑动窗口协议——考点梳理",
       "type": "map6",
       "tone": "mauve"
     },
-    {
+      {
       "file": "chapter-cover-06.html",
       "title": "信道划分与轮询",
       "type": "divider",
       "tone": "teal"
     },
-    {
+      {
       "file": "chapter-06.html",
       "title": "信道划分与轮询：本章思维导图",
       "type": "map5",
       "tone": "teal"
     },
-    {
+      {
       "file": "mac-overview.html",
       "title": "介质访问控制——三种基本类型",
       "type": "terms3",
       "tone": "blue"
     },
-    {
-      "file": "channel-division.html",
-      "title": "信道划分——频分、时分、波分与码分",
-      "type": "table4-4r",
-      "tone": "clay"
-    },
-    {
-      "file": "multiplex-figure.html",
-      "title": "信道划分——四种信道复用方式",
-      "type": "figure4",
-      "tone": "sage"
-    },
-    {
+      {
+        "file": "channel-division.html",
+        "title": "信道划分——频分、时分、波分与码分",
+        "type": "table4-4r",
+        "tone": "clay",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              1
+            ],
+            "steps": [
+              [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8
+              ],
+              [
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              [
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22
+              ],
+              [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "multiplex-figure.html",
+        "title": "信道划分——四种信道复用方式",
+        "type": "figure4",
+        "tone": "sage",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14
+              ],
+              [
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44
+              ],
+              [
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51,
+                52,
+                53,
+                54,
+                55,
+                56,
+                57
+              ],
+              [
+                58,
+                59,
+                60,
+                61,
+                62,
+                63,
+                64,
+                65,
+                66,
+                67,
+                68,
+                69,
+                70,
+                71,
+                72,
+                73,
+                74,
+                75,
+                76,
+                77,
+                78,
+                79,
+                80,
+                81,
+                82,
+                83,
+                84,
+                85,
+                86,
+                87,
+                88,
+                89,
+                90
+              ]
+            ],
+            "after": [
+              3,
+              4,
+              5,
+              6
+            ]
+          }
+        }
+      },
+      {
       "file": "statistical-tdm.html",
       "title": "时分复用——统计时分复用",
       "type": "term",
       "tone": "mauve"
     },
-    {
+      {
       "file": "cdma-term.html",
       "title": "码分多址——码片序列与正交性",
       "type": "term",
       "tone": "ochre"
     },
-    {
+      {
       "file": "cdma-example.html",
       "title": "码分多址——码片序列解码计算",
       "type": "example",
       "tone": "blue"
     },
-    {
+      {
       "file": "polling.html",
       "title": "轮询访问——轮询协议与令牌传递",
       "type": "terms2",
       "tone": "rose"
     },
-    {
+      {
       "file": "mac-compare.html",
       "title": "介质访问控制——三类方式对比",
       "type": "table3-4r",
       "tone": "teal"
     },
-    {
+      {
       "file": "summary-06.html",
       "title": "信道划分与轮询——考点梳理",
       "type": "map5",
       "tone": "teal"
     },
-    {
+      {
       "file": "chapter-cover-07.html",
       "title": "随机访问",
       "type": "divider",
       "tone": "rose"
     },
-    {
+      {
       "file": "chapter-07.html",
       "title": "随机访问：本章思维导图",
       "type": "map5",
       "tone": "rose"
     },
-    {
+      {
       "file": "aloha.html",
       "title": "ALOHA——纯方式与时隙方式",
       "type": "table",
       "tone": "blue"
     },
-    {
+      {
       "file": "csma.html",
       "title": "CSMA 协议——三种坚持策略",
       "type": "terms3",
       "tone": "clay"
     },
-    {
-      "file": "csmacd-figure.html",
-      "title": "随机访问——CSMA/CD 工作过程",
-      "type": "figure4",
-      "tone": "sage"
-    },
-    {
-      "file": "csmacd-contention.html",
-      "title": "CSMA/CD——争用期与冲突检测",
-      "type": "term",
-      "tone": "mauve"
-    },
-    {
-      "file": "min-frame.html",
-      "title": "CSMA/CD——最小帧长",
-      "type": "formula",
-      "tone": "ochre"
-    },
-    {
-      "file": "min-frame-example.html",
-      "title": "CSMA/CD——最小帧长计算",
-      "type": "example",
-      "tone": "clay"
-    },
-    {
+      {
+        "file": "csmacd-figure.html",
+        "title": "随机访问——CSMA/CD 工作过程",
+        "type": "figure4",
+        "tone": "sage",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1
+              ],
+              [
+                2,
+                3,
+                4,
+                5,
+                6
+              ],
+              [
+                8,
+                9
+              ],
+              [
+                7
+              ],
+              [
+                10,
+                11
+              ],
+              [
+                12,
+                13
+              ],
+              [
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21,
+                22
+              ],
+              [
+                23
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "csmacd-contention.html",
+        "title": "CSMA/CD——争用期与冲突检测",
+        "type": "term",
+        "tone": "mauve",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              1,
+              2
+            ],
+            "steps": [
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7,
+                8
+              ],
+              [
+                9,
+                10
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                15,
+                16,
+                17
+              ],
+              [
+                18,
+                19,
+                20
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "min-frame.html",
+        "title": "CSMA/CD——最小帧长",
+        "type": "formula",
+        "tone": "ochre",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              1,
+              2
+            ],
+            "steps": [
+              [
+                3,
+                4
+              ],
+              [
+                5,
+                6,
+                7,
+                8,
+                15,
+                16
+              ],
+              [
+                9,
+                10
+              ],
+              [
+                11,
+                12
+              ],
+              [
+                13,
+                14,
+                17
+              ],
+              [
+                18,
+                19,
+                20
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "min-frame-example.html",
+        "title": "CSMA/CD——最小帧长计算",
+        "type": "example",
+        "tone": "clay",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              4
+            ],
+            "steps": [
+              [
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                5,
+                6
+              ],
+              [
+                7,
+                8
+              ],
+              [
+                9,
+                10
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "backoff.html",
       "title": "CSMA/CD——截断二进制指数退避",
       "type": "flow",
       "tone": "teal"
     },
-    {
-      "file": "csmaca-term.html",
-      "title": "CSMA/CA——无线局域网冲突避免",
-      "type": "term",
-      "tone": "blue"
-    },
-    {
-      "file": "csmaca-flow.html",
-      "title": "CSMA/CA——发送与确认流程",
-      "type": "flow",
-      "tone": "rose"
-    },
-    {
-      "file": "csmaca-figure.html",
-      "title": "CSMA/CA——隐藏站与信道预约",
-      "type": "figure",
-      "tone": "sage"
-    },
-    {
+      {
+        "file": "csmaca-term.html",
+        "title": "CSMA/CA——无线局域网冲突避免",
+        "type": "term",
+        "tone": "blue",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              1,
+              2
+            ],
+            "steps": [
+              [
+                3
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                8,
+                9,
+                10,
+                11
+              ],
+              [
+                12,
+                13,
+                14,
+                15
+              ],
+              [
+                16,
+                17,
+                18,
+                19
+              ],
+              [
+                20,
+                21
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "csmaca-flow.html",
+        "title": "CSMA/CA——发送与确认流程",
+        "type": "flow",
+        "tone": "rose",
+        "teaching": {
+          "svg": {
+            "static": [
+              0,
+              1,
+              2
+            ],
+            "steps": [
+              [
+                3
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                8,
+                9,
+                10,
+                11
+              ],
+              [
+                12,
+                13,
+                14,
+                15
+              ],
+              [
+                16,
+                17,
+                18,
+                19
+              ],
+              [
+                20,
+                21
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "csmaca-figure.html",
+        "title": "CSMA/CA——隐藏站与信道预约",
+        "type": "figure",
+        "tone": "sage",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1
+              ],
+              [
+                2,
+                3,
+                17
+              ],
+              [
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15
+              ],
+              [
+                4,
+                5,
+                6,
+                7
+              ],
+              [
+                16
+              ],
+              [
+                18,
+                19
+              ],
+              [
+                20,
+                21,
+                22
+              ],
+              [
+                23,
+                24,
+                25,
+                26
+              ],
+              [
+                27,
+                28,
+                29,
+                30
+              ],
+              [
+                31,
+                32,
+                33,
+                34
+              ],
+              [
+                35,
+                36,
+                37
+              ]
+            ],
+            "after": [
+              3,
+              3,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              4,
+              4,
+              5
+            ]
+          },
+          "cues": [
+            {
+              "at": 4,
+              "kind": "note",
+              "text": "下方为 RTS/CTS 预约流程"
+            }
+          ]
+        }
+      },
+      {
       "file": "cd-ca-compare.html",
       "title": "随机访问——两类 CSMA 协议对比",
       "type": "table-4r",
       "tone": "mauve"
     },
-    {
+      {
       "file": "random-compare.html",
       "title": "随机访问——四种协议对比",
       "type": "table4",
       "tone": "ochre"
     },
-    {
+      {
       "file": "summary-07.html",
       "title": "随机访问——考点梳理",
       "type": "map6",
       "tone": "rose"
     },
-    {
+      {
       "file": "chapter-cover-08.html",
       "title": "局域网",
       "type": "divider",
       "tone": "olive"
     },
-    {
+      {
       "file": "chapter-08.html",
       "title": "局域网：本章思维导图",
       "type": "map6",
       "tone": "blue"
     },
-    {
+      {
       "file": "lan-concept.html",
       "title": "局域网——基本特点",
       "type": "terms5",
       "tone": "sage"
     },
-    {
+      {
       "file": "lan-topology.html",
       "title": "局域网拓扑——星型、总线型、环形与树型",
       "type": "table4",
       "tone": "clay"
     },
-    {
+      {
       "file": "llc-mac.html",
       "title": "局域网协议——LLC 与 MAC 子层",
       "type": "table",
       "tone": "teal"
     },
-    {
+      {
       "file": "ethernet-overview.html",
       "title": "以太网——基本概念与无连接服务",
       "type": "term",
       "tone": "ochre"
     },
-    {
+      {
       "file": "ethernet-tenbase.html",
       "title": "以太网——10BASE-T 与逻辑拓扑",
       "type": "term",
       "tone": "blue"
     },
-    {
-      "file": "mac-address.html",
-      "title": "MAC 地址——48 位物理地址",
-      "type": "term",
-      "tone": "rose"
-    },
-    {
-      "file": "ethernet-frame.html",
-      "title": "以太网帧——MAC 帧结构",
-      "type": "figure",
-      "tone": "teal"
-    },
-    {
-      "file": "ethernet-frame-example.html",
-      "title": "以太网帧——填充字段计算",
-      "type": "example",
-      "tone": "clay"
-    },
-    {
+      {
+        "file": "mac-address.html",
+        "title": "MAC 地址——48 位物理地址",
+        "type": "term",
+        "tone": "rose",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1
+              ],
+              [
+                2,
+                3
+              ],
+              [
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "ethernet-frame.html",
+        "title": "以太网帧——MAC 帧结构",
+        "type": "figure",
+        "tone": "teal",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1
+              ],
+              [
+                2,
+                3,
+                4,
+                5
+              ],
+              [
+                6,
+                7,
+                8,
+                9
+              ],
+              [
+                10,
+                11,
+                12,
+                13
+              ],
+              [
+                14,
+                15,
+                16,
+                17
+              ],
+              [
+                18,
+                19,
+                20,
+                21
+              ],
+              [
+                22,
+                23,
+                24,
+                25,
+                26,
+                27
+              ],
+              [
+                28,
+                29,
+                30,
+                31,
+                32
+              ],
+              [
+                33
+              ]
+            ],
+            "after": [
+              3,
+              3,
+              3,
+              3,
+              4,
+              4,
+              4,
+              5,
+              5
+            ]
+          }
+        }
+      },
+      {
+        "file": "ethernet-frame-example.html",
+        "title": "以太网帧——填充字段计算",
+        "type": "example",
+        "tone": "clay",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1
+              ],
+              [
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+              ],
+              [
+                11,
+                12,
+                13,
+                17
+              ],
+              [
+                14,
+                15,
+                16
+              ],
+              [
+                18,
+                19
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "high-speed-ethernet.html",
       "title": "高速以太网——三类速率标准",
       "type": "table3",
       "tone": "sage"
     },
-    {
+      {
       "file": "wlan-basic.html",
       "title": "无线局域网——基本服务集与接入点",
       "type": "terms5",
       "tone": "mauve"
     },
-    {
+      {
       "file": "wlan-frame.html",
       "title": "无线局域网——MAC 帧地址字段",
       "type": "table4",
       "tone": "teal"
     },
-    {
-      "file": "vlan.html",
-      "title": "虚拟局域网——VLAN 与广播域",
-      "type": "term",
-      "tone": "mauve"
-    },
-    {
-      "file": "vlan-tag.html",
-      "title": "虚拟局域网——802.1Q 帧标签",
-      "type": "figure",
-      "tone": "ochre"
-    },
-    {
+      {
+        "file": "vlan.html",
+        "title": "虚拟局域网——VLAN 与广播域",
+        "type": "term",
+        "tone": "mauve",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ],
+              [
+                21
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "vlan-tag.html",
+        "title": "虚拟局域网——802.1Q 帧标签",
+        "type": "figure",
+        "tone": "ochre",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16
+              ],
+              [
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35
+              ],
+              [
+                36,
+                37
+              ],
+              [
+                38,
+                39
+              ],
+              [
+                40,
+                41,
+                42,
+                43,
+                44,
+                45,
+                46,
+                47,
+                48,
+                49,
+                50,
+                51
+              ],
+              [
+                52
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "summary-08.html",
       "title": "局域网——考点梳理",
       "type": "map6",
       "tone": "olive"
     },
-    {
+      {
       "file": "chapter-cover-09.html",
       "title": "广域网",
       "type": "divider",
       "tone": "blue"
     },
-    {
+      {
       "file": "chapter-09.html",
       "title": "广域网：本章思维导图",
       "type": "map5",
       "tone": "clay"
     },
-    {
+      {
       "file": "wan-concept.html",
       "title": "广域网——基本概念与特点",
       "type": "term",
       "tone": "blue"
     },
-    {
-      "file": "ppp-requirements.html",
-      "title": "PPP 协议——主要特点",
-      "type": "terms5",
-      "tone": "sage"
-    },
-    {
+      {
+        "file": "ppp-requirements.html",
+        "title": "PPP 协议——主要特点",
+        "type": "terms5",
+        "tone": "sage",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22
+              ],
+              [
+                23,
+                24
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "ppp-parts.html",
       "title": "PPP 协议——三个组成部分",
       "type": "terms3",
       "tone": "mauve"
     },
-    {
+      {
       "file": "ppp-states.html",
       "title": "PPP 协议——工作阶段",
       "type": "steps6",
       "tone": "blue"
     },
-    {
-      "file": "ppp-frame.html",
-      "title": "PPP 协议——帧格式与透明传输",
-      "type": "figure",
-      "tone": "teal"
-    },
-    {
-      "file": "hdlc-basics.html",
-      "title": "HDLC 协议——基本特点",
-      "type": "term",
-      "tone": "rose"
-    },
-    {
+      {
+        "file": "ppp-frame.html",
+        "title": "PPP 协议——帧格式与透明传输",
+        "type": "figure",
+        "tone": "teal",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22
+              ],
+              [
+                23,
+                24,
+                25,
+                26,
+                27,
+                28
+              ],
+              [
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36
+              ],
+              [
+                37,
+                38,
+                39,
+                40,
+                41,
+                42,
+                43,
+                44
+              ],
+              [
+                45
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "file": "hdlc-basics.html",
+        "title": "HDLC 协议——基本特点",
+        "type": "term",
+        "tone": "rose",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13
+              ],
+              [
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "hdlc-stations.html",
       "title": "HDLC 协议——站类型与操作方式",
       "type": "terms3",
       "tone": "sage"
     },
-    {
-      "file": "hdlc-frame.html",
-      "title": "HDLC 协议——帧格式与帧类型",
-      "type": "figure",
-      "tone": "ochre"
-    },
-    {
+      {
+        "file": "hdlc-frame.html",
+        "title": "HDLC 协议——帧格式与帧类型",
+        "type": "figure",
+        "tone": "ochre",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24
+              ],
+              [
+                25,
+                26,
+                27,
+                28
+              ],
+              [
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38
+              ],
+              [
+                39,
+                40
+              ],
+              [
+                41
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "ppp-vs-hdlc.html",
       "title": "广域网协议——PPP 与 HDLC 对比",
       "type": "table-4r",
       "tone": "clay"
     },
-    {
+      {
       "file": "summary-09.html",
       "title": "广域网——考点梳理",
       "type": "map5",
       "tone": "blue"
     },
-    {
+      {
       "file": "chapter-cover-10.html",
       "title": "数据链路层设备",
       "type": "divider",
       "tone": "clay"
     },
-    {
+      {
       "file": "chapter-10.html",
       "title": "数据链路层设备：本章思维导图",
       "type": "map5",
       "tone": "sage"
     },
-    {
+      {
       "file": "hub-bridge.html",
       "title": "链路层设备——集线器与网桥",
       "type": "table",
       "tone": "blue"
     },
-    {
-      "file": "bridge-function.html",
-      "title": "网桥——转发与过滤",
-      "type": "term",
-      "tone": "mauve"
-    },
-    {
+      {
+        "file": "bridge-function.html",
+        "title": "网桥——转发与过滤",
+        "type": "term",
+        "tone": "mauve",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12
+              ],
+              [
+                13,
+                14
+              ],
+              [
+                15,
+                16,
+                17,
+                18
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "bridge-types.html",
       "title": "网桥——透明网桥与源路由网桥",
       "type": "table",
       "tone": "ochre"
     },
-    {
-      "file": "switch-figure.html",
-      "title": "以太网交换机——自学习与转发",
-      "type": "figure",
-      "tone": "sage"
-    },
-    {
+      {
+        "file": "switch-figure.html",
+        "title": "以太网交换机——自学习与转发",
+        "type": "figure",
+        "tone": "sage",
+        "teaching": {
+          "svg": {
+            "static": [
+              0
+            ],
+            "steps": [
+              [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9
+              ],
+              [
+                22,
+                23,
+                24,
+                25
+              ],
+              [
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21
+              ],
+              [
+                26,
+                27,
+                28
+              ]
+            ]
+          }
+        }
+      },
+      {
       "file": "switch-modes.html",
       "title": "以太网交换机——两种交换方式",
       "type": "table",
       "tone": "teal"
     },
-    {
+      {
       "file": "collision-broadcast.html",
       "title": "链路层设备——冲突域与广播域",
       "type": "table3-4r",
       "tone": "clay"
     },
-    {
+      {
       "file": "collision-example.html",
       "title": "链路层设备——冲突域与广播域计数",
       "type": "example",
       "tone": "blue"
     },
-    {
+      {
       "file": "summary-10.html",
       "title": "数据链路层设备——考点梳理",
       "type": "map5",
       "tone": "clay"
     },
-    {
+      {
       "file": "end.html",
       "title": "数据链路层综合自测",
       "type": "end",
       "tone": "teal"
     }
-  ]
+    ]
 }
