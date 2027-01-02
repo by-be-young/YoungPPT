@@ -1,6 +1,5 @@
 import {ref,watch,computed} from 'vue'
 import {ink} from './markup.js'
-import {outlinePoints} from './outline.js'
 const manifests=import.meta.glob('../content/*/deck.json',{eager:true,import:'default'})
 const files=import.meta.glob('../content/*/*.html',{eager:true,query:'?raw',import:'default'})
 export const decks=Object.entries(manifests).map(([path,d])=>{
@@ -13,8 +12,7 @@ export const decks=Object.entries(manifests).map(([path,d])=>{
     const hasSvg=!!template.content.querySelector('figure img[src$=".svg"]')
     const hasArt=!!template.content.querySelector('.page-art')
     const figureStep=Number(template.content.querySelector('figure[data-step]')?.dataset.step)
-    const points=outlinePoints(p.type,template.content)
-    return {...p,html,steps,hasSvg,hasArt,figureStep,points}
+    return {...p,html,steps,hasSvg,hasArt,figureStep}
   })
   const search=[d.title,d.category,...d.tags,d.description,...pages.map(p=>p.title+' '+p.html.replace(/<[^>]+>/g,' '))].join(' ').toLowerCase()
   return {...d,id,pages,search}

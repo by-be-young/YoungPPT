@@ -35,13 +35,12 @@ const pageKey=computed(()=>deck.id+':'+pageMeta.value.file)
 const outline=computed(()=>buildOutline(deck))
 const chapterCount=computed(()=>outline.value.filter(part=>part.kind==='chapter').length)
 const collapsedParts=reactive(new Set())
-const collapsedPoints=reactive(new Set())
 const allCollapsed=computed(()=>outline.value.length>0&&outline.value.every(part=>collapsedParts.has(part.key)))
 function togglePart(key){collapsedParts.has(key)?collapsedParts.delete(key):collapsedParts.add(key)}
-function togglePoints(n){collapsedPoints.has(n)?collapsedPoints.delete(n):collapsedPoints.add(n)}
+function isCurrent(p){return page.value>=p.n&&page.value<=p.end}
 function revealCurrent(){
  if(tocView.value!=='outline')return
- const part=outline.value.find(part=>part.page===page.value||part.pages.some(p=>p.n===page.value))
+ const part=outline.value.find(part=>part.page===page.value||part.items.some(isCurrent))
  if(part&&collapsedParts.has(part.key))collapsedParts.delete(part.key)
 }
 function openPart(part){
@@ -51,7 +50,6 @@ function openPart(part){
 function toggleAll(){
  if(allCollapsed.value){
   collapsedParts.clear()
-  collapsedPoints.clear()
   nextTick(locateToc)
  }else{
   outline.value.forEach(part=>collapsedParts.add(part.key))
@@ -350,17 +348,10 @@ onUnmounted(()=>{
       </button>
      </div>
      <ul v-show="!collapsedParts.has(part.key)" class="outline-pages">
-      <li v-for="p in part.pages" :key="p.file" class="outline-item" :class="{current:page===p.n,open:!collapsedPoints.has(p.n)}">
-       <div class="outline-row">
-        <button v-if="p.points.length" type="button" class="outline-twist" :aria-expanded="!collapsedPoints.has(p.n)" :title="(collapsedPoints.has(p.n)?'展开':'折叠')+'「'+p.title+'」的要点'" @click="togglePoints(p.n)"><ChevronRight/></button>
-        <span v-else class="outline-twist-space" aria-hidden="true"></span>
-        <button type="button" class="outline-link" :class="{current:page===p.n}" :data-page="p.n" :aria-current="page===p.n?'page':undefined" :title="p.n+'　'+p.title" @click="go(p.n)">
-         <span class="outline-label">{{p.display}}</span><span class="outline-page-no">{{p.n}}</span>
-        </button>
-       </div>
-       <ul v-show="p.points.length&&!collapsedPoints.has(p.n)" class="outline-points">
-        <li v-for="(pt,i) in p.points" :key="i"><button type="button" class="outline-point" :title="pt" @click="go(p.n)"><span>{{pt}}</span></button></li>
-       </ul>
+      <li v-for="p in part.items" :key="p.n" class="outline-item" :class="{current:isCurrent(p)}">
+       <button type="button" class="outline-link" :class="{current:isCurrent(p)}" :data-page="p.n" :data-end="p.end" :aria-current="isCurrent(p)?'page':undefined" :title="p.title" @click="go(p.n)">
+        <span class="outline-label">{{p.label}}</span><span class="outline-page-no">{{p.n===p.end?p.n:p.n+'–'+p.end}}</span>
+       </button>
       </li>
      </ul>
     </section>
