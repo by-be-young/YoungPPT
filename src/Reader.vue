@@ -1,10 +1,11 @@
 <script setup>
 import {ref,reactive,computed,onMounted,onUnmounted,nextTick,watch} from 'vue'
-import {ChevronLeft,ChevronRight,ArrowLeft,PanelLeft,Pin,PinOff,Maximize,Minimize,Presentation,Rows2,WandSparkles,Timer,X,StepBack,StepForward} from '@lucide/vue'
+import {ChevronLeft,ChevronRight,ArrowLeft,PanelLeft,Pin,PinOff,Maximize,Minimize,Presentation,Rows2,WandSparkles,Timer,X,StepBack,StepForward,ChevronsDownUp,ChevronsUpDown} from '@lucide/vue'
 import ChoiceMenu from './ChoiceMenu.vue'
 import Slide from './Slide.vue'
-import {recent,pinned,mode,animate,animationMode,playbackRate,animationOptions,speedOptions} from './data'
+import {recent,pinned,mode,animate,animationMode,playbackRate,animationOptions,speedOptions,tocView} from './data'
 import {timeline} from './teaching.js'
+import {buildOutline} from './outline.js'
 import './reader.css'
 import Ink from './Ink.vue'
 import {colors,useInk} from './ink'
@@ -31,6 +32,32 @@ const settled=ref(false)
 const readyTotals=reactive({})
 const pageMeta=computed(()=>deck.pages[page.value-1])
 const pageKey=computed(()=>deck.id+':'+pageMeta.value.file)
+const outline=computed(()=>buildOutline(deck))
+const chapterCount=computed(()=>outline.value.filter(part=>part.kind==='chapter').length)
+const collapsedParts=reactive(new Set())
+const collapsedPoints=reactive(new Set())
+const allCollapsed=computed(()=>outline.value.length>0&&outline.value.every(part=>collapsedParts.has(part.key)))
+function togglePart(key){collapsedParts.has(key)?collapsedParts.delete(key):collapsedParts.add(key)}
+function togglePoints(n){collapsedPoints.has(n)?collapsedPoints.delete(n):collapsedPoints.add(n)}
+function revealCurrent(){
+ if(tocView.value!=='outline')return
+ const part=outline.value.find(part=>part.page===page.value||part.pages.some(p=>p.n===page.value))
+ if(part&&collapsedParts.has(part.key))collapsedParts.delete(part.key)
+}
+function openPart(part){
+ collapsedParts.delete(part.key)
+ go(part.page)
+}
+function toggleAll(){
+ if(allCollapsed.value){
+  collapsedParts.clear()
+  collapsedPoints.clear()
+  nextTick(locateToc)
+ }else{
+  outline.value.forEach(part=>collapsedParts.add(part.key))
+  if(toc.value)toc.value.scrollTop=0
+ }
+}
 const pageReady=computed(()=>scrolling.value||!animate.value||(!pageMeta.value.hasSvg&&!pageMeta.value.hasArt)||readyTotals[pageKey.value]!=null)
 const sequence=computed(()=>timeline(pageMeta.value,readyTotals[pageKey.value]??0))
 const steps=computed(()=>scrolling.value||!animate.value?1:sequence.value.total)
@@ -63,6 +90,12 @@ const full=ref(false)
 const chrome=ref(true)
 let chromeTimer=null
 const visible=computed(()=>deck.pages.map((p,i)=>({...p,n:i+1})).filter(p=>scrolling.value||p.n===page.value))
+watch(open,opened=>{
+ if(opened)nextTick(()=>{revealCurrent();locateToc()})
+})
+watch(tocView,()=>{
+ if(open.value&&!full.value)nextTick(()=>{revealCurrent();locateToc()})
+})
 function clearChromeTimer(){clearTimeout(chromeTimer);chromeTimer=null}
 function scheduleChromeHide(){
  clearChromeTimer()
@@ -81,17 +114,18 @@ function backgroundClick(e){
  else showChrome()
 }
 function locateToc(){
- const nav=toc.value,cur=nav?.querySelector('.current')
+ const nav=toc.value,cur=nav?.querySelector('button.current')
  if(!nav||!cur)return
  const box=nav.getBoundingClientRect(),item=cur.getBoundingClientRect()
+ if(!item.width||!item.height)return
  nav.scrollTop=Math.max(0,nav.scrollTop+item.top-box.top-(nav.clientHeight-item.height)/2)
 }
 function remember(){
  recent.value[deck.id]={page:page.value,time:Date.now(),edition:deck.edition}
  history.replaceState(null,'','#/'+deck.id+'/'+page.value)
- locateToc()
+ revealCurrent()
+ nextTick(locateToc)
 }
-watch(open,opened=>{if(opened)nextTick(locateToc)})
 function align(){
  if(!stage.value)return
  if(scrolling.value){
@@ -287,12 +321,49 @@ onUnmounted(()=>{
  </header>
  <div class="reader-body">
   <div class="veil" v-if="open&&!pinned&&!full" @click="open=false"></div>
-  <aside class="toc" v-if="open&&!full" :class="{floating:!pinned}">
-   <header>页面目录<div class="grow"></div><button class="icon" :title="pinned?'取消固定':'固定目录'" @click="togglePin"><PinOff v-if="pinned"/><Pin v-else/></button><button class="icon" title="关闭目录" @click="toggleMenu"><X/></button></header>
-   <nav ref="toc">
+  <aside class="toc" v-if="open&&!full" :class="{floating:!pinned,outline:tocView==='outline'}">
+   <header>
+    <div class="toc-tabs" role="group" aria-label="目录视图">
+     <button type="button" class="toc-tab" :class="{active:tocView==='pages'}" :aria-pressed="tocView==='pages'" @click="tocView='pages'">页面目录</button>
+     <button type="button" class="toc-tab" :class="{active:tocView==='outline'}" :aria-pressed="tocView==='outline'" @click="tocView='outline'">文字大纲</button>
+    </div>
+    <div class="grow"></div>
+    <button class="icon" :title="pinned?'取消固定':'固定目录'" @click="togglePin"><PinOff v-if="pinned"/><Pin v-else/></button>
+    <button class="icon" title="关闭目录" @click="toggleMenu"><X/></button>
+   </header>
+   <nav v-if="tocView==='pages'" ref="toc" class="toc-pages">
     <button v-for="(p,i) in deck.pages" :key="p.file" :class="{current:page===i+1}" @click="go(i+1)">
      <Slide :page="p" :accent="deck.accent"/><span>{{i+1}}　{{p.title}}</span>
     </button>
+   </nav>
+   <nav v-else ref="toc" class="toc-outline" aria-label="文字大纲">
+    <div class="outline-tools">
+     <span>{{chapterCount}} 章 · {{deck.pages.length}} 页</span>
+     <button type="button" class="outline-all" @click="toggleAll"><ChevronsUpDown v-if="allCollapsed"/><ChevronsDownUp v-else/>{{allCollapsed?'展开全部':'收起全部'}}</button>
+    </div>
+    <section v-for="part in outline" :key="part.key" class="outline-part" :class="part.kind">
+     <div class="outline-row outline-head">
+      <button type="button" class="outline-twist" :aria-expanded="!collapsedParts.has(part.key)" :title="(collapsedParts.has(part.key)?'展开':'折叠')+'「'+part.label+'」'" @click="togglePart(part.key)"><ChevronRight/></button>
+      <button type="button" class="outline-part-link" :class="{current:part.kind==='chapter'&&page===part.page}" :data-page="part.page" @click="openPart(part)">
+       <span v-if="part.no" class="outline-no">{{part.no}}</span>
+       <span class="outline-label">{{part.label}}</span>
+      </button>
+     </div>
+     <ul v-show="!collapsedParts.has(part.key)" class="outline-pages">
+      <li v-for="p in part.pages" :key="p.file" class="outline-item" :class="{current:page===p.n,open:!collapsedPoints.has(p.n)}">
+       <div class="outline-row">
+        <button v-if="p.points.length" type="button" class="outline-twist" :aria-expanded="!collapsedPoints.has(p.n)" :title="(collapsedPoints.has(p.n)?'展开':'折叠')+'「'+p.title+'」的要点'" @click="togglePoints(p.n)"><ChevronRight/></button>
+        <span v-else class="outline-twist-space" aria-hidden="true"></span>
+        <button type="button" class="outline-link" :class="{current:page===p.n}" :data-page="p.n" :aria-current="page===p.n?'page':undefined" :title="p.n+'　'+p.title" @click="go(p.n)">
+         <span class="outline-label">{{p.display}}</span><span class="outline-page-no">{{p.n}}</span>
+        </button>
+       </div>
+       <ul v-show="p.points.length&&!collapsedPoints.has(p.n)" class="outline-points">
+        <li v-for="(pt,i) in p.points" :key="i"><button type="button" class="outline-point" :title="pt" @click="go(p.n)"><span>{{pt}}</span></button></li>
+       </ul>
+      </li>
+     </ul>
+    </section>
    </nav>
   </aside>
   <div class="stage" ref="stage" :class="{continuous:scrolling}" @scroll.passive="track" @pointerdown="start" @pointermove="move" @pointerup="end" @pointercancel="cancel" @click="backgroundClick">
